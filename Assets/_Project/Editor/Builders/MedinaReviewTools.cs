@@ -1,0 +1,116 @@
+using System;
+using System.IO;
+using System.Linq;
+using System.Text;
+using Unity.Cinemachine;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.Rendering.Universal;
+
+namespace PortesDeTunisie.EditorTools
+{
+    /// <summary>
+    /// Review helpers: renders every Cinemachine shot of the open scene to PNG (Temp/MedinaCaptures),
+    /// and a file-trigger hook (Temp/medina_trigger.txt containing "build", "build-regen" or "capture")
+    /// so builds and captures can be driven by external tooling without focusing the editor.
+    /// </summary>
+    [InitializeOnLoad]
+    public static class MedinaReviewTools
+    {
+        static readonly string Root = Path.GetFullPath(Path.Combine(Application.dataPath, ".."));
+        static string TriggerPath => Path.Combine(Root, "Temp", "medina_trigger.txt");
+        static string ResultPath => Path.Combine(Root, "Temp", "medina_result.txt");
+        public static string CaptureFolder => Path.Combine(Root, "Temp", "MedinaCaptures");
+        static double _nextPoll;
+
+        static MedinaReviewTools()
+        {
+            EditorApplication.update += Poll;
+        }
+
+        static void Poll()
+        {
+            if (EditorApplication.timeSinceStartup < _nextPoll) return;
+            _nextPoll = EditorApplication.timeSinceStartup + 1.5;
+            if (EditorApplication.isCompiling || EditorApplication.isUpdating || EditorApplication.isPlayingOrWillChangePlaymode) return;
+            if (!File.Exists(TriggerPath)) return;
+            string cmd = File.ReadAllText(TriggerPath).Trim();
+            File.Delete(TriggerPath);
+            Run(cmd);
+        }
+
+        static void Run(string cmd)
+        {
+            var log = new StringBuilder();
+            void OnLog(string msg, string stack, LogType type)
+            {
+                if (type == LogType.Error || type == LogType.Exception || type == LogType.Assert)
+                    log.AppendLine($"[{type}] {msg}\n{stack}");
+                else if (type == LogType.Warning) log.AppendLine($"[Warning] {msg}");
+            }
+            Application.logMessageReceived += OnLog;
+            var t0 = DateTime.Now;
+            try
+            {
+                foreach (var part in cmd.Split(new[] { ';', '\n' }, StringSplitOptions.RemoveEmptyEntries).Select(p => p.Trim()))
+                {
+                    if (part == "build") MedinaStreetBuilder.Build(false);
+                    else if (part == "build-regen") MedinaStreetBuilder.Build(true);
+                    else if (part == "capture") CaptureShots();
+                    else if (part == "open") EditorSceneManager.OpenScene(MedinaStreetBuilder.ScenePath);
+                    else log.AppendLine($"Unknown command '{part}'");
+                }
+                log.Insert(0, $"OK '{cmd}' in {(DateTime.Now - t0).TotalSeconds:0.0}s\n");
+            }
+            catch (Exception e)
+            {
+                log.Insert(0, $"FAILED '{cmd}': {e}\n");
+                EditorUtility.ClearProgressBar();
+            }
+            finally
+            {
+                Application.logMessageReceived -= OnLog;
+                File.WriteAllText(ResultPath, log.ToString());
+            }
+        }
+
+        [MenuItem("Tools/Portes de Tunisie/Capture Review Shots", priority = 20)]
+        public static void CaptureShots()
+        {
+            Directory.CreateDirectory(CaptureFolder);
+            foreach (var f in Directory.GetFiles(CaptureFolder, "*.png")) File.Delete(f);
+            var shots = UnityEngine.Object.FindObjectsByType<CinemachineCamera>().OrderBy(c => c.name).ToList();
+            foreach (var s in shots)
+                Render(s.name, s.transform.position, s.transform.rotation, s.Lens.FieldOfView);
+            // overview from above for layout checks
+            Render("ZZ_Overview", new Vector3(14f, 34f, 18f), Quaternion.Euler(62f, -90f, 0f), 60f);
+            Debug.Log($"[Medina] Captured {shots.Count + 1} shots to {CaptureFolder}");
+        }
+
+        static void Render(string name, Vector3 pos, Quaternion rot, float fov, int w = 1600, int h = 900)
+        {
+            var go = new GameObject("_CaptureCam") { hideFlags = HideFlags.HideAndDontSave };
+            try
+            {
+                var cam = go.AddComponent<Camera>();
+                go.transform.SetPositionAndRotation(pos, rot);
+                cam.fieldOfView = fov; cam.nearClipPlane = 0.1f; cam.farClipPlane = 250f;
+                if (!go.TryGetComponent(out UniversalAdditionalCameraData data)) data = go.AddComponent<UniversalAdditionalCameraData>();
+                data.renderPostProcessing = true;
+                data.antialiasing = AntialiasingMode.SubpixelMorphologicalAntiAliasing;
+                var rt = new RenderTexture(w, h, 24, RenderTextureFormat.ARGB32) { antiAliasing = 4 };
+                cam.targetTexture = rt;
+                cam.Render();
+                var prev = RenderTexture.active; RenderTexture.active = rt;
+                var tex = new Texture2D(w, h, TextureFormat.RGB24, false);
+                tex.ReadPixels(new Rect(0, 0, w, h), 0, 0); tex.Apply();
+                RenderTexture.active = prev;
+                File.WriteAllBytes(Path.Combine(CaptureFolder, name + ".png"), tex.EncodeToPNG());
+                cam.targetTexture = null;
+                UnityEngine.Object.DestroyImmediate(tex); rt.Release(); UnityEngine.Object.DestroyImmediate(rt);
+            }
+            finally { UnityEngine.Object.DestroyImmediate(go); }
+        }
+    }
+}
