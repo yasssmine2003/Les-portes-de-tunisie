@@ -9,7 +9,7 @@ namespace PortesDeTunisie.EditorTools
     /// (no third-party art), tileable, and paired with height-derived normal maps.
     /// Temporary-but-polished: meant to be swapped for scanned PBR sets (e.g. Poly Haven CC0) later.
     /// </summary>
-    public static class ProceduralTextures
+    public static partial class ProceduralTextures
     {
         public const string Folder = "Assets/_Project/Art/Textures/Generated";
 
@@ -109,51 +109,6 @@ namespace PortesDeTunisie.EditorTools
 
         // ================================================================== generators
 
-        /// <summary>Hand-trowelled lime-wash plaster (neutral, tinted per material). 1 tile = 2 m.</summary>
-        public static void Plaster()
-        {
-            const int S = 1024; var col = new Color[S * S]; var hgt = new float[S * S];
-            ForEach(S, S, (x, y, u, v) =>
-            {
-                float mott = Fbm(u, v, 4, 5, 11);
-                float strokes = Fbm(u * 1f, v * 1f, 8, 4, 23);
-                float grain = Value(u * 512, v * 512, 512, 5);
-                float patch = SStep(0.55f, 0.75f, Fbm(u, v, 3, 4, 41)); // older wash showing through
-                float stain = SStep(0.62f, 0.85f, Fbm(u, v, 6, 5, 77));
-                float b = 0.90f + (mott - 0.5f) * 0.16f + (grain - 0.5f) * 0.05f - stain * 0.10f;
-                Color c = new Color(b, b * 0.985f, b * 0.955f);
-                c = Color.Lerp(c, Mul(Hex("#d9c3a0"), b + 0.02f), patch * 0.45f);
-                col[y * S + x] = c;
-                hgt[y * S + x] = mott * 0.6f + strokes * 0.35f + grain * 0.05f - patch * 0.08f;
-            });
-            Save("T_Plaster", S, S, col, hgt, 4f);
-        }
-
-        /// <summary>Irregular limestone paving of the medina streets. 1 tile = 3 m.</summary>
-        public static void Cobble()
-        {
-            const int S = 1024; var col = new Color[S * S]; var hgt = new float[S * S];
-            Color[] stones = { Hex("#a59a87"), Hex("#8f8676"), Hex("#b5aa94"), Hex("#9c9381"), Hex("#7f7a70"), Hex("#b8a78a") };
-            Color mortar = Hex("#7a6c58");
-            ForEach(S, S, (x, y, u, v) =>
-            {
-                var c = Voronoi(u, v, 14, 11, 101, 0.8f);
-                float edge = c.f2 - c.f1;
-                float stone = SStep(0.015f, 0.09f, edge);
-                Color sc = stones[c.id % stones.Length];
-                float n = Fbm(u, v, 32, 4, 202);
-                float wear = Fbm(u, v, 4, 3, 303);
-                sc = Mul(sc, 0.82f + n * 0.3f);
-                sc = Color.Lerp(sc, Hex("#c2b49a"), SStep(0.6f, 0.8f, wear) * 0.4f); // polished by feet
-                float dirt = Fbm(u, v, 16, 3, 404);
-                Color m = Mul(mortar, 0.8f + dirt * 0.4f);
-                col[y * S + x] = Color.Lerp(m, sc, stone);
-                float dome = Mathf.Sqrt(Mathf.Clamp01(edge * 3f));
-                hgt[y * S + x] = stone * (0.55f + dome * 0.35f + n * 0.1f);
-            });
-            Save("T_Cobble", S, S, col, hgt, 7f);
-        }
-
         /// <summary>Grey kadhal limestone ashlar used for door frames, plinths and the central gutter. 1 tile = 2 m.</summary>
         public static void Kadhal()
         {
@@ -216,150 +171,6 @@ namespace PortesDeTunisie.EditorTools
                 hgt[y * S + x] = h;
             });
             Save(name, S, S, col, hgt, 4f);
-        }
-
-        /// <summary>
-        /// Painted wooden door with black iron nail-heads forming patterns, as on the doors of the Medina of Tunis.
-        /// The texture is mapped 0..1 over the door outline bounds (width x total height in metres).
-        /// The paint is near-white so the material tint gives the final colour (ochre, green, blue...).
-        /// </summary>
-        public static void StuddedDoor(string name, float widthM, float springM, float horseshoe, bool monumental)
-        {
-            float topM = MedinaMeshes.ArchTop(widthM, springM, horseshoe);
-            int W = monumental ? 1024 : 512; int H = Mathf.RoundToInt(W * topM / widthM);
-            H = Mathf.Min(H, 2048);
-            float ppm = W / widthM; // pixels per metre
-            var col = new Color[W * H]; var hgt = new float[W * H];
-            // base: painted planks
-            ForEach(W, H, (x, y, u, v) =>
-            {
-                float mx = u * widthM, my = v * topM;
-                float pu = mx / 0.16f; int plank = Mathf.FloorToInt(pu); float fu = pu - plank;
-                float gap = SStep(0f, 0.05f, Mathf.Min(fu, 1 - fu));
-                float n = Fbm(u, v, 8, 5, 300 + plank);
-                float chip = Fbm(u * widthM / 2f, v * topM / 2f, 16, 4, 301);
-                float paint = SStep(0.20f, 0.235f, chip); // chipped mostly along a few worn patches
-                Color wood = Color.Lerp(Hex("#3b2a1d"), Hex("#6b4d33"), n);
-                Color pc = new Color(0.93f, 0.93f, 0.91f) * (0.9f + n * 0.12f);
-                col[y * W + x] = Color.Lerp(Mul(wood, 0.5f), Color.Lerp(wood, pc, paint), gap);
-                hgt[y * W + x] = gap * 0.2f + paint * 0.05f;
-            });
-
-            void Groove(float x0, float y0, float x1, float y1)
-            {
-                // thin dark carved line (rectangle outline) in metres
-                int px0 = (int)(x0 * ppm), px1 = (int)(x1 * ppm), py0 = (int)(y0 / topM * H), py1 = (int)(y1 / topM * H);
-                for (int y = py0; y <= py1; y++)
-                    for (int x = px0; x <= px1; x++)
-                    {
-                        if (x < 0 || y < 0 || x >= W || y >= H) continue;
-                        bool edge = x - px0 < 3 || px1 - x < 3 || y - py0 < 3 || py1 - y < 3;
-                        if (!edge) continue;
-                        col[y * W + x] = Mul(col[y * W + x], 0.35f); hgt[y * W + x] -= 0.3f;
-                    }
-            }
-            float studR = (monumental ? 0.022f : 0.02f) * ppm;
-            void Stud(float mx, float my)
-            {
-                float cx = mx * ppm, cy = my / topM * H; int r = Mathf.CeilToInt(studR * 1.6f);
-                for (int y = (int)cy - r; y <= (int)cy + r; y++)
-                    for (int x = (int)cx - r; x <= (int)cx + r; x++)
-                    {
-                        if (x < 0 || y < 0 || x >= W || y >= H) continue;
-                        float d = Mathf.Sqrt((x - cx) * (x - cx) + (y - cy) * (y - cy)) / studR;
-                        int i = y * W + x;
-                        if (d < 1f)
-                        {
-                            float dome = Mathf.Sqrt(1 - d * d);
-                            float hl = Mathf.Clamp01(1f - Vector2.Distance(new Vector2(x, y), new Vector2(cx - studR * 0.35f, cy + studR * 0.35f)) / (studR * 0.6f));
-                            col[i] = new Color(0.05f, 0.05f, 0.055f) * (0.8f + dome * 0.4f) + new Color(0.25f, 0.24f, 0.22f) * hl * 0.6f;
-                            col[i].a = 1;
-                            hgt[i] = 0.4f + dome * 1.4f;
-                        }
-                        else if (d < 1.5f) { col[i] = Mul(col[i], Mathf.Lerp(0.55f, 1f, (d - 1f) * 2f)); }
-                    }
-            }
-            void StudLine(Vector2 a, Vector2 b, float spacing)
-            {
-                float len = Vector2.Distance(a, b); int n = Mathf.Max(1, Mathf.RoundToInt(len / spacing));
-                for (int i = 0; i <= n; i++) { var p = Vector2.Lerp(a, b, i / (float)n); Stud(p.x, p.y); }
-            }
-            void StudOutline(List<Vector2> outline, Vector2 offset, float inset, float spacing)
-            {
-                // walk every edge except the bottom one; jambs move inward, arch points move towards the arch centre
-                var path = new List<Vector2>();
-                for (int i = 1; i < outline.Count; i++) path.Add(outline[i]);
-                path.Add(outline[0]);
-                var shrunk = new List<Vector2>();
-                var archCentre = new Vector2(0, springM);
-                foreach (var p in path)
-                {
-                    Vector2 q = p.y <= springM + 0.0001f
-                        ? new Vector2(p.x - Mathf.Sign(p.x) * inset, Mathf.Max(p.y, inset))
-                        : p - (p - archCentre).normalized * inset;
-                    shrunk.Add(q + offset);
-                }
-                float acc = 0;
-                for (int i = 0; i < shrunk.Count - 1; i++)
-                {
-                    Vector2 a = shrunk[i], b = shrunk[i + 1]; float l = Vector2.Distance(a, b);
-                    while (acc <= l) { Stud(Mathf.Lerp(a.x, b.x, acc / l), Mathf.Lerp(a.y, b.y, acc / l)); acc += spacing; }
-                    acc -= l;
-                }
-            }
-            float sp = monumental ? 0.085f : 0.1f;
-            var outlineM = MedinaMeshes.ArchOutline(widthM, springM, horseshoe, 40);
-            var off = new Vector2(widthM * 0.5f, 0);
-            StudOutline(outlineM, off, 0.07f, sp);
-            if (monumental) StudOutline(outlineM, off, 0.16f, sp);
-            float inner = monumental ? 0.26f : 0.16f;
-            // bottom row
-            StudLine(new Vector2(inner, 0.12f), new Vector2(widthM - inner, 0.12f), sp);
-            // horizontal band rows
-            float band = springM * 0.62f;
-            StudLine(new Vector2(inner, band), new Vector2(widthM - inner, band), sp);
-            if (monumental) StudLine(new Vector2(inner, band + 0.1f), new Vector2(widthM - inner, band + 0.1f), sp);
-
-            // khoukha (small door within the door) outline
-            float kw = widthM * 0.42f, kh = Mathf.Min(1.75f, band - 0.25f);
-            float kx0 = widthM * 0.5f - kw * 0.5f, ky0 = 0.04f;
-            Groove(kx0, ky0, kx0 + kw, ky0 + kh);
-            StudLine(new Vector2(kx0 + 0.06f, ky0 + 0.1f), new Vector2(kx0 + 0.06f, ky0 + kh - 0.08f), sp);
-            StudLine(new Vector2(kx0 + kw - 0.06f, ky0 + 0.1f), new Vector2(kx0 + kw - 0.06f, ky0 + kh - 0.08f), sp);
-            StudLine(new Vector2(kx0 + 0.06f, ky0 + kh - 0.08f), new Vector2(kx0 + kw - 0.06f, ky0 + kh - 0.08f), sp);
-
-            // upper panel motif: eight-pointed star (two interlaced squares) traced in nail heads,
-            // with a ring and a central boss, recurring on Tunisian doors.
-            Vector2 sc = new Vector2(widthM * 0.5f, band + (springM - band) * 0.55f + (monumental ? 0.1f : 0));
-            float sr = Mathf.Min(widthM * 0.3f, (springM - band) * 0.42f);
-            for (int sq = 0; sq < 2; sq++)
-            {
-                float rot = sq * Mathf.PI / 4f;
-                for (int k = 0; k < 4; k++)
-                {
-                    float a0 = rot + k * Mathf.PI / 2f + Mathf.PI / 4f, a1 = a0 + Mathf.PI / 2f;
-                    StudLine(sc + new Vector2(Mathf.Cos(a0), Mathf.Sin(a0)) * sr, sc + new Vector2(Mathf.Cos(a1), Mathf.Sin(a1)) * sr, sp * 0.9f);
-                }
-            }
-            int ringN = Mathf.RoundToInt(2 * Mathf.PI * sr * 0.45f / (sp * 0.8f));
-            for (int k = 0; k < ringN; k++) { float a = k / (float)ringN * Mathf.PI * 2; Stud(sc.x + Mathf.Cos(a) * sr * 0.45f, sc.y + Mathf.Sin(a) * sr * 0.45f); }
-            Stud(sc.x, sc.y);
-            // arch tympanum: small fan of studs
-            Vector2 ac = new Vector2(widthM * 0.5f, springM + 0.05f);
-            for (int k = 0; k <= 6; k++) { float a = Mathf.PI * (k / 6f); StudLine(ac, ac + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * (widthM * 0.5f - inner - 0.05f), sp * 1.2f); }
-            if (monumental)
-            {
-                // lower panels: lozenges either side of the khoukha
-                for (int side = -1; side <= 1; side += 2)
-                {
-                    Vector2 lc = new Vector2(widthM * 0.5f + side * (kw * 0.5f + (widthM * 0.5f - kw * 0.5f) * 0.5f), band * 0.5f);
-                    float lr = Mathf.Min((widthM * 0.5f - kw * 0.5f) * 0.32f, band * 0.3f);
-                    Vector2[] d = { lc + Vector2.up * lr * 1.4f, lc + Vector2.right * lr, lc + Vector2.down * lr * 1.4f, lc + Vector2.left * lr };
-                    for (int k = 0; k < 4; k++) StudLine(d[k], d[(k + 1) % 4], sp * 0.9f);
-                    Stud(lc.x, lc.y);
-                }
-            }
-            Save(name, W, H, col, hgt, 3f, false, true, false);
         }
 
         /// <summary>
@@ -617,10 +428,9 @@ namespace PortesDeTunisie.EditorTools
 
         public static void GenerateAll()
         {
-            Plaster(); Cobble(); Kadhal(); Voussoir();
+            PlasterAged(); CobbleV2(); Kadhal(); Voussoir();
             Wood("T_Wood", false); Wood("T_WoodPainted", true);
-            StuddedDoor("T_Door_Monumental", MedinaLayout.MonumentalDoorWidth, MedinaLayout.MonumentalDoorSpring, 0.25f, true);
-            StuddedDoor("T_Door_House", MedinaLayout.HouseDoorWidth, MedinaLayout.HouseDoorSpring, 0.2f, false);
+            GenerateArchitecture();
             QallalineTile();
             Kilim("T_Kilim_Red", Hex("#9c2b23"), Hex("#2f3a5c"), Hex("#d4a24a"), Hex("#e8dcc0"), 1);
             Kilim("T_Kilim_Indigo", Hex("#2b3f66"), Hex("#a8352b"), Hex("#e2c27a"), Hex("#c9b48e"), 2);

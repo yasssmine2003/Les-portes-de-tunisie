@@ -48,6 +48,8 @@ namespace PortesDeTunisie.EditorTools
             }
             finally { AssetDatabase.StopAssetEditing(); }
 
+            ConfigureRendering();
+            DoorInstances.Clear(); _moduleSeed = 0;
             EditorUtility.DisplayProgressBar("Les Portes de Tunisie", "Materials...", 0.3f);
             MedinaMaterials.CreateAll();
 
@@ -72,7 +74,7 @@ namespace PortesDeTunisie.EditorTools
             BuildLighting(lighting);
             BuildCameras(cams);
             var spawn = Group("PlayerSpawn", gameplay, new Vector3(0, 0, -6f));
-            Group("InscriptionPoint", gameplay, new Vector3(0, 1.5f, MedinaLayout.PlacetteEnd - 1.2f));
+            Group("InscriptionPoint", gameplay, new Vector3(0, MonumentalPlaqueY, MedinaLayout.PlacetteEnd - 0.1f));
 
             EditorUtility.DisplayProgressBar("Les Portes de Tunisie", "Saving scene...", 0.9f);
             MedinaAssetUtil.EnsureFolder("Assets/_Project/Scenes");
@@ -101,27 +103,33 @@ namespace PortesDeTunisie.EditorTools
             gc.Add(new Vector3(0, 0.006f, MedinaLayout.PlacetteEnd)); ghw.Add(0.2f); var gr = new List<Vector3>(r) { Vector3.right };
             Mesh("Street_Gutter", g, MedinaMeshes.GroundRibbon("ground_gutter", gc, ghw, gr), M("M_Kadhal"), Vector3.zero);
             float pl = MedinaLayout.PlacetteEnd - MedinaLayout.PlacetteStart + 1f;
-            Box("Placette_Paving", g, new Vector3(MedinaLayout.PlacetteHalfWidth * 2 + 1, 0.2f, pl), M("M_Cobble"), new Vector3(0, -0.1f, MedinaLayout.PlacetteStart + pl / 2 - 0.5f), null, true);
+            Box("Placette_Paving", g, new Vector3(MedinaLayout.PlacetteHalfWidth * 2 + 1, 0.2f, pl), M("M_Flagstone"), new Vector3(0, -0.1f, MedinaLayout.PlacetteStart + pl / 2 - 0.5f), null, true);
             // flagstone border framing the square
-            Box("Placette_Border", g, new Vector3(4.2f, 0.02f, 4.2f), M("M_Kadhal"), new Vector3(0, 0.005f, 39.5f), new Vector3(0, 45, 0));
+            Box("Placette_Border", g, new Vector3(4.2f, 0.02f, 4.2f), M("M_Stone_Kadhal"), new Vector3(0, 0.005f, 39.5f), new Vector3(0, 45, 0));
+            GroundGrime(g);
             Box("Placette_Inner", g, new Vector3(3.6f, 0.022f, 3.6f), M("M_Cobble"), new Vector3(0, 0.006f, 39.5f), new Vector3(0, 45, 0));
         }
 
         // ================================================================== facades
         enum Kind { House, Shop, Plain }
+        class Win { public WindowType t; public float x, y; public string paint; public Win(WindowType t, float x, float y, string paint = "M_Shutter_Blue") { this.t = t; this.x = x; this.y = y; this.paint = paint; } }
         class Spec
         {
             public int side; public float z0, z1, height = 7f; public string plaster = "M_Plaster_White";
             public Kind kind = Kind.House;
-            public string door; public float doorX;               // house door colour (Yellow/Green/Blue)
-            public float[] windowsLow = { }, windowsHigh = { };  // x positions
-            public float mouchX = float.NaN; public string mouchMat = "M_Wood_Dark";
+            public string door; public float doorX;               // door design id (MedinaDoors.Designs)
+            public Win[] windows = { };
+            public float mouchX = float.NaN, mouchY = 3.6f; public string mouchMat = "M_Wood_Dark";
             public string shop;                                   // shop type
             public string climber; public float climberX;
             public string spill; public float potX = float.NaN; public string potLeaf = "M_Leaf_Jasmine";
             public bool wallLantern; public float wallLanternX;
-            public bool plinth = true;
+            public bool overhang, quoins; public int patches; public float[] spouts = { };
         }
+
+        const float OverhangY = 3.3f, OverhangDepth = 0.38f;
+        static readonly Dictionary<string, Transform> DoorInstances = new();
+        const WindowType G = WindowType.Grille, GH = WindowType.GrilleHood, SH = WindowType.Shutters, SM = WindowType.Small, NI = WindowType.Niche;
 
         static void BuildStreetFacades()
         {
@@ -130,34 +138,34 @@ namespace PortesDeTunisie.EditorTools
             var specs = new List<Spec>
             {
                 // ---- arrival street (outside the vaulted passage)
-                new() { side = -1, z0 = -10, z1 = -4, height = 7.5f, plaster = "M_Plaster_Sand", windowsHigh = new[] { -1f, 1.6f }, potX = 2.2f },
-                new() { side = -1, z0 = -4, z1 = 0, height = 8f, plaster = "M_Plaster_White", door = "Blue", doorX = 0.4f, windowsHigh = new[] { 0.4f } },
-                new() { side = 1, z0 = -10, z1 = -5, height = 6.8f, plaster = "M_Plaster_White", windowsLow = new[] { 0.8f }, climber = "M_Leaf_Bougainvillea", climberX = -1.2f },
-                new() { side = 1, z0 = -5, z1 = 0, height = 8f, plaster = "M_Plaster_Ochre", mouchX = 0.3f, mouchMat = "M_Shutter_Green", windowsLow = new[] { -1.2f } },
+                new() { side = -1, z0 = -10, z1 = -4, height = 7.6f, plaster = "M_Plaster_Sand", windows = new[] { new Win(SH, -1.2f, 4.4f, "M_Shutter_Green"), new Win(SM, 1.4f, 1.6f) }, potX = 2.2f, quoins = true, spouts = new[] { 1.8f }, patches = 1 },
+                new() { side = -1, z0 = -4, z1 = 0, height = 8.2f, plaster = "M_Plaster_White", door = "03_Aged", doorX = 0.3f, windows = new[] { new Win(GH, 0.3f, 4.5f), new Win(NI, -1.3f, 1.3f) }, spouts = new[] { -1.2f } },
+                new() { side = 1, z0 = -10, z1 = -5, height = 6.6f, plaster = "M_Plaster_White", windows = new[] { new Win(G, 0.9f, 1.35f), new Win(SM, -1.0f, 4.3f) }, climber = "M_Leaf_Bougainvillea", climberX = -1.2f, patches = 1 },
+                new() { side = 1, z0 = -5, z1 = 0, height = 8.2f, plaster = "M_Plaster_Ochre", overhang = true, mouchX = 0.3f, mouchY = 4.0f, mouchMat = "M_Shutter_Green", windows = new[] { new Win(G, -1.3f, 1.35f) }, quoins = true },
                 // ---- inside the entrance passage
                 new() { side = -1, z0 = 0, z1 = 5, height = 8f, plaster = "M_Plaster_White", kind = Kind.Plain, wallLantern = true, wallLanternX = 0 },
                 new() { side = 1, z0 = 0, z1 = 5, height = 8f, plaster = "M_Plaster_White", kind = Kind.Plain },
                 // ---- between passage and souk
-                new() { side = -1, z0 = 5, z1 = 8, height = 7.2f, plaster = "M_Plaster_Ochre", door = "Yellow", doorX = 0.1f, potX = -1.15f },
-                new() { side = 1, z0 = 5, z1 = 8, height = 7f, plaster = "M_Plaster_White", windowsLow = new[] { 0f }, spill = "M_Leaf_Bougainvillea", windowsHigh = new[] { 0f } },
+                new() { side = -1, z0 = 5, z1 = 8, height = 7.2f, plaster = "M_Plaster_Ochre", door = "02_Ochre", doorX = 0.1f, potX = -1.2f, windows = new[] { new Win(SM, 0.1f, 4.2f) } },
+                new() { side = 1, z0 = 5, z1 = 8, height = 7f, plaster = "M_Plaster_White", windows = new[] { new Win(GH, 0f, 1.35f), new Win(SH, 0f, 4.3f) }, spill = "M_Leaf_Bougainvillea" },
                 // ---- covered souk, left
                 new() { side = -1, z0 = 8, z1 = 11, kind = Kind.Shop, shop = "Perfume", plaster = "M_Plaster_White" },
                 new() { side = -1, z0 = 11, z1 = 14, kind = Kind.Shop, shop = "Chechia", plaster = "M_Plaster_Sand" },
-                new() { side = -1, z0 = 14, z1 = 17.2f, plaster = "M_Plaster_White", door = "Green", doorX = -0.6f, windowsHigh = new[] { 0.8f } },
+                new() { side = -1, z0 = 14, z1 = 17.2f, plaster = "M_Plaster_White", door = "03_AgedArched", doorX = -0.6f, windows = new[] { new Win(SM, 0.9f, 1.6f) }, patches = 1 },
                 new() { side = -1, z0 = 17.2f, z1 = 19.5f, kind = Kind.Plain, plaster = "M_Plaster_White" },
                 new() { side = -1, z0 = 19.5f, z1 = 22.5f, kind = Kind.Shop, shop = "Kilim", plaster = "M_Plaster_Ochre" },
                 new() { side = -1, z0 = 22.5f, z1 = 25.5f, kind = Kind.Shop, shop = "Lanterns", plaster = "M_Plaster_White" },
-                new() { side = -1, z0 = 25.5f, z1 = 28.5f, plaster = "M_Plaster_Terracotta", door = "Blue", doorX = 0.3f },
-                new() { side = -1, z0 = 28.5f, z1 = 32f, plaster = "M_Plaster_Sand", windowsLow = new[] { 0.5f }, potX = -1.3f, potLeaf = "M_Leaf_Bougainvillea" },
+                new() { side = -1, z0 = 25.5f, z1 = 28.5f, plaster = "M_Plaster_Terracotta", door = "02_Green", doorX = 0.35f, windows = new[] { new Win(NI, -1.0f, 1.2f) } },
+                new() { side = -1, z0 = 28.5f, z1 = 32f, plaster = "M_Plaster_Sand", windows = new[] { new Win(G, 0.5f, 1.35f) }, potX = -1.3f, potLeaf = "M_Leaf_Bougainvillea", quoins = true, patches = 1 },
                 // ---- covered souk, right
                 new() { side = 1, z0 = 8, z1 = 11.5f, kind = Kind.Shop, shop = "Copper", plaster = "M_Plaster_Sand" },
                 new() { side = 1, z0 = 11.5f, z1 = 14.5f, kind = Kind.Shop, shop = "Pottery", plaster = "M_Plaster_White" },
                 new() { side = 1, z0 = 14.5f, z1 = 17.2f, kind = Kind.Shop, shop = "Fouta", plaster = "M_Plaster_Ochre" },
                 new() { side = 1, z0 = 17.2f, z1 = 19.5f, kind = Kind.Plain, plaster = "M_Plaster_White" },
-                new() { side = 1, z0 = 19.5f, z1 = 23f, plaster = "M_Plaster_White", door = "Yellow", doorX = -0.5f, wallLantern = true, wallLanternX = 0.75f },
+                new() { side = 1, z0 = 19.5f, z1 = 23f, kind = Kind.Shop, shop = "Workshop", plaster = "M_Plaster_White", door = "04_Artisan" },
                 new() { side = 1, z0 = 23f, z1 = 26f, kind = Kind.Shop, shop = "Basketry", plaster = "M_Plaster_Sand" },
                 new() { side = 1, z0 = 26f, z1 = 29f, kind = Kind.Shop, shop = "Copper2", plaster = "M_Plaster_White" },
-                new() { side = 1, z0 = 29f, z1 = 32f, plaster = "M_Plaster_Ochre", windowsLow = new[] { -0.4f }, climber = "M_Leaf_Jasmine", climberX = 0.9f },
+                new() { side = 1, z0 = 29f, z1 = 32f, plaster = "M_Plaster_Ochre", windows = new[] { new Win(SH, -0.4f, 1.35f, "M_Shutter_Green") }, climber = "M_Leaf_Jasmine", climberX = 0.9f },
             };
             foreach (var s in specs) BuildModule(s, s.side < 0 ? L : R);
         }
@@ -175,59 +183,114 @@ namespace PortesDeTunisie.EditorTools
         {
             string name = $"{(s.side < 0 ? "L" : "R")}_{s.z0:0.#}_{s.kind}{(s.shop != null ? "_" + s.shop : "")}".Replace(',', '.');
             var t = ModuleRoot(s, parent, name);
-            BuildModuleContent(s, t, s.z1 - s.z0);
+            BuildModuleContent(s, t, s.z1 - s.z0, name);
         }
 
-        static void BuildModuleContent(Spec s, Transform t, float len)
+        static int _moduleSeed;
+
+        static void BuildModuleContent(Spec s, Transform t, float len, string key)
         {
             float L = len + 0.04f, H = s.height;
+            int seed = ++_moduleSeed * 97 + 13;
             var wall = M(s.plaster);
-            if (s.kind == Kind.Shop) BuildShopShell(s, t, L, H, wall);
-            else Box("Wall", t, new Vector3(L, H, 3f), wall, new Vector3(0, H / 2, 1.5f), null, true);
+            float FrontZ(float y) => s.overhang && y >= OverhangY ? -OverhangDepth : 0f;
+            var ops = new List<MedinaFacade.Opening>();
+            if (s.kind != Kind.Shop && s.door != null) ops.Add(MedinaDoors.OpeningFor(MedinaDoors.Designs[s.door], s.doorX));
+            foreach (var w in s.windows) ops.Add(MedinaFacade.WindowOpening(w.t, w.x, w.y));
 
-            if (s.plinth && s.kind != Kind.Shop)
-                Box("Plinth", t, new Vector3(L, 0.55f, 0.06f), M("M_Kadhal"), new Vector3(0, 0.275f, -0.03f));
+            if (s.kind == Kind.Shop)
+            {
+                var shopOp = BuildShopShell(s, t, L, H, wall);
+                MedinaFacade.Grime(t, L, H, 0f, 0f, new List<MedinaFacade.Opening> { shopOp }, seed);
+            }
+            else
+            {
+                if (s.overhang)
+                {
+                    MedinaFacade.Wall(t, $"wall_{key}_lo", L, 0, OverhangY, 3f, 0f, ops.Where(o => o.bottom < OverhangY).ToList(), wall, M("M_Stone_Kadhal"));
+                    MedinaFacade.Wall(t, $"wall_{key}_hi", L, OverhangY, H, 3f + OverhangDepth, -OverhangDepth, ops.Where(o => o.bottom >= OverhangY).ToList(), wall, M("M_Stone_Kadhal"));
+                    MedinaFacade.OverhangJoists(t, L, OverhangY, OverhangDepth, seed);
+                }
+                else MedinaFacade.Wall(t, $"wall_{key}", L, 0, H, 3f, 0f, ops, wall, M("M_Stone_Kadhal"));
+
+                var mason = new MeshBuilder(1);
+                MedinaFacade.Plinth(mason, L, 0f, ops, seed);
+                if (s.quoins) MedinaFacade.Quoins(mason, L, H, FrontZ(H - 1f), seed);
+                mason.ToObject("Masonry", t, $"mason_{key}", new[] { M("M_Stone_Kadhal") });
+                MedinaFacade.Grime(t, L, H, 0f, FrontZ(H - 1f), ops, seed);
+                var rng = new System.Random(seed);
+                for (int i = 0; i < s.patches; i++)
+                {
+                    for (int tries = 0; tries < 12; tries++)
+                    {
+                        float x = Mathf.Lerp(-L / 2 + 0.6f, L / 2 - 0.6f, (float)rng.NextDouble()), y = Mathf.Lerp(1.0f, H - 2.0f, (float)rng.NextDouble());
+                        if (ops.Any(o => x > o.X0 - 0.6f && x < o.X1 + 0.6f && y > o.bottom - 0.6f && y < o.Top + 0.6f)) continue;
+                        MedinaFacade.Patch(t, new Vector3(x, y - 0.4f, FrontZ(y) - 0.004f), 0.7f + (float)rng.NextDouble() * 0.5f, seed + i);
+                        break;
+                    }
+                }
+                foreach (var x in s.spouts) MedinaFacade.Spout(t, x, H, FrontZ(H - 1f), seed);
+            }
             // parapet / cornice
-            Box("Cornice", t, new Vector3(L, 0.16f, 0.24f), wall, new Vector3(0, H - 0.08f, -0.1f));
-            Box("Band", t, new Vector3(L, 0.06f, 0.1f), wall, new Vector3(0, H - 0.4f, -0.04f));
+            float cz = FrontZ(H - 0.5f);
+            Box("Cornice", t, new Vector3(L, 0.16f, 0.24f), wall, new Vector3(0, H - 0.08f, cz - 0.1f));
+            Box("Band", t, new Vector3(L, 0.06f, 0.1f), wall, new Vector3(0, H - 0.4f, cz - 0.04f));
 
-            if (s.door != null) PrefabFactory.Place(MedinaProps.HouseDoor(s.door), t, new Vector3(s.doorX, 0, 0));
-            foreach (var x in s.windowsLow) PrefabFactory.Place(MedinaProps.GrilleWindow(), t, new Vector3(x, 1.45f, 0));
-            foreach (var x in s.windowsHigh) PrefabFactory.Place(MedinaProps.GrilleWindow(), t, new Vector3(x, 4.6f, 0));
-            if (!float.IsNaN(s.mouchX)) PrefabFactory.Place(MedinaProps.Moucharabieh(s.mouchMat), t, new Vector3(s.mouchX, 3.6f, 0));
+            if (s.kind != Kind.Shop && s.door != null)
+            {
+                var d = PrefabFactory.Place(MedinaDoors.Prefab(s.door), t, new Vector3(s.doorX, 0, 0));
+                DoorInstances[s.door] = d.transform;
+            }
+            foreach (var w in s.windows) PrefabFactory.Place(MedinaFacade.WindowPrefab(w.t, w.paint), t, new Vector3(w.x, w.y, FrontZ(w.y)));
+            if (!float.IsNaN(s.mouchX)) PrefabFactory.Place(MedinaProps.Moucharabieh(s.mouchMat), t, new Vector3(s.mouchX, s.mouchY, FrontZ(s.mouchY)));
             if (s.climber != null) PrefabFactory.Place(MedinaProps.Climber(s.climber, 1.8f, 3.6f, Mathf.RoundToInt(s.z0 * 10) + 7), t, new Vector3(s.climberX, 0, 0));
-            if (s.spill != null) PrefabFactory.Place(MedinaProps.Spill(s.spill, Mathf.Min(L - 0.4f, 2.6f), Mathf.RoundToInt(s.z0) + 3), t, new Vector3(0, H - 0.1f, -0.1f));
+            if (s.spill != null) PrefabFactory.Place(MedinaProps.Spill(s.spill, Mathf.Min(L - 0.4f, 2.6f), Mathf.RoundToInt(s.z0) + 3), t, new Vector3(0, H - 0.1f, cz - 0.1f));
             if (!float.IsNaN(s.potX)) PrefabFactory.Place(MedinaProps.PottedPlant(s.potLeaf, 0.9f), t, new Vector3(s.potX, 0, -0.35f), new Vector3(0, s.z0 * 37f, 0));
-            if (s.wallLantern) PrefabFactory.Place(MedinaProps.WallLantern(), t, new Vector3(s.wallLanternX, 3.1f, 0));
+            if (s.wallLantern) PrefabFactory.Place(MedinaProps.WallLantern(), t, new Vector3(s.wallLanternX, 3.1f, FrontZ(3.1f)));
         }
 
         // ------------------------------------------------------------------ shops
-        static void BuildShopShell(Spec s, Transform t, float L, float H, Material wall)
+        static MedinaFacade.Opening BuildShopShell(Spec s, Transform t, float L, float H, Material wall)
         {
-            float ow = Mathf.Min(L - 0.8f, 2.3f), pw = (L - ow) / 2, oh = 2.45f, depth = 2.45f;
+            bool workshop = s.shop == "Workshop";
+            var design = workshop ? MedinaDoors.Designs[s.door] : null;
+            float ow = workshop ? design.Width : Mathf.Min(L - 0.8f, 2.3f), pw = (L - ow) / 2, oh = workshop ? design.Height : 2.45f, depth = 2.45f;
+            float floorH = workshop ? 0.06f : 0.42f;
             foreach (var sx in new[] { -1, 1 })
             {
                 Box("Pier", t, new Vector3(pw, H, 3f), wall, new Vector3(sx * (ow / 2 + pw / 2), H / 2, 1.5f), null, true);
-                Box("PierBase", t, new Vector3(pw, 0.55f, 0.06f), M("M_Kadhal"), new Vector3(sx * (ow / 2 + pw / 2), 0.275f, -0.03f));
+                if (!workshop) Box("PierBase", t, new Vector3(pw, 0.55f, 0.06f), M("M_Stone_Kadhal"), new Vector3(sx * (ow / 2 + pw / 2), 0.275f, -0.03f));
             }
             Box("Upper", t, new Vector3(ow, H - oh, 3f), wall, new Vector3(0, oh + (H - oh) / 2, 1.5f), null, true);
             Box("Back", t, new Vector3(ow, oh, 0.3f), M("M_Plaster_Interior"), new Vector3(0, oh / 2, depth + 0.15f), null, true);
             Box("InnerSideL", t, new Vector3(0.02f, oh, depth), M("M_Plaster_Interior"), new Vector3(-ow / 2 + 0.01f, oh / 2, depth / 2));
             Box("InnerSideR", t, new Vector3(0.02f, oh, depth), M("M_Plaster_Interior"), new Vector3(ow / 2 - 0.01f, oh / 2, depth / 2));
-            Box("Platform", t, new Vector3(ow, 0.42f, depth), M("M_Wood_Dark"), new Vector3(0, 0.21f, depth / 2), null, true);
-            Box("PlatformFace", t, new Vector3(ow, 0.42f, 0.04f), M("M_Kadhal"), new Vector3(0, 0.21f, -0.0f));
-            Box("Lintel", t, new Vector3(ow + 0.3f, 0.16f, 0.2f), M("M_Wood_Dark"), new Vector3(0, oh + 0.08f, -0.06f));
+            Box("Platform", t, new Vector3(ow, floorH, depth), M(workshop ? "M_Flagstone" : "M_Wood_Dark"), new Vector3(0, floorH / 2, depth / 2), null, true);
+            if (!workshop) Box("PlatformFace", t, new Vector3(ow, floorH, 0.04f), M("M_Stone_Kadhal"), new Vector3(0, floorH / 2, 0f));
             for (int i = 0; i < 4; i++)
-                Box("CeilBeam", t, new Vector3(ow, 0.1f, 0.1f), M("M_Wood_Dark"), new Vector3(0, oh - 0.05f, 0.3f + i * 0.6f));
-            // propped-up shutter, the traditional souk awning
-            string shutter = s.z0 % 2 < 1 ? "M_Shutter_Green" : "M_Shutter_Blue";
-            var hinge = Group("Shutter", t, new Vector3(0, oh + 0.2f, -0.12f), Quaternion.Euler(68, 0, 0));
-            Box("Panel", hinge.transform, new Vector3(ow + 0.1f, 0.85f, 0.04f), M(shutter), new Vector3(0, -0.425f, 0));
-            foreach (var sx in new[] { -1f, 1f })
-                Cylinder("Prop", t, 0.018f, 1.0f, M("M_Wood"), new Vector3(sx * (ow / 2 - 0.05f), oh - 0.05f, -0.45f), new Vector3(-55, 0, 0));
+                Box("CeilBeam", t, new Vector3(ow, 0.1f, 0.1f), M("M_WoodAged"), new Vector3(0, oh - 0.05f, 0.3f + i * 0.6f));
+            if (workshop)
+            {
+                var d = PrefabFactory.Place(MedinaDoors.Prefab(s.door), t, Vector3.zero);
+                DoorInstances[s.door] = d.transform;
+                // the open workshop must stay closed to the player: invisible blocker at the threshold
+                var block = Group("Blocker", t, new Vector3(0, 1.2f, 0.3f)).AddComponent<BoxCollider>();
+                block.size = new Vector3(ow, 2.4f, 0.2f);
+            }
+            else
+            {
+                Box("Lintel", t, new Vector3(ow + 0.3f, 0.16f, 0.2f), M("M_WoodAged"), new Vector3(0, oh + 0.08f, -0.06f));
+                // propped-up shutter, the traditional souk awning
+                string shutter = s.z0 % 2 < 1 ? "M_Shutter_Green" : "M_Shutter_Blue";
+                var hinge = Group("Shutter", t, new Vector3(0, oh + 0.2f, -0.12f), Quaternion.Euler(68, 0, 0));
+                Box("Panel", hinge.transform, new Vector3(ow + 0.1f, 0.85f, 0.04f), M(shutter), new Vector3(0, -0.425f, 0));
+                foreach (var sx in new[] { -1f, 1f })
+                    Cylinder("Prop", t, 0.018f, 1.0f, M("M_WoodAged"), new Vector3(sx * (ow / 2 - 0.05f), oh - 0.05f, -0.45f), new Vector3(-55, 0, 0));
+            }
             // warm interior glow
-            PointLight("ShopGlow", t, new Vector3(0, 2.0f, 1.3f), new Color(1f, 0.72f, 0.45f), 0.9f, 3.2f);
+            PointLight("ShopGlow", t, new Vector3(0, 2.0f, 1.3f), new Color(1f, 0.72f, 0.45f), workshop ? 1.4f : 0.9f, 3.2f);
             ShopGoods(s.shop, t, ow, oh, depth);
+            return new MedinaFacade.Opening { cx = 0, bottom = 0, width = ow + (workshop ? design.Band * 2 : 0.1f), spring = oh + 0.3f, reveal = 0.1f };
         }
 
         static void Shelf(Transform t, float ow, float y, float depthZ, float d = 0.28f) =>
@@ -363,6 +426,37 @@ namespace PortesDeTunisie.EditorTools
                     PrefabFactory.Place(MedinaProps.Lantern(false, 0.3f), g, new Vector3(0, oh - 0.05f, 1.0f));
                     break;
                 }
+                case "Workshop": // coppersmith at work (inspired by Souk En-Nhas, the coppersmiths' souk of Tunis)
+                {
+                    float fy = 0.06f;
+                    var wb = new MeshBuilder(3);
+                    // anvil on its wooden block, low workbench, brazier
+                    wb.BevelBox(1, new Vector3(-0.2f, fy + 0.2f, 1.3f), new Vector3(0.32f, 0.4f, 0.32f), 0.02f, Quaternion.identity);
+                    wb.BevelBox(0, new Vector3(-0.2f, fy + 0.46f, 1.3f), new Vector3(0.36f, 0.12f, 0.16f), 0.015f, Quaternion.identity);
+                    wb.BevelBox(0, new Vector3(-0.2f, fy + 0.43f, 1.3f), new Vector3(0.12f, 0.08f, 0.1f), 0.01f, Quaternion.identity);
+                    wb.BevelBox(1, new Vector3(0.45f, fy + 0.35f, 2.05f), new Vector3(0.9f, 0.06f, 0.5f), 0.01f, Quaternion.identity);
+                    foreach (var sx in new[] { -0.38f, 0.38f }) wb.BevelBox(1, new Vector3(0.45f + sx, fy + 0.16f, 2.05f), new Vector3(0.06f, 0.32f, 0.44f), 0.01f, Quaternion.identity);
+                    for (int i = 0; i < 3; i++)
+                    {
+                        // hammers laid on the bench
+                        wb.AddMesh(1, MedinaKit.CylinderMesh, Matrix4x4.TRS(new Vector3(0.2f + i * 0.2f, fy + 0.4f, 1.95f), Quaternion.Euler(90, 15 * i, 0), new Vector3(0.025f, 0.13f, 0.025f)));
+                        wb.BevelBox(0, new Vector3(0.2f + i * 0.2f + Mathf.Sin(15 * i * Mathf.Deg2Rad) * 0.13f, fy + 0.41f, 1.95f + 0.13f), new Vector3(0.09f, 0.04f, 0.04f), 0.006f, Quaternion.Euler(0, 15 * i, 0));
+                    }
+                    wb.ToObject("Workbench", g, "workshop_bench", new[] { M("M_Iron_Aged"), M("M_WoodAged"), M("M_Copper") });
+                    var brazier = Mesh("Brazier", g, MedinaMeshes.Lathe("lathe_brazier", new[] { new Vector2(0, 0), new Vector2(0.12f, 0), new Vector2(0.2f, 0.18f), new Vector2(0.22f, 0.2f), new Vector2(0.18f, 0.2f), new Vector2(0, 0.14f) }, 20), M("M_Iron_Aged"), new Vector3(-0.6f, fy, 0.9f));
+                    Sphere("Embers", g, 0.13f, M("M_LanternGlow_Color"), new Vector3(-0.6f, fy + 0.15f, 0.9f), new Vector3(1.2f, 0.35f, 1.2f));
+                    PointLight("EmberGlow", g, new Vector3(-0.6f, fy + 0.5f, 0.9f), new Color(1f, 0.5f, 0.25f), 1.2f, 2.2f);
+                    for (int i = 0; i < 5; i++)
+                        PrefabFactory.Place(MedinaProps.CopperTray(0.16f + (i % 3) * 0.06f), g, new Vector3(-ow / 2 + 0.3f + i * 0.35f, 1.3f + (i % 2) * 0.5f, depth - 0.03f), new Vector3(-90, 0, 0));
+                    PrefabFactory.Place(MedinaProps.CopperPot("M_Copper", false), g, new Vector3(0.75f, fy, 1.0f), new Vector3(0, 30, 0), 1.3f);
+                    PrefabFactory.Place(MedinaProps.CopperPot("M_Copper", true), g, new Vector3(0.45f, fy + 0.38f, 2.15f), new Vector3(0, 70, 0), 0.9f);
+                    PrefabFactory.Place(MedinaProps.CopperTray(0.24f), g, new Vector3(-0.2f, fy + 0.53f, 1.3f), new Vector3(0, 0, 0));
+                    PrefabFactory.Place(MedinaProps.Stool(), g, new Vector3(0.1f, fy, 0.95f), new Vector3(0, 25, 0));
+                    PrefabFactory.Place(MedinaProps.Lantern(false, 0.35f), g, new Vector3(0, oh - 0.05f, 1.4f));
+                    // finished wares outside the door
+                    PrefabFactory.Place(MedinaProps.CopperPot("M_Copper", false), g, new Vector3(-ow / 2 - 0.55f, 0, -0.35f), new Vector3(0, 10, 0), 1.5f);
+                    break;
+                }
                 case "Basketry": // woven alfa-grass baskets and mats
                 {
                     for (int i = 0; i < 6; i++)
@@ -380,6 +474,20 @@ namespace PortesDeTunisie.EditorTools
         }
 
         // ================================================================== sabat passages and arches
+        /// <summary>Renders a shared multi-material mesh at a local pose.</summary>
+        static GameObject MultiMesh(string name, Transform parent, Mesh mesh, Material[] mats, Vector3 pos, Vector3 euler)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(parent, false);
+            go.transform.localPosition = pos; go.transform.localRotation = Quaternion.Euler(euler);
+            go.AddComponent<MeshFilter>().sharedMesh = mesh;
+            go.AddComponent<MeshRenderer>().sharedMaterials = mats;
+            GameObjectUtility.SetStaticEditorFlags(go, StaticEditorFlags.ContributeGI | StaticEditorFlags.BatchingStatic | StaticEditorFlags.ReflectionProbeStatic | StaticEditorFlags.OccluderStatic | StaticEditorFlags.OccludeeStatic);
+            return go;
+        }
+
+        static Material[] AblaqMats => new[] { M("M_Stone_Light"), M("M_Stone_Dark"), M("M_Mortar") };
+
         /// <summary>A vaulted passage under a room bridging the street (sabat). Front face toward -Z.</summary>
         static Transform Sabat(string name, float z0, float z1, float spring, float wallTop, bool monumentalFront)
         {
@@ -399,36 +507,36 @@ namespace PortesDeTunisie.EditorTools
             Mesh("Spandrel_Front", t, spandrel, wallMat, new Vector3(0, 0, -len / 2 + 0.25f));
             Mesh("Spandrel_Back", t, spandrel, wallMat, new Vector3(0, 0, len / 2 - 0.25f), new Vector3(0, 180, 0));
             Mesh("Vault", t, MedinaMeshes.BarrelVault($"vault_{name}", ow, len), wallMat, new Vector3(0, spring, -len / 2));
-            Box("Room", t, new Vector3(W, wallTop - spTop, len), wallMat, new Vector3(0, spTop + (wallTop - spTop) / 2, 0));
-            var voussoir = MedinaMeshes.ArchFrame($"arch_{name}", ow, spring, 0f, 0.38f, 0.42f, 28, 9);
-            Mesh("Arch_Front", t, voussoir, M("M_Voussoir"), new Vector3(0, 0, -len / 2 - 0.16f));
-            Mesh("Arch_Back", t, voussoir, M("M_Voussoir"), new Vector3(0, 0, len / 2 + 0.16f), new Vector3(0, 180, 0));
+            // the room above, with real window openings on the street face
+            var roomOps = new List<MedinaFacade.Opening>();
+            if (monumentalFront) { roomOps.Add(MedinaFacade.WindowOpening(WindowType.GrilleHood, -1.1f, top + 2.4f)); roomOps.Add(MedinaFacade.WindowOpening(WindowType.GrilleHood, 1.1f, top + 2.4f)); }
+            else roomOps.Add(MedinaFacade.WindowOpening(WindowType.Small, -1.0f, top + 1.0f));
+            MedinaFacade.Wall(t, $"sabat_room_{name}", W, spTop, wallTop, len, -len / 2, roomOps, wallMat, wallMat, true, true);
+            foreach (var o in roomOps)
+                PrefabFactory.Place(MedinaFacade.WindowPrefab(o.width > 0.6f ? WindowType.GrilleHood : WindowType.Small), t, new Vector3(o.cx, o.bottom, -len / 2));
+
+            // arches of individual voussoirs, alternating light and dark stone, with keystone and imposts
+            var back = new MeshBuilder(3);
+            MedinaMasonry.Arch(back, ow, spring, 0f, 0.36f, 0.12f, 13, true, true, name.Length * 7);
+            MultiMesh("Arch_Back", t, back.ToMesh($"sabat_arch_back_{name}"), AblaqMats, new Vector3(0, 0, len / 2), new Vector3(0, 180, 0));
+            var front = new MeshBuilder(3);
+            MedinaMasonry.Arch(front, ow, spring, 0f, 0.36f, 0.12f, 13, true, true, name.Length * 7 + 1);
+            if (monumentalFront) MedinaMasonry.Alfiz(front, hw + 0.56f, top + 0.56f, 0.28f, 0.1f, 5);
+            MultiMesh("Arch_Front", t, front.ToMesh($"sabat_arch_front_{name}"), monumentalFront ? new[] { M("M_Stone_Light"), M("M_Stone_Dark"), M("M_Mortar") } : AblaqMats, new Vector3(0, 0, -len / 2), Vector3.zero);
             Box("Cornice", t, new Vector3(W + 0.1f, 0.16f, len + 0.5f), wallMat, new Vector3(0, wallTop - 0.08f, 0));
             PrefabFactory.Place(MedinaProps.Lantern(false, 0.5f), t, new Vector3(0, top - 0.02f, 0));
 
             if (monumentalFront)
             {
-                // alfiz (rectangular stone frame around the arch), carved plaster, green tiled hood, wall lanterns
-                float fz = -len / 2 - 0.15f;
-                var k = M("M_Kadhal");
-                Box("Alfiz_T", t, new Vector3(ow + 1.4f, 0.28f, 0.3f), k, new Vector3(0, top + 0.6f, fz));
-                Box("Alfiz_L", t, new Vector3(0.28f, top + 0.74f, 0.3f), k, new Vector3(-ow / 2 - 0.56f, (top + 0.74f) / 2, fz));
-                Box("Alfiz_R", t, new Vector3(0.28f, top + 0.74f, 0.3f), k, new Vector3(ow / 2 + 0.56f, (top + 0.74f) / 2, fz));
-                Box("Frieze", t, new Vector3(ow + 1.2f, 0.6f, 0.06f), M("M_Stucco"), new Vector3(0, top + 1.2f, -len / 2 - 0.03f));
-                var hood = Group("TileHood", t, new Vector3(0, top + 1.75f, -len / 2 - 0.3f), Quaternion.Euler(26, 0, 0));
+                // carved plaster frieze and green tiled hood above the stone frame
+                Box("Frieze", t, new Vector3(ow + 1.2f, 0.6f, 0.06f), M("M_Stucco"), new Vector3(0, top + 1.25f, -len / 2 - 0.03f));
+                var hood = Group("TileHood", t, new Vector3(0, top + 1.8f, -len / 2 - 0.3f), Quaternion.Euler(26, 0, 0));
                 Box("Tiles", hood.transform, new Vector3(ow + 1.8f, 0.06f, 0.65f), M("M_Glaze_Green"), Vector3.zero);
                 for (int i = 0; i < 14; i++)
                     Cylinder("Ridge", hood.transform, 0.03f, 0.65f, M("M_Glaze_Green"), new Vector3(Mathf.Lerp(-(ow + 1.6f) / 2, (ow + 1.6f) / 2, i / 13f), 0.035f, 0), new Vector3(90, 0, 0));
-                PrefabFactory.Place(MedinaProps.GrilleWindow(), t, new Vector3(-1.1f, top + 2.6f, -len / 2));
-                PrefabFactory.Place(MedinaProps.GrilleWindow(), t, new Vector3(1.1f, top + 2.6f, -len / 2));
-                PrefabFactory.Place(MedinaProps.WallLantern(), t, new Vector3(-ow / 2 - 0.95f, 2.9f, -len / 2), new Vector3(0, 0, 0));
-                PrefabFactory.Place(MedinaProps.WallLantern(), t, new Vector3(ow / 2 + 0.95f, 2.9f, -len / 2));
             }
             else
-            {
-                PrefabFactory.Place(MedinaProps.Moucharabieh("M_Shutter_Blue"), t, new Vector3(0.2f, top + 0.9f, -len / 2));
-                PrefabFactory.Place(MedinaProps.GrilleWindow(), t, new Vector3(-0.6f, top + 1.0f, len / 2), new Vector3(0, 180, 0));
-            }
+                PrefabFactory.Place(MedinaProps.Moucharabieh("M_Shutter_Blue"), t, new Vector3(0.5f, top + 0.9f, -len / 2));
             return t;
         }
 
@@ -453,7 +561,7 @@ namespace PortesDeTunisie.EditorTools
         static void BuildCanopy()
         {
             var c = Group("Souk_Canopy", _env).transform;
-            var reed = M("M_ReedMat"); var beam = M("M_Wood_Dark");
+            var reed = M("M_ReedMat"); var beam = M("M_WoodAged");
             var openings = new HashSet<int> { 12, 24 }; // gaps in the matting: pools of sunlight
             for (float z = MedinaLayout.SoukStart; z < MedinaLayout.SoukEnd; z += 1f)
             {
@@ -463,8 +571,7 @@ namespace PortesDeTunisie.EditorTools
                 Box("Beam", piece.transform, new Vector3(hw * 2 + 0.6f, 0.12f, 0.12f), beam, new Vector3(0, 0, -0.5f));
                 if (Mathf.RoundToInt(z) % 3 == 0) Box("Purlin", piece.transform, new Vector3(0.08f, 0.08f, 1.02f), beam, new Vector3(Mathf.Sin(z) * 0.6f, 0.1f, 0));
                 if (openings.Contains(Mathf.RoundToInt(z))) continue;
-                var q = Mesh("Reeds", piece.transform, MedinaMeshes.Quad("quad_reed", 1, 1, true), reed, new Vector3(0, 0.08f, -0.5f), new Vector3(90, Mathf.RoundToInt(z) % 2 == 0 ? 0 : 180, 0), new Vector3(hw * 2 + 0.5f, 1.03f, 1));
-                q.transform.localRotation = Quaternion.Euler(90, 0, 0);
+                var q = Mesh("Reeds", piece.transform, MedinaMeshes.Quad("quad_reed", 1, 1, true), reed, new Vector3(0, 0.08f, -0.5f), new Vector3(90, 0, 0), new Vector3(hw * 2 + 0.5f, 1.03f, 1));
             }
             // hanging fabrics strung across the souk
             foreach (var z in new[] { 10.2f, 21.2f, 27.4f })
@@ -488,120 +595,138 @@ namespace PortesDeTunisie.EditorTools
             {
                 float inner = MedinaLayout.HalfWidth(z0 - 0.1f), width = phw - inner + 0.6f;
                 var t = Group(sx < 0 ? "Corner_L" : "Corner_R", P, new Vector3(sx * (inner + width / 2 - 0.05f), 0, z0), Quaternion.LookRotation(Vector3.back)).transform;
-                BuildModuleContent(new Spec { height = 7.2f, plaster = sx < 0 ? "M_Plaster_Sand" : "M_Plaster_White", potX = 0f, potLeaf = sx < 0 ? "M_Leaf_Jasmine" : "M_Leaf_Bougainvillea" }, t, width);
+                BuildModuleContent(new Spec { height = 7.2f, plaster = sx < 0 ? "M_Plaster_Sand" : "M_Plaster_White", potX = 0f, potLeaf = sx < 0 ? "M_Leaf_Jasmine" : "M_Leaf_Bougainvillea", windows = new[] { new Win(SM, 0f, 4.2f) }, quoins = sx > 0 }, t, width, sx < 0 ? "Corner_L" : "Corner_R");
             }
             var L = Group("Placette_Left", P).transform; var R = Group("Placette_Right", P).transform;
-            BuildModule(new Spec { side = -1, z0 = z0, z1 = 37, height = 7.6f, plaster = "M_Plaster_White", windowsLow = new[] { 0.6f }, spill = "M_Leaf_Bougainvillea", climber = "M_Leaf_Bougainvillea", climberX = -1.5f }, L);
-            var fountain = new Spec { side = -1, z0 = 37, z1 = 41.5f, height = 7.0f, plaster = "M_Plaster_Ochre", windowsHigh = new[] { -1.2f, 1.2f } };
+            BuildModule(new Spec { side = -1, z0 = z0, z1 = 37, height = 7.6f, plaster = "M_Plaster_White", windows = new[] { new Win(G, 0.6f, 1.35f), new Win(SH, 0.6f, 4.5f), new Win(SM, -1.5f, 4.6f) }, spill = "M_Leaf_Bougainvillea", climber = "M_Leaf_Bougainvillea", climberX = -1.5f, spouts = new[] { -0.5f }, patches = 1 }, L);
+            var fountain = new Spec { side = -1, z0 = 37, z1 = 41.5f, height = 7.0f, plaster = "M_Plaster_Ochre", windows = new[] { new Win(GH, -1.4f, 4.5f), new Win(GH, 1.4f, 4.5f) } };
             BuildModule(fountain, L);
             BuildFountain(ModuleRoot(fountain, L, "Sabil_Fountain"));
-            BuildModule(new Spec { side = -1, z0 = 41.5f, z1 = z1 + 0.3f, height = 8f, plaster = "M_Plaster_White", door = "Green", doorX = 0.2f, mouchX = 0.2f, mouchMat = "M_Shutter_Green", wallLantern = true, wallLanternX = -1.4f }, L);
+            BuildModule(new Spec { side = -1, z0 = 41.5f, z1 = z1 + 0.3f, height = 8f, plaster = "M_Plaster_White", overhang = true, mouchX = 0.3f, mouchY = 4.1f, mouchMat = "M_Shutter_Green", windows = new[] { new Win(G, -1.6f, 1.35f), new Win(NI, 1.5f, 1.3f) }, wallLantern = true, wallLanternX = 0.3f, quoins = true }, L);
 
-            BuildModule(new Spec { side = 1, z0 = z0, z1 = 36.5f, height = 7.4f, plaster = "M_Plaster_Ochre", windowsLow = new[] { -0.8f }, climber = "M_Leaf_Jasmine", climberX = 1.0f }, R);
-            BuildModule(new Spec { side = 1, z0 = 36.5f, z1 = 41.5f, height = 7f, plaster = "M_Plaster_White", door = "Blue", doorX = 1.2f, windowsHigh = new[] { -1.0f, 1.2f }, mouchX = -1.0f, mouchMat = "M_Wood_Dark" }, R);
-            BuildModule(new Spec { side = 1, z0 = 41.5f, z1 = z1 + 0.3f, height = 8.4f, plaster = "M_Plaster_Sand", windowsLow = new[] { 0.3f }, spill = "M_Leaf_Jasmine" }, R);
+            BuildModule(new Spec { side = 1, z0 = z0, z1 = 36.5f, height = 7.4f, plaster = "M_Plaster_Ochre", windows = new[] { new Win(G, -0.8f, 1.35f), new Win(SM, 0.8f, 4.5f) }, climber = "M_Leaf_Jasmine", climberX = 1.0f, quoins = true, spouts = new[] { 0f } }, R);
+            BuildModule(new Spec { side = 1, z0 = 36.5f, z1 = 41.5f, height = 7f, plaster = "M_Plaster_White", door = "02_Blue", doorX = 1.1f, windows = new[] { new Win(SM, 1.1f, 4.6f) }, mouchX = -1.1f, mouchMat = "M_Wood_Dark", wallLantern = true, wallLanternX = -0.05f }, R);
+            BuildModule(new Spec { side = 1, z0 = 41.5f, z1 = z1 + 0.3f, height = 8.4f, plaster = "M_Plaster_Sand", windows = new[] { new Win(GH, 0.3f, 1.35f), new Win(SH, 0.3f, 4.6f, "M_Shutter_Green") }, spill = "M_Leaf_Jasmine", spouts = new[] { 1.5f }, patches = 1 }, R);
 
             // square life: bench, baskets, stools, potted plants
             var life = Group("Square_Props", P).transform;
-            Box("StoneBench", life, new Vector3(2.0f, 0.45f, 0.5f), M("M_Kadhal"), new Vector3(phw - 0.3f, 0.225f, 34.8f), new Vector3(0, 90, 0), true);
-            PrefabFactory.Place(MedinaProps.Stool(), life, new Vector3(phw - 1.1f, 0, 39.0f), new Vector3(0, 12, 0));
-            PrefabFactory.Place(MedinaProps.Basket(1.4f), life, new Vector3(phw - 0.5f, 0, 38.2f));
-            PrefabFactory.Place(MedinaProps.Basket(1.1f), life, new Vector3(phw - 0.55f, 0.27f, 38.25f), new Vector3(0, 30, 0));
-            PrefabFactory.Place(MedinaProps.Jar("M_Terracotta", "jar"), life, new Vector3(phw - 0.45f, 0, 39.6f), new Vector3(0, 33, 0), 1.6f);
+            var bench = new MeshBuilder(1);
+            bench.BevelBox(0, new Vector3(0, 0.38f, 0), new Vector3(2.0f, 0.1f, 0.5f), 0.02f, Quaternion.identity);
+            foreach (var x in new[] { -0.8f, 0f, 0.8f }) bench.BevelBox(0, new Vector3(x, 0.17f, 0), new Vector3(0.3f, 0.34f, 0.42f), 0.015f, Quaternion.identity);
+            var b = bench.ToObject("StoneBench", life, "square_bench", new[] { M("M_Stone_Kadhal") });
+            b.transform.SetLocalPositionAndRotation(new Vector3(phw - 0.3f, 0, 34.8f), Quaternion.Euler(0, 90, 0));
+            var bc = b.AddComponent<BoxCollider>(); bc.center = new Vector3(0, 0.22f, 0); bc.size = new Vector3(2.0f, 0.45f, 0.5f);
+            PrefabFactory.Place(MedinaProps.Stool(), life, new Vector3(phw - 1.1f, 0, 39.9f), new Vector3(0, 12, 0));
+            PrefabFactory.Place(MedinaProps.Basket(1.4f), life, new Vector3(phw - 0.5f, 0, 42.2f));
+            PrefabFactory.Place(MedinaProps.Basket(1.1f), life, new Vector3(phw - 0.55f, 0.27f, 42.25f), new Vector3(0, 30, 0));
+            PrefabFactory.Place(MedinaProps.Jar("M_Terracotta", "jar"), life, new Vector3(phw - 0.45f, 0, 43.0f), new Vector3(0, 33, 0), 1.6f);
             PrefabFactory.Place(MedinaProps.PottedPlant("M_Leaf_Jasmine", 1.1f), life, new Vector3(-phw + 0.5f, 0, 35.5f));
         }
 
         static void BuildFountain(Transform t)
         {
-            // public wall fountain (sabil): tiled niche in a striped stone arch, marble basin, brass spout
-            float w = 1.7f, spring = 1.9f;
+            // public wall fountain (sabil): tiled niche in an arch of alternating stones, marble basin, brass spout
+            float w = 1.7f, spring = 1.9f, hs = 0.15f;
             var g = Group("Fountain", t).transform;
-            Box("TilePanel", g, new Vector3(w + 0.2f, 2.9f, 0.04f), M("M_Tile_Qallaline"), new Vector3(0, 1.45f, -0.02f));
-            Mesh("Arch", g, MedinaMeshes.ArchFrame("fountain_arch", w, spring, 0.15f, 0.3f, 0.4f, 28, 9), M("M_Voussoir"), new Vector3(0, 0, -0.2f));
-            float top = MedinaMeshes.ArchTop(w, spring, 0.15f);
-            Box("Alfiz_T", g, new Vector3(w + 1.0f, 0.22f, 0.3f), M("M_Kadhal"), new Vector3(0, top + 0.45f, -0.16f));
-            Box("Alfiz_L", g, new Vector3(0.22f, top + 0.56f, 0.3f), M("M_Kadhal"), new Vector3(-w / 2 - 0.39f, (top + 0.56f) / 2, -0.16f));
-            Box("Alfiz_R", g, new Vector3(0.22f, top + 0.56f, 0.3f), M("M_Kadhal"), new Vector3(w / 2 + 0.39f, (top + 0.56f) / 2, -0.16f));
-            Box("Plaque", g, new Vector3(1.2f, 0.4f, 0.05f), M("M_Marble"), new Vector3(0, top + 0.95f, -0.04f));
-            var hood = Group("TileHood", g, new Vector3(0, top + 1.45f, -0.25f), Quaternion.Euler(26, 0, 0));
-            Box("Tiles", hood.transform, new Vector3(w + 1.4f, 0.05f, 0.55f), M("M_Glaze_Green"), Vector3.zero);
-            for (int i = 0; i < 9; i++)
-                Cylinder("Ridge", hood.transform, 0.028f, 0.55f, M("M_Glaze_Green"), new Vector3(Mathf.Lerp(-(w + 1.2f) / 2, (w + 1.2f) / 2, i / 8f), 0.03f, 0), new Vector3(90, 0, 0));
+            var geo = MedinaMasonry.ArchGeo.From(w, spring, hs);
+            float halfW = geo.R + 0.3f + 0.05f, alfizTop = geo.Top + 0.3f + 0.08f;
+            Box("TilePanel", g, new Vector3(halfW * 2, alfizTop, 0.04f), M("M_Tile_Qallaline"), new Vector3(0, alfizTop / 2, -0.02f));
+            var mb = new MeshBuilder(3);
+            MedinaMasonry.Arch(mb, w, spring, hs, 0.3f, 0.2f, 11, true, true, 77);
+            MedinaMasonry.Alfiz(mb, halfW, alfizTop, 0.22f, 0.14f, 78);
+            mb.ToObject("StoneArch", g, "fountain_arch_blocks", AblaqMats);
+            float top = alfizTop + 0.22f;
+            Box("Plaque", g, new Vector3(1.2f, 0.4f, 0.05f), M("M_Marble"), new Vector3(0, top + 0.35f, -0.04f));
+            var hood = Group("TileHood", g, new Vector3(0, top + 0.85f, -0.25f), Quaternion.Euler(26, 0, 0));
+            Box("Tiles", hood.transform, new Vector3(w + 1.6f, 0.05f, 0.55f), M("M_Glaze_Green"), Vector3.zero);
+            for (int i = 0; i < 10; i++)
+                Cylinder("Ridge", hood.transform, 0.028f, 0.55f, M("M_Glaze_Green"), new Vector3(Mathf.Lerp(-(w + 1.4f) / 2, (w + 1.4f) / 2, i / 9f), 0.03f, 0), new Vector3(90, 0, 0));
             // basin
             var marble = M("M_Marble");
             Box("Basin_Front", g, new Vector3(w + 0.1f, 0.62f, 0.1f), marble, new Vector3(0, 0.31f, -0.8f), null, true);
-            Box("Basin_L", g, new Vector3(0.1f, 0.62f, 0.75f), marble, new Vector3(-w / 2 - 0.0f, 0.31f, -0.45f), null, true);
-            Box("Basin_R", g, new Vector3(0.1f, 0.62f, 0.75f), marble, new Vector3(w / 2 + 0.0f, 0.31f, -0.45f), null, true);
+            Box("Basin_L", g, new Vector3(0.1f, 0.62f, 0.75f), marble, new Vector3(-w / 2, 0.31f, -0.45f), null, true);
+            Box("Basin_R", g, new Vector3(0.1f, 0.62f, 0.75f), marble, new Vector3(w / 2, 0.31f, -0.45f), null, true);
             Box("Basin_Lip", g, new Vector3(w + 0.22f, 0.06f, 0.16f), marble, new Vector3(0, 0.64f, -0.82f));
-            Box("Basin_Floor", g, new Vector3(w, 0.3f, 0.75f), M("M_Kadhal"), new Vector3(0, 0.15f, -0.45f));
+            Box("Basin_Floor", g, new Vector3(w, 0.3f, 0.75f), M("M_Stone_Kadhal"), new Vector3(0, 0.15f, -0.45f));
             Mesh("Water", g, MedinaMeshes.Quad("quad_water", w - 0.1f, 0.68f), M("M_Water"), new Vector3(0, 0.52f, -0.77f), new Vector3(90, 0, 0), null, false, false);
-            Cylinder("Spout", g, 0.025f, 0.24f, M("M_Brass"), new Vector3(0, 1.2f, -0.14f), new Vector3(90, 0, 0));
-            Mesh("Rosette", g, MedinaMeshes.Torus("torus_rosette", 0.06f, 0.015f), M("M_Brass"), new Vector3(0, 1.2f, -0.04f));
+            Cylinder("Spout", g, 0.025f, 0.24f, M("M_Brass_Aged"), new Vector3(0, 1.2f, -0.14f), new Vector3(90, 0, 0));
+            Mesh("Rosette", g, MedinaMeshes.Torus("torus_rosette", 0.06f, 0.015f), M("M_Brass_Aged"), new Vector3(0, 1.2f, -0.04f));
             Mesh("Stream", g, MedinaKit.CylinderMesh, M("M_Glass_Clear"), new Vector3(0, 0.86f, -0.26f), null, new Vector3(0.018f, 0.34f, 0.018f), false, false);
-            Cylinder("Cup_Chain", g, 0.004f, 0.5f, M("M_Iron_Black"), new Vector3(0.55f, 1.0f, -0.1f));
+            Cylinder("Cup_Chain", g, 0.004f, 0.5f, M("M_Iron_Aged"), new Vector3(0.55f, 1.0f, -0.1f));
             PrefabFactory.Place(MedinaProps.CopperPot("M_Brass", false), g, new Vector3(0.55f, 0.66f, -0.8f), null, 0.4f);
-            PrefabFactory.Place(MedinaProps.PottedPlant("M_Leaf_Jasmine", 1.0f, "M_Glaze_Green"), g, new Vector3(-w / 2 - 0.75f, 0, -0.35f));
-            PrefabFactory.Place(MedinaProps.PottedPlant("M_Leaf_Bougainvillea", 1.0f), g, new Vector3(w / 2 + 0.75f, 0, -0.35f));
+            PrefabFactory.Place(MedinaProps.PottedPlant("M_Leaf_Jasmine", 1.0f, "M_Glaze_Green"), g, new Vector3(-halfW - 0.55f, 0, -0.4f));
+            PrefabFactory.Place(MedinaProps.PottedPlant("M_Leaf_Bougainvillea", 1.0f), g, new Vector3(halfW + 0.55f, 0, -0.4f));
         }
 
         // ================================================================== the first door (focal point)
+        public static float MonumentalPlaqueY;
+
         static void BuildMonumentalDoor()
         {
             float z = MedinaLayout.PlacetteEnd, W = MedinaLayout.PlacetteHalfWidth * 2 + 0.8f, H = 10.5f;
             var t = Group("MonumentalDoor_Facade", _env, new Vector3(0, 0, z), Quaternion.LookRotation(Vector3.forward)).transform;
-            var wall = M("M_Plaster_White"); var k = M("M_Kadhal");
-            Box("Wall", t, new Vector3(W, H, 3f), wall, new Vector3(0, H / 2, 1.5f), null, true);
-            Box("Plinth", t, new Vector3(W, 0.6f, 0.06f), k, new Vector3(0, 0.3f, -0.03f));
+            var wall = M("M_Plaster_White"); var k = M("M_Stone_Kadhal");
+            var d = MedinaDoors.Designs["01_Monumental"];
+            var geo = MedinaMasonry.ArchGeo.From(d.Width, d.Height, d.Horseshoe);
+            float halfW = geo.R + d.Band + 0.28f + 0.3f, alfizTop = geo.Top + d.Band + 0.22f + 0.3f;
+            float px = halfW + 0.9f;
+            var ops = new List<MedinaFacade.Opening> { MedinaDoors.OpeningFor(d, 0f) };
+            foreach (var sx in new[] { -1f, 1f }) ops.Add(MedinaFacade.WindowOpening(WindowType.GrilleHood, sx * px, 4.9f));
+            MedinaFacade.Wall(t, "wall_monumental", W, 0, H, 3f, 0f, ops, wall, k);
+            var mason = new MeshBuilder(1);
+            MedinaFacade.Plinth(mason, W, 0f, ops, 1234);
+            mason.ToObject("Masonry", t, "mason_monumental", new[] { k });
+            MedinaFacade.Grime(t, W, H, 0f, 0f, ops, 4321);
             Box("Cornice", t, new Vector3(W, 0.2f, 0.3f), wall, new Vector3(0, H - 0.1f, -0.12f));
 
-            float dw = MedinaLayout.MonumentalDoorWidth, ds = MedinaLayout.MonumentalDoorSpring, hs = 0.25f;
-            float top = MedinaMeshes.ArchTop(dw, ds, hs);
-            var door = Group("TheFirstDoor", t).transform;
-            Mesh("DoorLeaf", door, MedinaMeshes.ExtrudedPanel("door_monumental_panel", MedinaMeshes.ArchOutline(dw, ds, hs), 0.14f), M("M_Door_Monumental"), new Vector3(0, 0, -0.1f));
-            Mesh("StripedArch", door, MedinaMeshes.ArchFrame("door_monumental_arch", dw, ds, hs, 0.42f, 0.5f, 32, 11), M("M_Voussoir"), new Vector3(0, 0, -0.25f));
-            // alfiz: rectangular stone frame enclosing the arch, spandrels in carved plaster
-            float ax = dw / 2 + 0.7f, aTop = top + 0.6f;
-            Box("Alfiz_T", door, new Vector3(ax * 2 + 0.3f, 0.3f, 0.34f), k, new Vector3(0, aTop, -0.2f));
-            Box("Alfiz_L", door, new Vector3(0.3f, aTop + 0.15f, 0.34f), k, new Vector3(-ax, (aTop + 0.15f) / 2, -0.2f));
-            Box("Alfiz_R", door, new Vector3(0.3f, aTop + 0.15f, 0.34f), k, new Vector3(ax, (aTop + 0.15f) / 2, -0.2f));
-            Box("Spandrels", door, new Vector3(ax * 2 - 0.3f, aTop - ds, 0.04f), M("M_Stucco"), new Vector3(0, ds + (aTop - ds) / 2, -0.03f));
-            // khoukha knockers: a heavy ring and a lighter one (folk tradition: different sounds for different visitors)
-            MedinaProps.Knocker(door, new Vector3(0.32f, 1.62f, -0.18f), 0.09f);
-            MedinaProps.Knocker(door, new Vector3(0.32f, 1.1f, -0.18f), 0.06f);
-            // steps
-            Box("Step_1", door, new Vector3(dw + 1.6f, 0.14f, 0.7f), M("M_Marble"), new Vector3(0, 0.07f, -0.55f), null, true);
-            Box("Step_2", door, new Vector3(dw + 0.9f, 0.14f, 0.4f), M("M_Marble"), new Vector3(0, 0.21f, -0.4f), null, true);
+            var door = PrefabFactory.Place(MedinaDoors.Prefab("01_Monumental"), t, Vector3.zero);
+            door.name = "TheFirstDoor";
+            DoorInstances["01_Monumental"] = door.transform;
+            // marble steps leading up to the threshold
+            var steps = new MeshBuilder(1);
+            steps.BevelBox(0, new Vector3(0, 0.07f, -0.62f), new Vector3(d.Width + 1.7f, 0.14f, 0.75f), 0.02f, Quaternion.identity);
+            steps.BevelBox(0, new Vector3(0, 0.2f, -0.42f), new Vector3(d.Width + 1.0f, 0.14f, 0.42f), 0.02f, Quaternion.identity);
+            var st = steps.ToObject("Steps", t, "monumental_steps", new[] { M("M_Marble") });
+            var sc = st.AddComponent<BoxCollider>(); sc.center = new Vector3(0, 0.14f, -0.6f); sc.size = new Vector3(d.Width + 1.7f, 0.28f, 0.8f);
 
-            // flanking Qallaline tile panels framed in stone, stone benches below (dukkana)
+            // flanking Qallaline tile panels framed in stone, stone benches below (dukkana), lanterns, windows
             foreach (var sx in new[] { -1f, 1f })
             {
-                float px = sx * (ax + 1.15f);
-                Box("TilePanel", t, new Vector3(1.4f, 2.2f, 0.04f), M("M_Tile_Qallaline"), new Vector3(px, 1.75f, -0.02f));
-                Box("TileFrame_T", t, new Vector3(1.6f, 0.1f, 0.1f), k, new Vector3(px, 2.9f, -0.05f));
-                Box("TileFrame_B", t, new Vector3(1.6f, 0.1f, 0.1f), k, new Vector3(px, 0.6f, -0.05f));
-                Box("TileFrame_L", t, new Vector3(0.1f, 2.4f, 0.1f), k, new Vector3(px - 0.75f, 1.75f, -0.05f));
-                Box("TileFrame_R", t, new Vector3(0.1f, 2.4f, 0.1f), k, new Vector3(px + 0.75f, 1.75f, -0.05f));
-                Box("Dukkana", t, new Vector3(1.5f, 0.45f, 0.5f), k, new Vector3(px, 0.225f, -0.25f), null, true);
-                PrefabFactory.Place(MedinaProps.WallLantern(), t, new Vector3(sx * (ax + 0.05f), 3.95f, -0.2f));
-                PrefabFactory.Place(MedinaProps.Jar("M_Glaze_Green", "jar"), t, new Vector3(sx * (W / 2 - 0.9f), 0, -0.45f), new Vector3(0, sx * 30, 0), 1.6f);
-                PrefabFactory.Place(MedinaProps.PottedPlant("M_Leaf_Jasmine", 1.3f), t, new Vector3(sx * (W / 2 - 1.6f), 0, -0.4f));
-                PrefabFactory.Place(MedinaProps.GrilleWindow(), t, new Vector3(sx * (ax + 1.15f), 5.0f, 0));
+                float x = sx * px;
+                Box("TilePanel", t, new Vector3(1.4f, 2.2f, 0.04f), M("M_Tile_Qallaline"), new Vector3(x, 1.75f, -0.02f));
+                var fr = new MeshBuilder(1);
+                fr.BevelBox(0, new Vector3(x, 2.9f, -0.05f), new Vector3(1.62f, 0.11f, 0.1f), 0.012f, Quaternion.identity);
+                fr.BevelBox(0, new Vector3(x, 0.6f, -0.05f), new Vector3(1.62f, 0.11f, 0.1f), 0.012f, Quaternion.identity);
+                fr.BevelBox(0, new Vector3(x - 0.755f, 1.75f, -0.05f), new Vector3(0.11f, 2.2f, 0.1f), 0.012f, Quaternion.identity);
+                fr.BevelBox(0, new Vector3(x + 0.755f, 1.75f, -0.05f), new Vector3(0.11f, 2.2f, 0.1f), 0.012f, Quaternion.identity);
+                fr.BevelBox(0, new Vector3(x, 0.225f, -0.27f), new Vector3(1.55f, 0.45f, 0.52f), 0.02f, Quaternion.identity);
+                var frGo = fr.ToObject(sx < 0 ? "TileFrame_L" : "TileFrame_R", t, $"monumental_tileframe_{(sx < 0 ? "L" : "R")}", new[] { k });
+                var bcol = frGo.AddComponent<BoxCollider>(); bcol.center = new Vector3(x, 0.225f, -0.27f); bcol.size = new Vector3(1.55f, 0.45f, 0.52f);
+                PrefabFactory.Place(MedinaProps.WallLantern(), t, new Vector3(x, 3.55f, 0));
+                PrefabFactory.Place(MedinaFacade.WindowPrefab(WindowType.GrilleHood), t, new Vector3(x, 4.9f, 0));
+                PrefabFactory.Place(MedinaProps.Jar("M_Glaze_Green", "jar"), t, new Vector3(sx * (W / 2 - 0.45f), 0, -0.45f), new Vector3(0, sx * 30, 0), 1.6f);
+                PrefabFactory.Place(MedinaProps.PottedPlant("M_Leaf_Jasmine", 1.3f), t, new Vector3(sx * 2.55f, 0, -0.75f));
             }
-            // marble plaque (the ancient inscription - text added in Milestone 3), carved frieze, tiled hood
-            Box("Plaque", t, new Vector3(2.0f, 0.75f, 0.08f), M("M_Marble"), new Vector3(0, aTop + 0.85f, -0.08f));
-            Box("PlaqueFrame", t, new Vector3(2.2f, 0.95f, 0.05f), k, new Vector3(0, aTop + 0.85f, -0.03f));
-            Box("Frieze", t, new Vector3(W - 1.6f, 0.75f, 0.06f), M("M_Stucco"), new Vector3(0, aTop + 2.0f, -0.03f));
-            var hood = Group("TileHood", t, new Vector3(0, aTop + 2.65f, -0.35f), Quaternion.Euler(26, 0, 0));
+            // marble plaque (the ancient inscription is added with the interaction milestone), carved frieze, tiled hood
+            MonumentalPlaqueY = alfizTop + 0.6f;
+            Box("Plaque", t, new Vector3(2.0f, 0.75f, 0.08f), M("M_Marble"), new Vector3(0, MonumentalPlaqueY, -0.08f));
+            var pf = new MeshBuilder(1);
+            pf.BevelBox(0, new Vector3(0, MonumentalPlaqueY, -0.035f), new Vector3(2.24f, 0.98f, 0.07f), 0.015f, Quaternion.identity);
+            pf.ToObject("PlaqueFrame", t, "monumental_plaqueframe", new[] { k });
+            Box("Frieze", t, new Vector3(W - 1.6f, 0.75f, 0.06f), M("M_Stucco"), new Vector3(0, alfizTop + 1.6f, -0.03f));
+            var hood = Group("TileHood", t, new Vector3(0, alfizTop + 2.25f, -0.35f), Quaternion.Euler(26, 0, 0));
             Box("Tiles", hood.transform, new Vector3(W - 1.0f, 0.06f, 0.75f), M("M_Glaze_Green"), Vector3.zero);
             for (int i = 0; i < 22; i++)
                 Cylinder("Ridge", hood.transform, 0.032f, 0.75f, M("M_Glaze_Green"), new Vector3(Mathf.Lerp(-(W - 1.2f) / 2, (W - 1.2f) / 2, i / 21f), 0.04f, 0), new Vector3(90, 0, 0));
+            var br = new MeshBuilder(1);
             for (int i = 0; i < 6; i++)
-                Cube("Bracket", t, new Vector3(0.08f, 0.22f, 0.4f), M("M_Wood_Dark"), new Vector3(Mathf.Lerp(-(W - 1.4f) / 2, (W - 1.4f) / 2, i / 5f), aTop + 2.5f, -0.2f));
+                br.BevelBox(0, new Vector3(Mathf.Lerp(-(W - 1.4f) / 2, (W - 1.4f) / 2, i / 5f), alfizTop + 2.1f, -0.2f), new Vector3(0.08f, 0.22f, 0.4f), 0.012f, Quaternion.identity);
+            br.ToObject("HoodBrackets", t, "monumental_brackets", new[] { M("M_WoodAged") });
             PrefabFactory.Place(MedinaProps.Spill("M_Leaf_Bougainvillea", 3.0f, 99), t, new Vector3(-2.8f, H - 0.1f, -0.1f));
 
             // a warm accent so the door reads as the destination even in shade
             var accent = Group("DoorAccentLight", t, new Vector3(0, 5.5f, -4.5f), Quaternion.Euler(35, 0, 0)).AddComponent<Light>();
-            accent.type = LightType.Spot; accent.spotAngle = 55; accent.innerSpotAngle = 25; accent.range = 12; accent.intensity = 3.5f;
+            accent.type = LightType.Spot; accent.spotAngle = 55; accent.innerSpotAngle = 25; accent.range = 12; accent.intensity = 2.5f;
             accent.color = new Color(1f, 0.78f, 0.52f); accent.shadows = LightShadows.Soft;
         }
 
@@ -658,7 +783,7 @@ namespace PortesDeTunisie.EditorTools
 
         // ================================================================== lighting & post
         /// <summary>Warm mid-afternoon sun shining up the street towards the door (from behind the arriving player).</summary>
-        public static readonly Quaternion SunRotation = Quaternion.Euler(40f, 18f, 0f);
+        public static readonly Quaternion SunRotation = Quaternion.Euler(38f, 32f, 0f);
 
         static void BuildLighting(Transform parent)
         {
@@ -750,8 +875,74 @@ namespace PortesDeTunisie.EditorTools
             Shot(parent, "CM_02_Souk_HighThreeQuarter", new Vector3(1.3f, 3.35f, 6.9f), new Vector3(0.4f, 1.0f, 18f), 52f, 10);
             Shot(parent, "CM_03_Souk_UnderSabat", new Vector3(-0.2f, 2.0f, 18.6f), new Vector3(0.6f, 1.6f, 31f), 46f, 10);
             Shot(parent, "CM_04_Square_LowToDoor", new Vector3(-2.6f, 0.9f, 33.2f), new Vector3(0.2f, 3.6f, 47f), 48f, 10);
-            Shot(parent, "CM_05_Inscription_CloseUp", new Vector3(0.3f, 4.6f, 40.6f), new Vector3(0, 6.1f, 47f), 34f, 10);
+            Shot(parent, "CM_05_Inscription_CloseUp", new Vector3(0.3f, MonumentalPlaqueY - 1.3f, 41.2f), new Vector3(0, MonumentalPlaqueY - 0.2f, 47f), 34f, 10);
             Shot(parent, "CM_06_Fountain_Detail", new Vector3(-1.4f, 1.6f, 37.0f), new Vector3(-4.4f, 1.3f, 39.3f), 45f, 10);
+
+            // Quality-control / showcase shots of the doors and facades (priority 0: inspection only)
+            var qc = Group("_QC_Shots", parent).transform;
+            Shot(qc, "QC_01_Wide_Square_And_Street", new Vector3(3.6f, 5.2f, 45.6f), new Vector3(-0.6f, 1.2f, 30f), 62f, 0);
+            DoorShot(qc, "QC_02_Door_Monumental", "01_Monumental", new Vector3(0.7f, 1.85f, -5.2f), new Vector3(0, 2.45f, 0), 42f);
+            DoorShot(qc, "QC_03_Door_Blue", "02_Blue", new Vector3(0.55f, 1.45f, -2.7f), new Vector3(0, 1.38f, 0), 40f);
+            DoorShot(qc, "QC_04_Detail_Knockers", "01_Monumental", new Vector3(-0.15f, 1.5f, -1.35f), new Vector3(0.25f, 1.38f, 0), 30f);
+            DoorShot(qc, "QC_05_Detail_AgedWood", "03_Aged", new Vector3(-0.45f, 1.35f, -1.7f), new Vector3(0.15f, 1.15f, 0), 38f);
+            Shot(qc, "QC_06_Facades_Windows", new Vector3(3.0f, 1.7f, 33.0f), new Vector3(-4.5f, 3.8f, 41.5f), 55f, 0);
+            DoorShot(qc, "QC_07_Door_Artisan", "04_Artisan", new Vector3(1.6f, 1.7f, -3.2f), new Vector3(0.5f, 1.9f, 0), 50f);
+            DoorShot(qc, "QC_08_Door_Ochre", "02_Ochre", new Vector3(0.6f, 1.45f, -2.0f), new Vector3(0, 1.4f, 0), 48f);
+            DoorShot(qc, "QC_09_Door_Green", "02_Green", new Vector3(-0.5f, 1.45f, -2.0f), new Vector3(0, 1.35f, 0), 48f);
+            DoorShot(qc, "QC_10_Door_AgedArched", "03_AgedArched", new Vector3(0.5f, 1.45f, -2.0f), new Vector3(0, 1.4f, 0), 48f);
+        }
+
+        /// <summary>A shot framed in a door's own frame (door faces its local -Z).</summary>
+        static void DoorShot(Transform parent, string name, string doorId, Vector3 localPos, Vector3 localLook, float fov)
+        {
+            if (!DoorInstances.TryGetValue(doorId, out var d)) { Debug.LogWarning($"[Medina] No door instance {doorId} for {name}"); return; }
+            Shot(parent, name, d.TransformPoint(localPos), d.TransformPoint(localLook), fov, 0);
+        }
+
+        /// <summary>Darker, damp strip where the paving meets the walls (contact grime).</summary>
+        static void GroundGrime(Transform g)
+        {
+            var mb = new MeshBuilder(1);
+            for (float z = MedinaLayout.StreetStart; z < MedinaLayout.PlacetteStart - 0.01f; z += 0.5f)
+                foreach (var side in new[] { -1f, 1f })
+                {
+                    float za = z, zb = Mathf.Min(z + 0.5f, MedinaLayout.PlacetteStart);
+                    Vector3 W(float zz, float inset) => MedinaLayout.Centre(zz) + MedinaLayout.Right(zz) * side * (MedinaLayout.HalfWidth(zz) - inset) + Vector3.up * 0.012f;
+                    mb.Poly(0, new[] { W(za, -0.05f), W(zb, -0.05f), W(zb, 0.6f), W(za, 0.6f) }, Vector3.up,
+                        new[] { new Vector2(za * 0.5f, 0), new Vector2(zb * 0.5f, 0), new Vector2(zb * 0.5f, 1), new Vector2(za * 0.5f, 1) });
+                }
+            float phw = MedinaLayout.PlacetteHalfWidth, z0 = MedinaLayout.PlacetteStart, z1 = MedinaLayout.PlacetteEnd;
+            foreach (var side in new[] { -1f, 1f })
+                mb.Poly(0, new[] { new Vector3(side * (phw + 0.05f), 0.012f, z0), new Vector3(side * (phw + 0.05f), 0.012f, z1), new Vector3(side * (phw - 0.6f), 0.012f, z1), new Vector3(side * (phw - 0.6f), 0.012f, z0) }, Vector3.up,
+                    new[] { new Vector2(z0 * 0.5f, 0), new Vector2(z1 * 0.5f, 0), new Vector2(z1 * 0.5f, 1), new Vector2(z0 * 0.5f, 1) });
+            mb.Poly(0, new[] { new Vector3(-phw, 0.012f, z1 + 0.05f), new Vector3(phw, 0.012f, z1 + 0.05f), new Vector3(phw, 0.012f, z1 - 0.7f), new Vector3(-phw, 0.012f, z1 - 0.7f) }, Vector3.up,
+                new[] { new Vector2(0, 0), new Vector2(phw, 0), new Vector2(phw, 1), new Vector2(0, 1) });
+            var go = mb.ToObject("Ground_ContactGrime", g, "ground_grime", new[] { M("M_GroundGrime") });
+            go.GetComponent<MeshRenderer>().shadowCastingMode = ShadowCastingMode.Off;
+        }
+
+        /// <summary>Sharper sun shadows (door reliefs, studs) and stronger ambient occlusion in creases.</summary>
+        static void ConfigureRendering()
+        {
+            var asset = AssetDatabase.LoadAssetAtPath<UniversalRenderPipelineAsset>("Assets/Settings/PC_RPAsset.asset");
+            if (asset != null)
+            {
+                var so = new SerializedObject(asset);
+                so.FindProperty("m_MainLightShadowmapResolution").intValue = 4096;
+                so.FindProperty("m_ShadowDistance").floatValue = 45f;
+                so.ApplyModifiedPropertiesWithoutUndo();
+            }
+            foreach (var obj in AssetDatabase.LoadAllAssetsAtPath("Assets/Settings/PC_Renderer.asset"))
+            {
+                if (obj == null || !obj.name.Contains("ScreenSpaceAmbientOcclusion")) continue;
+                var so = new SerializedObject(obj);
+                var st = so.FindProperty("m_Settings");
+                if (st == null) continue;
+                st.FindPropertyRelative("Intensity").floatValue = 0.9f;
+                st.FindPropertyRelative("Radius").floatValue = 0.4f;
+                st.FindPropertyRelative("DirectLightingStrength").floatValue = 0.35f;
+                so.ApplyModifiedPropertiesWithoutUndo();
+            }
         }
 
         static void Shot(Transform parent, string name, Vector3 pos, Vector3 lookAt, float fov, int priority)

@@ -159,10 +159,6 @@ namespace PortesDeTunisie.EditorTools
             Opaque("M_Shutter_Blue", "T_WoodPainted", Palette.TunisBlue, 0.22f, 0, 1f, 1f);
             Opaque("M_Shutter_Green", "T_WoodPainted", Palette.DoorGreen, 0.22f, 0, 1f, 1f);
             Opaque("M_Moucharabieh", "T_Wood", Hex("#c9b8a2"), 0.2f, 0, 2f, 1f);
-            Opaque("M_Door_Monumental", "T_Door_Monumental", Palette.DoorTeal, 0.3f, 0, 1f, 1f);
-            Opaque("M_Door_Yellow", "T_Door_House", Palette.DoorYellow, 0.3f, 0, 1f, 1f);
-            Opaque("M_Door_Green", "T_Door_House", Palette.DoorGreen, 0.3f, 0, 1f, 1f);
-            Opaque("M_Door_Blue", "T_Door_House", Palette.TunisBlue, 0.3f, 0, 1f, 1f);
             Opaque("M_Tile_Qallaline", "T_QallalineTile", Color.white, 0.82f, 0, 1f / 0.3f, 0.6f); // texture = 2x2 tiles of 15 cm
             Opaque("M_Stucco", "T_CarvedStucco", Hex("#efe6d2"), 0.1f, 0, 1f, 1.2f);
             Opaque("M_Iron_Blue", null, Palette.TunisBlue, 0.35f, 0.4f);
@@ -198,7 +194,65 @@ namespace PortesDeTunisie.EditorTools
             Emissive("M_LanternGlow_Color", Hex("#e88a5a"), Hex("#ff7a3a"), 3f);
             Additive("M_SunShaft", "T_BeamGradient", new Color(1f, 0.82f, 0.55f, 0.16f));
             Additive("M_Dust", "T_SoftDot", new Color(1f, 0.9f, 0.7f, 0.5f));
+            CreateArchitecture();
             AssetDatabase.SaveAssets();
+        }
+
+        /// <summary>Aged metal with metallic (R) / smoothness (A) map.</summary>
+        public static Material Metal(string name, string tex, Color tint, float normalScale = 0.5f)
+        {
+            var m = Opaque(name, tex, tint, 1f, 1f, 1f, normalScale);
+            var ms = T(tex + "_MS");
+            m.SetTexture("_MetallicGlossMap", ms);
+            m.SetFloat("_SmoothnessTextureChannel", 0);
+            if (ms != null) m.EnableKeyword("_METALLICSPECGLOSSMAP"); else m.DisableKeyword("_METALLICSPECGLOSSMAP");
+            EditorUtility.SetDirty(m);
+            return m;
+        }
+
+        /// <summary>Alpha-blended decal-like material (grime, run-off, plaster loss). Receives light, casts nothing.</summary>
+        public static Material Decal(string name, string tex, Color tint, bool normal = false)
+        {
+            var m = Transparent(name, tint, 0.05f, tex);
+            if (normal && T(tex + "_N") != null) { m.SetTexture("_BumpMap", T(tex + "_N")); m.EnableKeyword("_NORMALMAP"); }
+            m.renderQueue = (int)RenderQueue.Transparent - 50;
+            EditorUtility.SetDirty(m);
+            return m;
+        }
+
+        public static class DoorPaint
+        {
+            public static readonly Color Teal = Hex("#2d6e72");       // monumental: deep blue-green
+            public static readonly Color Blue = Hex("#2a5f93");       // traditional Tunis blue
+            public static readonly Color Ochre = Hex("#c9973c");      // ochre-yellow
+            public static readonly Color Green = Hex("#4f6f4a");      // muted green
+            public static readonly Color BlueGreen = Hex("#3c7f86");  // workshop
+        }
+
+        static void CreateArchitecture()
+        {
+            // painted planks: 1 m tile, metre UVs
+            Opaque("M_DoorPaint_Teal", "T_DoorPlanks", DoorPaint.Teal, 0.32f, 0, 1f, 1f);
+            Opaque("M_DoorPaint_Blue", "T_DoorPlanks", DoorPaint.Blue, 0.32f, 0, 1f, 1f);
+            Opaque("M_DoorPaint_Ochre", "T_DoorPlanks", DoorPaint.Ochre, 0.3f, 0, 1f, 1f);
+            Opaque("M_DoorPaint_Green", "T_DoorPlanks", DoorPaint.Green, 0.3f, 0, 1f, 1f);
+            Opaque("M_DoorPaint_BlueGreen", "T_DoorPlanks", DoorPaint.BlueGreen, 0.3f, 0, 1f, 1f);
+            Opaque("M_WoodAged", "T_WoodAged", Color.white, 0.22f, 0, 1f, 1f);
+            Opaque("M_WoodAged_Dark", "T_WoodAged", Hex("#9c8a78"), 0.25f, 0, 1f, 1f);
+            Opaque("M_Stone_Light", "T_Limestone", Hex("#e3d6bc"), 0.18f, 0, 1f, 0.9f);
+            Opaque("M_Stone_Kadhal", "T_Limestone", Hex("#a39d90"), 0.2f, 0, 1f, 1f);
+            Opaque("M_Stone_Dark", "T_Limestone", Hex("#5d5a55"), 0.25f, 0, 1f, 1f);
+            Opaque("M_Mortar", "T_Grain", Hex("#6f6352"), 0.05f, 0, 2f, 0.5f);
+            Opaque("M_Flagstone", "T_Flagstone", Color.white, 0.2f, 0, 1f / 3f, 1f);
+            Opaque("M_Recess_Dark", "T_Plaster", Hex("#3a2c22"), 0.05f, 0, 0.5f, 0.5f);
+            Opaque("M_Sign_Coppersmith", "T_Sign_Coppersmith", Color.white, 0.2f, 0, 1f, 1f, null);
+            Metal("M_Brass_Aged", "T_Brass", Color.white);
+            Metal("M_Bronze_Aged", "T_Bronze", Color.white);
+            Metal("M_Iron_Aged", "T_Iron", Color.white, 0.7f);
+            Decal("M_Grime", "T_Grime", new Color(1, 1, 1, 0.85f));
+            Decal("M_GroundGrime", "T_Grime", new Color(1, 1, 1, 0.55f));
+            Decal("M_Streak", "T_Streak", new Color(1, 1, 1, 0.75f));
+            Decal("M_PlasterPatch", "T_PlasterPatch", Color.white, true);
         }
 
         public static Material Get(string name)

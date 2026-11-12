@@ -30,7 +30,7 @@ namespace PortesDeTunisie.EditorTools
             var imp = (TextureImporter)AssetImporter.GetAtPath(path);
             imp.textureType = kind == TexKind.Normal ? TextureImporterType.NormalMap : TextureImporterType.Default;
             imp.sRGBTexture = kind == TexKind.Albedo || kind == TexKind.AlbedoAlpha;
-            imp.alphaSource = kind == TexKind.AlbedoAlpha ? TextureImporterAlphaSource.FromInput : TextureImporterAlphaSource.None;
+            imp.alphaSource = kind == TexKind.AlbedoAlpha || kind == TexKind.Linear ? TextureImporterAlphaSource.FromInput : TextureImporterAlphaSource.None;
             imp.alphaIsTransparency = kind == TexKind.AlbedoAlpha;
             imp.wrapMode = clamp ? TextureWrapMode.Clamp : TextureWrapMode.Repeat;
             imp.mipmapEnabled = true;

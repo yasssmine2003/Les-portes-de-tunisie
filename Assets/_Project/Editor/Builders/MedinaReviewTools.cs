@@ -59,6 +59,7 @@ namespace PortesDeTunisie.EditorTools
                     else if (part == "build-regen") MedinaStreetBuilder.Build(true);
                     else if (part == "capture") CaptureShots();
                     else if (part == "open") EditorSceneManager.OpenScene(MedinaStreetBuilder.ScenePath);
+                    else if (part == "stats") log.AppendLine(SceneStats());
                     else log.AppendLine($"Unknown command '{part}'");
                 }
                 log.Insert(0, $"OK '{cmd}' in {(DateTime.Now - t0).TotalSeconds:0.0}s\n");
@@ -73,6 +74,25 @@ namespace PortesDeTunisie.EditorTools
                 Application.logMessageReceived -= OnLog;
                 File.WriteAllText(ResultPath, log.ToString());
             }
+        }
+
+        /// <summary>Scene budget summary: renderers, triangles, unique meshes/materials, lights.</summary>
+        public static string SceneStats()
+        {
+            var rs = UnityEngine.Object.FindObjectsByType<MeshRenderer>();
+            long tris = 0; var meshes = new System.Collections.Generic.HashSet<Mesh>(); var mats = new System.Collections.Generic.HashSet<Material>();
+            int subs = 0;
+            foreach (var r in rs)
+            {
+                var mf = r.GetComponent<MeshFilter>(); if (mf == null || mf.sharedMesh == null) continue;
+                var m = mf.sharedMesh; meshes.Add(m);
+                for (int i = 0; i < m.subMeshCount; i++) tris += m.GetIndexCount(i) / 3;
+                subs += m.subMeshCount;
+                foreach (var mt in r.sharedMaterials) if (mt != null) mats.Add(mt);
+            }
+            var lights = UnityEngine.Object.FindObjectsByType<Light>();
+            int shadowed = lights.Count(l => l.shadows != LightShadows.None);
+            return $"Renderers: {rs.Length}, sub-mesh draws (pre-batching): {subs}, triangles: {tris:N0}, unique meshes: {meshes.Count}, materials: {mats.Count}, lights: {lights.Length} ({shadowed} with shadows)";
         }
 
         [MenuItem("Tools/Portes de Tunisie/Capture Review Shots", priority = 20)]

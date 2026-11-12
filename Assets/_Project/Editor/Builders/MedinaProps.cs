@@ -14,69 +14,6 @@ namespace PortesDeTunisie.EditorTools
 
         // ================================================================== architecture
 
-        /// <summary>Studded house door in a grey kadhal-stone horseshoe frame, with a brass ring knocker.</summary>
-        public static GameObject HouseDoor(string colour) => PrefabFactory.Get(Arch, $"P_Door_House_{colour}", () =>
-        {
-            float w = MedinaLayout.HouseDoorWidth, s = MedinaLayout.HouseDoorSpring;
-            var root = new GameObject();
-            var outline = MedinaMeshes.ArchOutline(w, s, 0.2f);
-            Mesh("Door", root.transform, MedinaMeshes.ExtrudedPanel("door_house_panel", outline, 0.08f), M($"M_Door_{colour}"), new Vector3(0, 0, -0.06f));
-            Mesh("Frame", root.transform, MedinaMeshes.ArchFrame("door_house_frame", w, s, 0.2f, 0.22f, 0.32f), M("M_Kadhal"), new Vector3(0, 0, -0.14f));
-            Box("Threshold", root.transform, new Vector3(w + 0.6f, 0.12f, 0.45f), M("M_Kadhal"), new Vector3(0, 0.06f, -0.22f));
-            Knocker(root.transform, new Vector3(w * 0.22f, 1.3f, -0.115f), 0.065f);
-            var bc = root.AddComponent<BoxCollider>(); bc.center = new Vector3(0, 1.4f, -0.15f); bc.size = new Vector3(w + 0.44f, 2.8f, 0.32f);
-            return root;
-        });
-
-        public static void Knocker(Transform parent, Vector3 pos, float radius)
-        {
-            var k = Group("Knocker", parent, pos);
-            Mesh("Ring", k.transform, MedinaMeshes.Torus($"torus_{radius:0.000}", radius, radius * 0.13f), M("M_Brass"), new Vector3(0, -radius, -0.015f), new Vector3(0, 0, 0));
-            Cylinder("Plate", k.transform, radius * 0.55f, 0.012f, M("M_Brass"), Vector3.zero, new Vector3(90, 0, 0));
-            Sphere("Boss", k.transform, radius * 0.22f, M("M_Brass"), new Vector3(0, -radius * 2f, -0.02f));
-        }
-
-        /// <summary>Window with a bulging blue iron grille, half-open shutters, stone surround and a small green-tiled hood.</summary>
-        public static GameObject GrilleWindow() => PrefabFactory.Get(Arch, "P_Window_Grille", () =>
-        {
-            var root = new GameObject();
-            float w = 0.8f, h = 1.0f;
-            var t = root.transform;
-            Box("Recess", t, new Vector3(w, h, 0.05f), M("M_Interior_Dark"), new Vector3(0, h / 2, 0.0f));
-            Box("Shutter_L", t, new Vector3(w * 0.5f, h, 0.03f), M("M_Shutter_Blue"), new Vector3(-w * 0.32f, h / 2, -0.06f), new Vector3(0, -35, 0));
-            Box("Shutter_R", t, new Vector3(w * 0.5f, h, 0.03f), M("M_Shutter_Blue"), new Vector3(w * 0.32f, h / 2, -0.06f), new Vector3(0, 35, 0));
-            Box("Frame_T", t, new Vector3(w + 0.24f, 0.12f, 0.14f), M("M_Kadhal"), new Vector3(0, h + 0.06f, -0.07f));
-            Box("Frame_L", t, new Vector3(0.12f, h, 0.14f), M("M_Kadhal"), new Vector3(-w / 2 - 0.06f, h / 2, -0.07f));
-            Box("Frame_R", t, new Vector3(0.12f, h, 0.14f), M("M_Kadhal"), new Vector3(w / 2 + 0.06f, h / 2, -0.07f));
-            Box("Sill", t, new Vector3(w + 0.34f, 0.08f, 0.26f), M("M_Kadhal"), new Vector3(0, -0.04f, -0.12f));
-            var g = Group("Grille", t);
-            for (int i = 0; i < 7; i++)
-            {
-                float x = Mathf.Lerp(-w / 2 + 0.05f, w / 2 - 0.05f, i / 6f);
-                Cylinder("Bar", g.transform, 0.011f, h + 0.06f, M("M_Iron_Blue"), new Vector3(x, h / 2, -0.2f));
-            }
-            for (int j = 0; j < 4; j++)
-            {
-                float y = Mathf.Lerp(0.08f, h - 0.08f, j / 3f);
-                Cylinder("Rail", g.transform, 0.011f, w + 0.02f, M("M_Iron_Blue"), new Vector3(0, y, -0.2f), new Vector3(0, 0, 90));
-                // returns to the wall so the grille "bulges" out
-                Cylinder("Ret_L", g.transform, 0.01f, 0.2f, M("M_Iron_Blue"), new Vector3(-w / 2 - 0.005f, y, -0.1f), new Vector3(90, 0, 0));
-                Cylinder("Ret_R", g.transform, 0.01f, 0.2f, M("M_Iron_Blue"), new Vector3(w / 2 + 0.005f, y, -0.1f), new Vector3(90, 0, 0));
-            }
-            // small scrolls at the top, a typical flourish
-            for (int i = -1; i <= 1; i += 2)
-                Mesh("Scroll", g.transform, MedinaMeshes.Torus("torus_scroll", 0.07f, 0.009f), M("M_Iron_Blue"), new Vector3(i * 0.16f, h - 0.13f, -0.2f));
-            // green glazed tile hood
-            var hood = Group("Hood", t, new Vector3(0, h + 0.2f, -0.16f), Quaternion.Euler(28, 0, 0));
-            Box("Tiles", hood.transform, new Vector3(w + 0.5f, 0.05f, 0.38f), M("M_Glaze_Green"), Vector3.zero);
-            for (int i = 0; i < 7; i++)
-                Cylinder("Ridge", hood.transform, 0.025f, 0.38f, M("M_Glaze_Green"), new Vector3(Mathf.Lerp(-(w + 0.4f) / 2, (w + 0.4f) / 2, i / 6f), 0.03f, 0), new Vector3(90, 0, 0));
-            Cube("Bracket_L", t, new Vector3(0.06f, 0.18f, 0.25f), M("M_Wood_Dark"), new Vector3(-w / 2 - 0.12f, h + 0.1f, -0.12f));
-            Cube("Bracket_R", t, new Vector3(0.06f, 0.18f, 0.25f), M("M_Wood_Dark"), new Vector3(w / 2 + 0.12f, h + 0.1f, -0.12f));
-            CombineByMaterial(root, "window_grille");
-            return root;
-        });
-
         /// <summary>Closed wooden lattice balcony (moucharabieh) on corbels.</summary>
         public static GameObject Moucharabieh(string frameMat) => PrefabFactory.Get(Arch, $"P_Moucharabieh_{frameMat.Replace("M_", "")}", () =>
         {
