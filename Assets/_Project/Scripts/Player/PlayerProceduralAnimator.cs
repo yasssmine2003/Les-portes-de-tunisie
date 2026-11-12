@@ -1,0 +1,54 @@
+using UnityEngine;
+
+namespace PortesDeTunisie
+{
+    /// <summary>
+    /// Lightweight procedural animation for the placeholder character (no rig needed):
+    /// walking bob, arm swing, alternating feet under the jebba, robe sway and idle breathing.
+    /// Will be replaced by an Animator when the final rigged character is imported.
+    /// </summary>
+    public class PlayerProceduralAnimator : MonoBehaviour
+    {
+        public PlayerMotor motor;
+        public Transform body, robe, head, armLeft, armRight, footLeft, footRight;
+        [Tooltip("Steps per metre walked.")] public float stepsPerMetre = 1.35f;
+        public float armSwing = 28f, bobHeight = 0.025f;
+
+        float _phase, _speedSmoothed;
+        Vector3 _bodyRest, _footLRest, _footRRest;
+        Quaternion _robeRest, _headRest, _armLRest, _armRRest;
+
+        void Start()
+        {
+            if (motor == null) motor = GetComponentInParent<PlayerMotor>();
+            if (body) _bodyRest = body.localPosition;
+            if (footLeft) _footLRest = footLeft.localPosition;
+            if (footRight) _footRRest = footRight.localPosition;
+            if (robe) _robeRest = robe.localRotation;
+            if (head) _headRest = head.localRotation;
+            if (armLeft) _armLRest = armLeft.localRotation;
+            if (armRight) _armRRest = armRight.localRotation;
+        }
+
+        void LateUpdate()
+        {
+            float speed = motor != null ? motor.CurrentSpeed : 0f;
+            _speedSmoothed = Mathf.Lerp(_speedSmoothed, speed, 1f - Mathf.Exp(-10f * Time.deltaTime));
+            float s01 = Mathf.Clamp01(_speedSmoothed / 3.4f);
+            _phase += _speedSmoothed * stepsPerMetre * Mathf.PI * Time.deltaTime;
+            float step = Mathf.Sin(_phase);
+            float breathe = Mathf.Sin(Time.time * 1.7f);
+            float moving = Mathf.Clamp01(_speedSmoothed / 0.5f);
+
+            if (body) body.localPosition = _bodyRest + Vector3.up * (Mathf.Abs(Mathf.Cos(_phase)) * bobHeight * moving + breathe * 0.004f * (1 - moving));
+            if (robe) robe.localRotation = _robeRest * Quaternion.Euler(-4f * s01, 0, step * 2.2f * moving);
+            if (head) head.localRotation = _headRest * Quaternion.Euler(2f * s01 + breathe * 0.6f, step * 2f * moving, 0);
+            float swing = armSwing * Mathf.Lerp(0.5f, 1.2f, s01) * moving;
+            if (armLeft) armLeft.localRotation = _armLRest * Quaternion.Euler(step * swing, 0, 0);
+            if (armRight) armRight.localRotation = _armRRest * Quaternion.Euler(-step * swing, 0, 0);
+            float stride = 0.14f * moving;
+            if (footLeft) footLeft.localPosition = _footLRest + new Vector3(0, Mathf.Max(0, Mathf.Cos(_phase)) * 0.03f * moving, -step * stride);
+            if (footRight) footRight.localPosition = _footRRest + new Vector3(0, Mathf.Max(0, -Mathf.Cos(_phase)) * 0.03f * moving, step * stride);
+        }
+    }
+}

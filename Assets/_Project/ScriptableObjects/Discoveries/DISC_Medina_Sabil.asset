@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23da147239d46914eb0240501cf650c4, type: 3}
+  m_Name: DISC_Medina_Sabil
+  m_EditorClassIdentifier: Assembly-CSharp::PortesDeTunisie.DiscoveryData
+  id: medina.sabil
+  title: La fontaine publique
+  category: Architecture
+  region: "M\xE9dina de Tunis"
+  inscription: 
+  inscriptionIsFictional: 0
+  narrative: "L'eau coule encore dans la vasque de marbre. Au-dessus, une plaque effac\xE9e portait peut-\xEAtre le nom de celui qui offrit cette fontaine aux passants."
+  historicalNote: "Dans les villes du monde musulman, dont Tunis, les fontaines publiques (sabil) \xE9taient souvent fond\xE9es comme \u0153uvres charitables et entretenues gr\xE2ce \xE0 des biens de mainmorte, les habous. Elles offraient l'eau aux passants et rappelaient la g\xE9n\xE9rosit\xE9 de leur fondateur."

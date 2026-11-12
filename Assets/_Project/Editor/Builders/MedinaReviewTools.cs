@@ -60,6 +60,8 @@ namespace PortesDeTunisie.EditorTools
                     else if (part == "capture") CaptureShots();
                     else if (part == "open") EditorSceneManager.OpenScene(MedinaStreetBuilder.ScenePath);
                     else if (part == "stats") log.AppendLine(SceneStats());
+                    else if (part == "install") MedinaGameplayInstaller.InstallMenu();
+                    else if (part == "playtest") StartPlaytest();
                     else log.AppendLine($"Unknown command '{part}'");
                 }
                 log.Insert(0, $"OK '{cmd}' in {(DateTime.Now - t0).TotalSeconds:0.0}s\n");
@@ -74,6 +76,16 @@ namespace PortesDeTunisie.EditorTools
                 Application.logMessageReceived -= OnLog;
                 File.WriteAllText(ResultPath, log.ToString());
             }
+        }
+
+        /// <summary>Automated playtest (virtual keyboard walkthrough). Report: Temp/MedinaPlaytest/report.txt</summary>
+        [MenuItem("Tools/Portes de Tunisie/Run Automated Playtest", priority = 21)]
+        public static void StartPlaytest()
+        {
+            if (EditorSceneManager.GetActiveScene().path != MedinaStreetBuilder.ScenePath)
+                EditorSceneManager.OpenScene(MedinaStreetBuilder.ScenePath);
+            SessionState.SetBool(PortesDeTunisie.DevTools.MedinaPlaytestDriver.Flag, true);
+            EditorApplication.EnterPlaymode();
         }
 
         /// <summary>Scene budget summary: renderers, triangles, unique meshes/materials, lights.</summary>

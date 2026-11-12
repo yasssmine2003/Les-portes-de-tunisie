@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23da147239d46914eb0240501cf650c4, type: 3}
+  m_Name: DISC_Medina_FirstDoor_Inscription
+  m_EditorClassIdentifier: Assembly-CSharp::PortesDeTunisie.DiscoveryData
+  id: medina.first_door.inscription
+  title: "L'inscription de la Premi\xE8re Porte"
+  category: Inscription
+  region: "M\xE9dina de Tunis"
+  inscription: "Les portes de cette cit\xE9 ne s'ouvrent pas \xE0 ceux qui cherchent seulement une cl\xE9, mais \xE0 ceux qui savent \xE9couter les histoires des pierres."
+  inscriptionIsFictional: 1
+  narrative: "Le marbre est us\xE9 par les si\xE8cles et les lettres se devinent plus qu'elles ne se lisent. Pourtant, cette phrase a r\xE9sist\xE9 au temps. Sur le battant, les clous dessinent une \xE9toile \xE0 huit branches : la m\xEAme que sur votre vieille carte."
+  historicalNote: "Dans la m\xE9dina de Tunis, de nombreuses grandes portes comportent une petite porte d\xE9coup\xE9e dans le battant, la \xAB khoukha \xBB, utilis\xE9e au quotidien ; le grand battant ne s'ouvrait qu'en certaines occasions. Les clous de fer ou de laiton, dispos\xE9s en motifs g\xE9om\xE9triques, renfor\xE7aient le bois tout en le d\xE9corant."

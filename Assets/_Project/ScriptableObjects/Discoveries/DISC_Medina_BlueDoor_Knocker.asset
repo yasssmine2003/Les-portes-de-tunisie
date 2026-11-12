@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23da147239d46914eb0240501cf650c4, type: 3}
+  m_Name: DISC_Medina_BlueDoor_Knocker
+  m_EditorClassIdentifier: Assembly-CSharp::PortesDeTunisie.DiscoveryData
+  id: medina.blue_door.knocker
+  title: La main de la porte bleue
+  category: Objet
+  region: "M\xE9dina de Tunis"
+  inscription: 
+  inscriptionIsFictional: 0
+  narrative: "Une main de laiton tient une petite sph\xE8re au-dessus du bois peint. Son m\xE9tal a \xE9t\xE9 poli par des g\xE9n\xE9rations de visiteurs."
+  historicalNote: "Les heurtoirs en forme de main, souvent associ\xE9s \xE0 la khamsa, se rencontrent sur des portes dans tout le Maghreb, y compris en Tunisie. Beaucoup de portes portent aussi des anneaux de tailles diff\xE9rentes : selon une tradition populaire, leurs sons distincts permettaient de deviner qui frappait."

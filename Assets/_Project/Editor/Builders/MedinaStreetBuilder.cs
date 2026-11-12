@@ -76,6 +76,8 @@ namespace PortesDeTunisie.EditorTools
             var spawn = Group("PlayerSpawn", gameplay, new Vector3(0, 0, -6f));
             Group("InscriptionPoint", gameplay, new Vector3(0, MonumentalPlaqueY, MedinaLayout.PlacetteEnd - 0.1f));
 
+            EditorUtility.DisplayProgressBar("Les Portes de Tunisie", "Gameplay...", 0.85f);
+            MedinaGameplayInstaller.Install(scene);
             EditorUtility.DisplayProgressBar("Les Portes de Tunisie", "Saving scene...", 0.9f);
             MedinaAssetUtil.EnsureFolder("Assets/_Project/Scenes");
             EditorSceneManager.SaveScene(scene, ScenePath);

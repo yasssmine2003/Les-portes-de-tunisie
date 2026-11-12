@@ -99,6 +99,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8516361142453452643}
+  - component: {fileID: 3559339735903543536}
   m_Layer: 0
   m_Name: P_Basket_1.2
   m_TagString: Untagged
@@ -123,6 +124,29 @@ Transform:
   - {fileID: 220118114709895594}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!136 &3559339735903543536
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5369177989232370177}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.24516001
+  m_Height: 0.49032003
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.12084763, z: 0}
 --- !u!1 &5610817535706330713
 GameObject:
   m_ObjectHideFlags: 0
