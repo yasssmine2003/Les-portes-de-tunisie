@@ -6,12 +6,16 @@ namespace PortesDeTunisie
 {
     /// <summary>
     /// The player's discovery journal (carnet de découvertes). Stores discoveries in the order
-    /// they were found. Kept for the play session; persistence will plug into the save system later.
+    /// they were found. Persistent: the ids are stored in the single save file (SaveSystem) and restored
+    /// from <see cref="catalogue"/> (every discovery of the region, filled by the gameplay installer).
     /// </summary>
     public class DiscoveryJournal : MonoBehaviour
     {
         public static DiscoveryJournal Instance { get; private set; }
         public static event Action<DiscoveryData> Discovered;
+
+        [Tooltip("Toutes les découvertes de la région : sert à restaurer la sauvegarde et à calculer la jauge Mémoire.")]
+        public List<DiscoveryData> catalogue = new();
 
         readonly List<DiscoveryData> _entries = new();
         public IReadOnlyList<DiscoveryData> Entries => _entries;
@@ -20,6 +24,12 @@ namespace PortesDeTunisie
         {
             if (Instance != null && Instance != this) { Destroy(this); return; }
             Instance = this;
+            // restauration de la sauvegarde, dans l'ordre de découverte
+            foreach (var id in SaveSystem.Data.discoveries)
+            {
+                var d = catalogue.Find(c => c != null && c.id == id);
+                if (d != null && !Has(d)) _entries.Add(d);
+            }
         }
 
         void OnDestroy() { if (Instance == this) Instance = null; }
@@ -31,6 +41,7 @@ namespace PortesDeTunisie
         {
             if (d == null || Has(d)) return false;
             _entries.Add(d);
+            if (SaveSystem.AddUnique(SaveSystem.Data.discoveries, d.id)) SaveSystem.Save();
             Discovered?.Invoke(d);
             return true;
         }

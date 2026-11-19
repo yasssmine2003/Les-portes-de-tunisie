@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b63e32acff8d3c84680de6258dd595dd, type: 3}
+  m_Name: CH_Medina_01_Chechia
+  m_EditorClassIdentifier: Assembly-CSharp::PortesDeTunisie.ChallengeData
+  id: medina.chechia
+  titleFr: L'apprenti chaouachi
+  titleAr: "\u0635\u0627\u0646\u0639 \u0627\u0644\u0634\u0648\u0627\u0634\u064A"
+  location: Souk des Chaouachine
+  region: medina
+  order: 1
+  description: "Am H\xE9di, ma\xEEtre chaouachi, cherche un apprenti. Remettez dans l'ordre les \xE9tapes de fabrication de la ch\xE9chia, puis retrouvez le rouge de la maison."
+  hostName: "Am H\xE9di"
+  intro:
+  - speaker: "Am H\xE9di"
+    text: "Aslema ! C'est le Bey qui t'envoie ? Marhba bik. Moi, c'est Am H\xE9di : dans ma famille, on fait des ch\xE9chias depuis toujours."
+    textAr: "\u0639\u0633\u0644\u0627\u0645\u0629! \u0645\u0631\u062D\u0628\u0627 \u0628\u064A\u0643"
+  - speaker: "Am H\xE9di"
+    text: "Une ch\xE9chia ne na\xEEt ni en un jour, ni en un seul endroit. Elle voyage beaucoup avant d'arriver sur une t\xEAte !"
+    textAr: 
+  - speaker: "Am H\xE9di"
+    text: "Mon apprenti a m\xE9lang\xE9 toutes mes images\u2026 Remets les \xE9tapes dans l'ordre, de la laine jusqu'au bonnet."
+    textAr: 
+  outro:
+  - speaker: "Am H\xE9di"
+    text: "Yaatik saha ! Tu as les mains et l'\u0153il d'un vrai chaouachi."
+    textAr: "\u064A\u0639\u0637\u064A\u0643 \u0627\u0644\u0635\u062D\u0629"
+  - speaker: "Am H\xE9di"
+    text: "Tiens, prends \xE7a. C'est un motif de clous que mon grand-p\xE8re avait relev\xE9 sur une vieille porte : le croissant. Le Bey saura quoi en faire."
+    textAr: 
+  beyCongrats: "Yaatik saha ! Am H\xE9di parle d\xE9j\xE0 de toi dans tout le souk."
+  fragment: {fileID: 11400000, guid: 2fd625d0555fc7d4395c02c839fbff8c, type: 2}
+  heritageCard: {fileID: 11400000, guid: 49c965ff308ea8048803ced30194ddc7, type: 2}
+  requiredFlag: bey.intro
+  requiredChallenges: []
+  referenceTime: 120
+  autoHintAfterFailures: 3
+  hints:
+  - stage: 0
+    level: 1
+    text: "Qattous se frotte contre le panier de laine. Tout commence par le fil : avant d'\xEAtre un bonnet, la ch\xE9chia est tricot\xE9e \xE0 la main."
+    target: Laine
+  - stage: 0
+    level: 2
+    text: "Qattous trempe une patte dans une flaque et la secoue, vex\xE9. Apr\xE8s le tricot, le bonnet est foul\xE9 dans l'eau chaude et le savon, et devient feutre. Les deux premi\xE8res \xE9tapes se mettent en place."
+    target: Seuil
+  - stage: 0
+    level: 3
+    text: "Qattous s'assoit, tr\xE8s s\xFBr de lui : tricot, foulage, cardage, teinture, mise en forme. Il ne reste qu'\xE0 v\xE9rifier."
+    target: Seuil
+  - stage: 1
+    level: 1
+    text: "Qattous saute sur l'\xE9tal et fixe les ch\xE9chias de la vitrine, derri\xE8re Am H\xE9di. Le vrai rouge de la maison, c'est le leur."
+    target: Vitrine
+  - stage: 1
+    level: 2
+    text: "Qattous pousse du nez deux ch\xE9chias sur le c\xF4t\xE9 : celles-l\xE0 ne sont pas les bonnes."
+    target: Vitrine
+  - stage: 1
+    level: 3
+    text: "Qattous se colle contre une ch\xE9chia et ronronne. C'est elle."
+    target: Bonne

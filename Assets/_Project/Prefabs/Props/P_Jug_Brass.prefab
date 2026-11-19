@@ -279,7 +279,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7367830256356250818}
-  - component: {fileID: 3629824607877583133}
+  - component: {fileID: 3895129823263347517}
   m_Layer: 0
   m_Name: P_Jug_Brass
   m_TagString: Untagged
@@ -305,7 +305,7 @@ Transform:
   - {fileID: 2704818828884822411}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!136 &3629824607877583133
+--- !u!136 &3895129823263347517
 CapsuleCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

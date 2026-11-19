@@ -9,6 +9,8 @@ namespace PortesDeTunisie
         [Header("Fonts")]
         public Font serif;
         public Font serifItalic;
+        [Tooltip("Police arabe contenant les formes de présentation (Amiri, OFL).")]
+        public Font arabic;
 
         [Header("Sprites")]
         public Sprite parchment;
@@ -17,6 +19,16 @@ namespace PortesDeTunisie
         public Sprite keyBadge;
         public Sprite vignette;
         public Sprite star;
+        [Tooltip("Petit disque doux (clous des motifs, étincelles).")]
+        public Sprite dot;
+        [Tooltip("Étoile vide (barème des défis).")]
+        public Sprite starEmpty;
+        [Tooltip("Sceau / médaillon de la jauge Mémoire.")]
+        public Sprite medallion;
+
+        [Header("Effets")]
+        [Tooltip("Matériau additif des étincelles dorées dans le monde.")]
+        public Material sparkMaterial;
 
         [Header("Colours")]
         public Color ink = new Color(0.20f, 0.13f, 0.08f);

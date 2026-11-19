@@ -56,10 +56,10 @@ namespace PortesDeTunisie.EditorTools
             var ui = systems.AddComponent<GameUI>(); ui.theme = theme;
             var director = systems.AddComponent<CameraDirector>();
 
-            // ---- player
+            // ---- player (Phase 1: the traveller is played; the Bey becomes the quest giver, see ChallengeInstaller)
             var spawn = gameplay.Find("PlayerSpawn");
-            var player = (GameObject)PrefabUtility.InstantiatePrefab(PlayerCharacterBuilder.Prefab(), rt);
-            player.name = "Player_Bey";
+            var player = (GameObject)PrefabUtility.InstantiatePrefab(TravellerCharacterBuilder.Prefab(), rt);
+            player.name = "Player_Voyageur";
             player.transform.SetPositionAndRotation(spawn ? spawn.position : new Vector3(0, 0, -6), Quaternion.identity);
             director.player = player.transform;
             director.lookTarget = player.transform.Find("CameraTarget");
@@ -96,6 +96,8 @@ namespace PortesDeTunisie.EditorTools
             }
             // Milestone 5: camera zones and discoveries of the Zitouna quarter
             ZitounaGameplay.Install(root.transform, rt, gcams);
+            // Phase 1: challenges, Bey (quest giver), Qattous the guide cat, save-backed journal
+            ChallengeInstaller.Install(root.transform, rt, gcams, systems, theme);
             // autonomous exploration (F6): its route references the discoveries created above
             Debug.Log(AutonomousExplorationInstaller.Install(scene));
             EditorSceneManager.MarkSceneDirty(scene);

@@ -116,11 +116,11 @@ namespace PortesDeTunisie
 
         public void Build(RectTransform canvas)
         {
-            var root = UIFactory.Place(UIFactory.Rect("ControlsHint", canvas), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0, 40), new Vector2(1180, 58));
+            var root = UIFactory.Place(UIFactory.Rect("ControlsHint", canvas), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0, 40), new Vector2(1320, 58));
             _group = root.gameObject.AddComponent<CanvasGroup>(); _group.alpha = 0; _group.blocksRaycasts = false;
             var bg = UIFactory.Image(root, "Bg", null, new Color(0.08f, 0.05f, 0.03f, 0.45f));
             UIFactory.Stretch(bg.rectTransform);
-            var l = UIFactory.Label(root, "Text", "<b>ZQSD / WASD</b>  se déplacer     ·     <b>Maj</b>  presser le pas     ·     <b>E</b>  interagir     ·     <b>J</b>  carnet de découvertes", 25, new Color(0.97f, 0.92f, 0.82f), TextAnchor.MiddleCenter);
+            var l = UIFactory.Label(root, "Text", "<b>ZQSD / WASD</b>  se déplacer     ·     <b>Maj</b>  presser le pas     ·     <b>E</b>  interagir     ·     <b>H</b>  indice     ·     <b>J</b>  carnet de voyage", 25, new Color(0.97f, 0.92f, 0.82f), TextAnchor.MiddleCenter);
             UIFactory.Stretch(l.rectTransform);
         }
 

@@ -14,12 +14,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PortesDeTunisie.UITheme
   serif: {fileID: 12800000, guid: 29cacc44536ad9841a3c2414c5791ba4, type: 3}
   serifItalic: {fileID: 12800000, guid: 49fe05f941c8c5740a0a54b67ca97f9a, type: 3}
+  arabic: {fileID: 12800000, guid: 38846617179bbcd4e8ea4fef1559f34e, type: 3}
   parchment: {fileID: 21300000, guid: f872cde9efe742c49b6de635ad38cd4e, type: 3}
   parchmentSmall: {fileID: 21300000, guid: 47b5ed0c8a5e25a468c59ee8009a3d7c, type: 3}
   divider: {fileID: 21300000, guid: ca92c5125b3d5894d8f61573154a2040, type: 3}
   keyBadge: {fileID: 21300000, guid: a21891434b24d704eb94efe8f7dacd31, type: 3}
   vignette: {fileID: 21300000, guid: f1a8e2d3e39b21d408b4642b062c11b3, type: 3}
   star: {fileID: 21300000, guid: 61eb30862b16dcb4e858aa92d0da4c0e, type: 3}
+  dot: {fileID: 21300000, guid: a6677c9182a6ed04493e1bb552d68e01, type: 3}
+  starEmpty: {fileID: 0}
+  medallion: {fileID: 21300000, guid: ccbd6d0d55badb54a831c20362ffed2f, type: 3}
+  sparkMaterial: {fileID: 2100000, guid: 18105d5f34108b446b154b77605b30fc, type: 2}
   ink: {r: 0.14, g: 0.085, b: 0.05, a: 1}
   inkSoft: {r: 0.32, g: 0.21, b: 0.12, a: 1}
   accent: {r: 0.5, g: 0.16, b: 0.09, a: 1}

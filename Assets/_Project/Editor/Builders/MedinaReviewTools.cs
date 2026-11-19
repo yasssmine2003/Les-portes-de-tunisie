@@ -69,6 +69,7 @@ namespace PortesDeTunisie.EditorTools
                     else if (part == "routes") StartAccessibilityTest();
                     else if (part == "hall") StartZitounaHallTest();
                     else if (part == "zitouna") ZitounaQuarterBuilder.BuildInOpenScene(false);
+                    else if (part == "challenges") ChallengeTestTools.StartChallengePlaytest();
                     else log.AppendLine($"Unknown command '{part}'");
                 }
                 log.Insert(0, $"OK '{cmd}' in {(DateTime.Now - t0).TotalSeconds:0.0}s\n");
@@ -91,6 +92,7 @@ namespace PortesDeTunisie.EditorTools
         {
             if (EditorSceneManager.GetActiveScene().path != MedinaStreetBuilder.ScenePath)
                 EditorSceneManager.OpenScene(MedinaStreetBuilder.ScenePath);
+            ChallengeTestTools.UseEphemeralSave(); // Phase 1: tests start from a fresh in-memory save
             SessionState.SetBool(PortesDeTunisie.DevTools.MedinaPlaytestDriver.Flag, true);
             EditorApplication.EnterPlaymode();
         }
@@ -101,6 +103,7 @@ namespace PortesDeTunisie.EditorTools
         {
             if (EditorSceneManager.GetActiveScene().path != MedinaStreetBuilder.ScenePath)
                 EditorSceneManager.OpenScene(MedinaStreetBuilder.ScenePath);
+            ChallengeTestTools.UseEphemeralSave(); // Phase 1: tests start from a fresh in-memory save
             SessionState.SetBool(PortesDeTunisie.DevTools.ZitounaHallPlaytestDriver.Flag, true);
             EditorApplication.EnterPlaymode();
         }
@@ -111,6 +114,7 @@ namespace PortesDeTunisie.EditorTools
         {
             if (EditorSceneManager.GetActiveScene().path != MedinaStreetBuilder.ScenePath)
                 EditorSceneManager.OpenScene(MedinaStreetBuilder.ScenePath);
+            ChallengeTestTools.UseEphemeralSave(); // Phase 1: tests start from a fresh in-memory save
             SessionState.SetBool(PortesDeTunisie.DevTools.AccessibilityRouteDriver.Flag, true);
             EditorApplication.EnterPlaymode();
         }

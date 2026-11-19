@@ -10,6 +10,8 @@ namespace PortesDeTunisie
         static Font _fallback;
         static Font Fallback => _fallback != null ? _fallback : (_fallback = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf"));
         public static Font Serif => Theme != null && Theme.serif != null ? Theme.serif : Fallback;
+        public static Font Arabic => Theme != null && Theme.arabic != null ? Theme.arabic : Serif;
+        public static Sprite Dot => Theme != null ? Theme.dot : null;
         public static Font Italic => Theme != null && Theme.serifItalic != null ? Theme.serifItalic : Serif;
         public static Color Ink => Theme != null ? Theme.ink : new Color(0.2f, 0.13f, 0.08f);
         public static Color InkSoft => Theme != null ? Theme.inkSoft : new Color(0.36f, 0.27f, 0.18f);

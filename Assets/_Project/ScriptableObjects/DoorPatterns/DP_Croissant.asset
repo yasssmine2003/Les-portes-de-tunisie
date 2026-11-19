@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c24af5347ea13884a8d11ae098a39078, type: 3}
+  m_Name: DP_Croissant
+  m_EditorClassIdentifier: Assembly-CSharp::PortesDeTunisie.DoorPatternData
+  id: door.pattern.croissant
+  nameFr: Le croissant
+  nameAr: "\u0627\u0644\u0647\u0644\u0627\u0644"
+  motif: 0
+  meaning: "Le croissant de lune est l'un des motifs que l'on retrouve le plus souvent dessin\xE9s en clous sur les portes de Tunisie."
+  studs:
+  - {x: 0.13544554, y: 0.17336236}
+  - {x: 0.09132446, y: 0.20014955}
+  - {x: 0.042176332, y: 0.21591933}
+  - {x: -0.009293406, y: 0.21980362}
+  - {x: -0.060251582, y: 0.21158862}
+  - {x: -0.10789315, y: 0.19172654}
+  - {x: -0.14959565, y: 0.1613107}
+  - {x: -0.18306354, y: 0.12201532}
+  - {x: -0.20645452, y: 0.07600353}
+  - {x: -0.21848099, y: 0.025808057}
+  - {x: -0.218481, y: -0.025808044}
+  - {x: -0.20645452, y: -0.076003514}
+  - {x: -0.18306355, y: -0.122015305}
+  - {x: -0.14959566, y: -0.16131069}
+  - {x: -0.10789316, y: -0.19172654}
+  - {x: -0.060251646, y: -0.2115886}
+  - {x: -0.00929342, y: -0.21980362}
+  - {x: 0.042176373, y: -0.21591932}
+  - {x: 0.091324426, y: -0.20014957}
+  - {x: 0.13544554, y: -0.17336236}
+  - {x: 0.05383769, y: -0.16700199}
+  - {x: 0.007007964, y: -0.14778838}
+  - {x: -0.032201022, y: -0.11577522}
+  - {x: -0.060393497, y: -0.0737351}
+  - {x: -0.075127766, y: -0.025308998}
+  - {x: -0.075127766, y: 0.025309008}
+  - {x: -0.060393497, y: 0.07373511}
+  - {x: -0.032201022, y: 0.115775235}
+  - {x: 0.0070079714, y: 0.14778838}
+  - {x: 0.053837698, y: 0.167002}
+  studDiameter: 0.032
+  placeOnDoor: {x: 0, y: 2.35}

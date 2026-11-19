@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c24af5347ea13884a8d11ae098a39078, type: 3}
+  m_Name: DP_Cypres
+  m_EditorClassIdentifier: Assembly-CSharp::PortesDeTunisie.DoorPatternData
+  id: door.pattern.cypres
+  nameFr: "Le cypr\xE8s"
+  nameAr: "\u0627\u0644\u0633\u0631\u0648\u0629"
+  motif: 4
+  meaning: "Silhouette \xE9lanc\xE9e en forme de flamme, le cypr\xE8s est un motif v\xE9g\xE9tal stylis\xE9 du d\xE9cor tunisien."
+  studs:
+  - {x: -0, y: -0.2}
+  - {x: -0.04587482, y: -0.17655165}
+  - {x: -0.078477606, y: -0.13644938}
+  - {x: -0.09765945, y: -0.08830625}
+  - {x: -0.104499154, y: -0.036855992}
+  - {x: -0.10220759, y: 0.015039601}
+  - {x: -0.0936517, y: 0.06630852}
+  - {x: -0.08097882, y: 0.11673178}
+  - {x: -0.0658653, y: 0.16648342}
+  - {x: -0.049371995, y: 0.21579757}
+  - {x: -0.03232387, y: 0.26492348}
+  - {x: -0.015335989, y: 0.3140702}
+  - {x: 0.0011150854, y: 0.3566012}
+  - {x: 0.017650127, y: 0.3073007}
+  - {x: 0.034677926, y: 0.25816774}
+  - {x: 0.051691145, y: 0.20902976}
+  - {x: 0.06804369, y: 0.15966903}
+  - {x: 0.08290747, y: 0.1098425}
+  - {x: 0.0950813, y: 0.059298743}
+  - {x: 0.10297994, y: 0.007928125}
+  - {x: 0.10420228, y: -0.044003975}
+  - {x: 0.09570122, y: -0.095187165}
+  - {x: 0.07491501, y: -0.14265339}
+  - {x: 0.04034707, y: -0.18109322}
+  - {x: 0, y: -0.252}
+  - {x: 0, y: -0.30400002}
+  - {x: 0, y: -0.356}
+  studDiameter: 0.032
+  placeOnDoor: {x: -0.42, y: 1.05}

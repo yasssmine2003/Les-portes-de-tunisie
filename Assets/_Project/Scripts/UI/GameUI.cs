@@ -7,11 +7,15 @@ namespace PortesDeTunisie
 {
     /// <summary>
     /// Builds the whole game interface at runtime from a <see cref="UITheme"/>:
-    /// contextual prompt, inscription card, discovery journal, notifications and controls hint.
+    /// contextual prompt, inscription card, travel journal, notifications and controls hint, plus (Phase 1)
+    /// dialogue / subtitles, the « Mémoire de la Médina » gauge and the reward effects.
     /// Drop one GameUI in any scene of any region to get the same interface.
     /// </summary>
     public class GameUI : MonoBehaviour
     {
+        /// <summary>Racine du canvas : les écrans de défis y construisent leur interface.</summary>
+        public static RectTransform CanvasRoot { get; private set; }
+
         public UITheme theme;
         public bool showControlsHint = true;
 
@@ -28,6 +32,7 @@ namespace PortesDeTunisie
             scaler.referenceResolution = new Vector2(1920, 1080); scaler.matchWidthOrHeight = 0.5f;
             canvasGo.AddComponent<GraphicRaycaster>();
             var rt = (RectTransform)canvasGo.transform;
+            CanvasRoot = rt;
 
             if (FindAnyObjectByType<EventSystem>() == null)
             {
@@ -35,11 +40,14 @@ namespace PortesDeTunisie
                 es.transform.SetParent(transform, false);
             }
             gameObject.AddComponent<UIAudio>();
+            gameObject.AddComponent<MemoryGaugeView>().Build(rt);
             gameObject.AddComponent<InteractionPromptView>().Build(rt);
             if (showControlsHint) gameObject.AddComponent<ControlsHintView>().Build(rt);
+            gameObject.AddComponent<DialogueView>().Build(rt);
             gameObject.AddComponent<ToastView>().Build(rt);
             gameObject.AddComponent<JournalView>().Build(rt);
             gameObject.AddComponent<InscriptionView>().Build(rt);
+            gameObject.AddComponent<RewardFX>().Build(rt);
         }
     }
 }

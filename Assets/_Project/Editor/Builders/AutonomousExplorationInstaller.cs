@@ -33,6 +33,7 @@ namespace PortesDeTunisie.EditorTools
         {
             if (EditorSceneManager.GetActiveScene().path != MedinaStreetBuilder.ScenePath)
                 EditorSceneManager.OpenScene(MedinaStreetBuilder.ScenePath);
+            ChallengeTestTools.UseEphemeralSave(); // Phase 1: tests start from a fresh in-memory save
             SessionState.SetBool(AutonomousPlayerController.AutoStartFlag, true);
             EditorApplication.EnterPlaymode();
         }
