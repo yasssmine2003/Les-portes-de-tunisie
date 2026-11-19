@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23da147239d46914eb0240501cf650c4, type: 3}
+  m_Name: DISC_Zitouna_PrayerHall
+  m_EditorClassIdentifier: Assembly-CSharp::PortesDeTunisie.DiscoveryData
+  id: zitouna.prayerhall
+  title: "La salle de pri\xE8re"
+  category: Architecture
+  region: "M\xE9dina de Tunis"
+  inscription: 
+  inscriptionIsFictional: 0
+  narrative: "Pass\xE9 le seuil, le soleil de la cour reste derri\xE8re soi. Les nattes de jonc \xE9touffent les pas ; entre les colonnes de marbre, chacune d'une teinte diff\xE9rente, les arcs se r\xE9p\xE8tent jusqu'au mur du fond, sous le plafond de bois sombre qui garde la fra\xEEcheur."
+  historicalNote: "La salle de pri\xE8re de la Zitouna est une salle hypostyle, reconstruite \xE0 l'\xE9poque aghlabide au IXe si\xE8cle. Ses arcs outrepass\xE9s, perpendiculaires au mur de la qibla, reposent sur environ 160 colonnes antiques remploy\xE9es, provenant pour la plupart, probablement, des ruines de Carthage : leurs f\xFBts et leurs chapiteaux ne sont donc pas tous semblables. La nef centrale, plus large que les autres, s'ouvre sur la cour sous la coupole Qubbat al-Bahw (991). Un plafond de bois couvre l'ensemble.\n\nDans le jeu : salle repr\xE9sent\xE9e \xE0 \xE9chelle r\xE9duite (9 nefs sur 4 trav\xE9es). Le mihrab et la coupole qui le pr\xE9c\xE8de ne sont pas repr\xE9sent\xE9s, et aucun d\xE9cor sacr\xE9 n'a \xE9t\xE9 invent\xE9."

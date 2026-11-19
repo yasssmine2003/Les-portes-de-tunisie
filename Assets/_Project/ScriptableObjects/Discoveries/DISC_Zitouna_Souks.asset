@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23da147239d46914eb0240501cf650c4, type: 3}
+  m_Name: DISC_Zitouna_Souks
+  m_EditorClassIdentifier: Assembly-CSharp::PortesDeTunisie.DiscoveryData
+  id: zitouna.souks
+  title: Les souks autour de la Zitouna
+  category: Histoire
+  region: "M\xE9dina de Tunis"
+  inscription: 
+  inscriptionIsFictional: 0
+  narrative: "Sous la vo\xFBte, chaque \xE9choppe a son m\xE9tier : ici la c\xE9ramique, l\xE0 les \xE9toffes, plus loin le cuivre et le bois. Assis sur leur estrade, les marchands saluent les passants sans se lever."
+  historicalNote: "Les souks de Tunis se sont organis\xE9s autour de la Grande Mosqu\xE9e, pour la plupart \xE0 l'\xE9poque hafside, \xE0 partir du XIIIe si\xE8cle. Chaque souk r\xE9unissait un m\xEAme m\xE9tier : les parfumeurs au souk el-Attarine, fond\xE9 vers 1240 juste derri\xE8re la mosqu\xE9e, les marchands d'\xE9toffes au souk el-Kmach, le long de sa fa\xE7ade ouest, les fabricants de ch\xE9chias au souk ech-Chaouachine. Les m\xE9tiers jug\xE9s les plus nobles se tenaient pr\xE8s de la mosqu\xE9e ; les activit\xE9s polluantes, comme la teinturerie, en \xE9taient tenues \xE0 l'\xE9cart."

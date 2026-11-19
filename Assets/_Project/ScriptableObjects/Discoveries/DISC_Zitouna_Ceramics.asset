@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23da147239d46914eb0240501cf650c4, type: 3}
+  m_Name: DISC_Zitouna_Ceramics
+  m_EditorClassIdentifier: Assembly-CSharp::PortesDeTunisie.DiscoveryData
+  id: zitouna.ceramics
+  title: "Les c\xE9ramiques de Qallaline"
+  category: Artisanat
+  region: "M\xE9dina de Tunis"
+  inscription: 
+  inscriptionIsFictional: 0
+  narrative: "Le marchand a accroch\xE9 ses plus belles assiettes au fond de l'\xE9choppe : rosaces, \xE9toiles \xE0 huit branches, tulipes jaunes et vertes. Chaque pi\xE8ce est peinte \xE0 la main, et aucune n'est tout \xE0 fait semblable \xE0 sa voisine."
+  historicalNote: "Les carreaux de c\xE9ramique peints sous gla\xE7ure de Tunis portent le nom du quartier de Qallaline, o\xF9 ils \xE9taient surtout fabriqu\xE9s. Leur production, peut-\xEAtre commenc\xE9e d\xE8s le XVIe si\xE8cle, atteignit son apog\xE9e aux XVIIe et XVIIIe si\xE8cles, avant de d\xE9cliner au XIXe. Leur palette, domin\xE9e par le bleu, le vert et un jaune ocre, les distingue des carreaux ottomans de la m\xEAme \xE9poque. Ils ornaient palais, demeures et mosqu\xE9es et furent export\xE9s jusqu'en Alg\xE9rie, en Libye et en \xC9gypte. Les m\xEAmes ateliers produisaient aussi des vases, des jarres, des cruches et des lampes.\n\nDans le jeu : les motifs sont des cr\xE9ations originales inspir\xE9es de ces traditions, et la pr\xE9sence de boutiques de c\xE9ramique \xE0 c\xF4t\xE9 de la Zitouna est une adaptation."

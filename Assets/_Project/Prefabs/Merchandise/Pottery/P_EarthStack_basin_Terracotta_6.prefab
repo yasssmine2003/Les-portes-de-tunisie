@@ -1,0 +1,471 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &6505415901628237081
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8200442322405324665}
+  m_Layer: 0
+  m_Name: P_EarthStack_basin_Terracotta_6
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8200442322405324665
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6505415901628237081}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 217547667610903307}
+  - {fileID: 7931340338917491233}
+  - {fileID: 3530163830455484826}
+  - {fileID: 4330891279417844789}
+  - {fileID: 6339093897603910635}
+  - {fileID: 2644281976588818494}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &2286778676854620543
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 8200442322405324665}
+    m_Modifications:
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8355545658139835609, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_Name
+      value: P_Earth_basin_Terracotta
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+--- !u!4 &217547667610903307 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+  m_PrefabInstance: {fileID: 2286778676854620543}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &2351668216179951169
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 8200442322405324665}
+    m_Modifications:
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.94
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.94
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.94
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.15
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7253744
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.68835455
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8355545658139835609, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_Name
+      value: P_Earth_basin_Terracotta
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+--- !u!4 &4330891279417844789 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+  m_PrefabInstance: {fileID: 2351668216179951169}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &3189971478595068910
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 8200442322405324665}
+    m_Modifications:
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.96
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.96
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.96
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.8746197
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.4848096
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8355545658139835609, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_Name
+      value: P_Earth_basin_Terracotta
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+--- !u!4 &3530163830455484826 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+  m_PrefabInstance: {fileID: 3189971478595068910}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &4038258916901616202
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 8200442322405324665}
+    m_Modifications:
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.30070582
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.95371693
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8355545658139835609, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_Name
+      value: P_Earth_basin_Terracotta
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+--- !u!4 &2644281976588818494 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+  m_PrefabInstance: {fileID: 4038258916901616202}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &5422434230736333215
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 8200442322405324665}
+    m_Modifications:
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.92
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.92
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.92
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.52991927
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.8480481
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8355545658139835609, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_Name
+      value: P_Earth_basin_Terracotta
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+--- !u!4 &6339093897603910635 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+  m_PrefabInstance: {fileID: 5422434230736333215}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &8262257451199717461
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 8200442322405324665}
+    m_Modifications:
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.98
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.98
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.98
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.05
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.96814764
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.25038
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8355545658139835609, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+      propertyPath: m_Name
+      value: P_Earth_basin_Terracotta
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+--- !u!4 &7931340338917491233 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2069588077796532852, guid: 7cf7e288c754bae40be4e76d2faea5e8, type: 3}
+  m_PrefabInstance: {fileID: 8262257451199717461}
+  m_PrefabAsset: {fileID: 0}

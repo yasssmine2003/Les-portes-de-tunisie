@@ -94,11 +94,15 @@ namespace PortesDeTunisie.EditorTools
                 var c3 = CloseUp(gcams, "Closeup_Fountain", fountain.TransformPoint(new Vector3(0.9f, 1.55f, -2.7f)), fountain.TransformPoint(new Vector3(0f, 1.35f, 0f)), 44f);
                 Discovery(rt, "Discovery_Fountain", data[2], "Observer la fontaine", fountain.TransformPoint(new Vector3(0, 0, -1.4f)), fountain.TransformPoint(new Vector3(0, 1.9f, -0.6f)), c3, 1.9f);
             }
+            // Milestone 5: camera zones and discoveries of the Zitouna quarter
+            ZitounaGameplay.Install(root.transform, rt, gcams);
+            // autonomous exploration (F6): its route references the discoveries created above
+            Debug.Log(AutonomousExplorationInstaller.Install(scene));
             EditorSceneManager.MarkSceneDirty(scene);
         }
 
         // ------------------------------------------------------------------ helpers
-        static void Zone(Transform parent, string name, Vector3 centre, Vector3 size, int priority, Vector3 camPos, Vector3 lookAt, float fov)
+        internal static void Zone(Transform parent, string name, Vector3 centre, Vector3 size, int priority, Vector3 camPos, Vector3 lookAt, float fov)
         {
             var z = new GameObject("Zone_" + name, typeof(BoxCollider));
             z.transform.SetParent(parent, false);
@@ -125,7 +129,7 @@ namespace PortesDeTunisie.EditorTools
             zone.zoneCamera = cam;
         }
 
-        static CinemachineCamera CloseUp(Transform parent, string name, Vector3 pos, Vector3 look, float fov)
+        internal static CinemachineCamera CloseUp(Transform parent, string name, Vector3 pos, Vector3 look, float fov)
         {
             var go = new GameObject("CM_" + name);
             go.transform.SetParent(parent, false);
@@ -136,7 +140,7 @@ namespace PortesDeTunisie.EditorTools
             return cam;
         }
 
-        static void Discovery(Transform parent, string name, DiscoveryData data, string prompt, Vector3 point, Vector3 anchor, CinemachineCamera cam, float range)
+        internal static void Discovery(Transform parent, string name, DiscoveryData data, string prompt, Vector3 point, Vector3 anchor, CinemachineCamera cam, float range)
         {
             var go = new GameObject(name);
             go.transform.SetParent(parent, false);

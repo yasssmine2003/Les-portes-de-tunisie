@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23da147239d46914eb0240501cf650c4, type: 3}
+  m_Name: DISC_Zitouna_Mosque
+  m_EditorClassIdentifier: Assembly-CSharp::PortesDeTunisie.DiscoveryData
+  id: zitouna.mosque
+  title: "La Grande Mosqu\xE9e Zitouna"
+  category: Architecture
+  region: "M\xE9dina de Tunis"
+  inscription: 
+  inscriptionIsFictional: 0
+  narrative: "Au sortir du souk, la cour s'ouvre d'un coup sur la lumi\xE8re. Les dalles de marbre, us\xE9es par les pas, renvoient le soleil ; sous la galerie, la coupole c\xF4tel\xE9e signale l'entr\xE9e de la grande salle de pri\xE8re. Ici, la rumeur des marchands s'\xE9teint."
+  historicalNote: "La Zitouna est la plus grande et la plus ancienne mosqu\xE9e de la m\xE9dina de Tunis ; selon les sources, sa fondation remonte \xE0 la fin du VIIe ou au d\xE9but du VIIIe si\xE8cle. Sa salle de pri\xE8re hypostyle, reconstruite \xE0 l'\xE9poque aghlabide au IXe si\xE8cle, repose sur environ 160 colonnes antiques remploy\xE9es, provenant pour la plupart, probablement, des ruines de Carthage. La coupole qui marque l'entr\xE9e de la nef centrale, la Qubbat al-Bahw, date de 991. La galerie \xE0 arcades de la fa\xE7ade orientale, seule fa\xE7ade ext\xE9rieure de la mosqu\xE9e, fut ajout\xE9e en 1637. La mosqu\xE9e fut aussi, pendant des si\xE8cles, un grand centre d'enseignement.\n\nDans le jeu : monument repr\xE9sent\xE9 \xE0 \xE9chelle r\xE9duite."

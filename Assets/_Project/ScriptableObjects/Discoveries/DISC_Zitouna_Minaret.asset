@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23da147239d46914eb0240501cf650c4, type: 3}
+  m_Name: DISC_Zitouna_Minaret
+  m_EditorClassIdentifier: Assembly-CSharp::PortesDeTunisie.DiscoveryData
+  id: zitouna.minaret
+  title: L'ancien minaret
+  category: Architecture
+  region: "M\xE9dina de Tunis"
+  inscription: 
+  inscriptionIsFictional: 0
+  narrative: "La tour blanche domine l'angle de la cour. Tout en haut, au-dessus de la galerie \xE0 arcades, la petite lanterne porte trois boules de cuivre qui accrochent le soleil de l'apr\xE8s-midi."
+  historicalNote: "Le minaret que l'on voit aujourd'hui, haut d'environ 43 m\xE8tres, n'a \xE9t\xE9 \xE9lev\xE9 qu'en 1894 ; son d\xE9cor imite celui du minaret almohade de la mosqu\xE9e de la Kasbah. Au XVIIIe si\xE8cle, la mosqu\xE9e poss\xE9dait un minaret plus ancien, attest\xE9 sous les Hafsides en 1438-1439 et connu surtout par d'anciennes photographies : une tour cubique couronn\xE9e d'une galerie \xE0 arcades et d'une lanterne polygonale. Une autre source le date de 1652, sous Hammouda Pacha.\n\nDans le jeu : restitution interpr\xE9tative de cet ancien minaret ; ses proportions et ses d\xE9tails ne sont pas document\xE9s avec pr\xE9cision."

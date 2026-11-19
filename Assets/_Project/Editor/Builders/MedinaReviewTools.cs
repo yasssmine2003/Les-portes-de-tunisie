@@ -55,13 +55,20 @@ namespace PortesDeTunisie.EditorTools
             {
                 foreach (var part in cmd.Split(new[] { ';', '\n' }, StringSplitOptions.RemoveEmptyEntries).Select(p => p.Trim()))
                 {
-                    if (part == "build") MedinaStreetBuilder.Build(false);
+                    if (part == "refresh") AssetDatabase.Refresh();
+                    else if (part == "build") MedinaStreetBuilder.Build(false);
                     else if (part == "build-regen") MedinaStreetBuilder.Build(true);
                     else if (part == "capture") CaptureShots();
                     else if (part == "open") EditorSceneManager.OpenScene(MedinaStreetBuilder.ScenePath);
                     else if (part == "stats") log.AppendLine(SceneStats());
                     else if (part == "install") MedinaGameplayInstaller.InstallMenu();
                     else if (part == "playtest") StartPlaytest();
+                    else if (part == "inspect") log.AppendLine(SceneInspector.Dump());
+                    else if (part == "install-explore") { log.AppendLine(AutonomousExplorationInstaller.Install(EditorSceneManager.GetActiveScene())); EditorSceneManager.SaveScene(EditorSceneManager.GetActiveScene()); }
+                    else if (part == "autoexplore") AutonomousExplorationInstaller.StartAutonomousPlaytest();
+                    else if (part == "routes") StartAccessibilityTest();
+                    else if (part == "hall") StartZitounaHallTest();
+                    else if (part == "zitouna") ZitounaQuarterBuilder.BuildInOpenScene(false);
                     else log.AppendLine($"Unknown command '{part}'");
                 }
                 log.Insert(0, $"OK '{cmd}' in {(DateTime.Now - t0).TotalSeconds:0.0}s\n");
@@ -85,6 +92,26 @@ namespace PortesDeTunisie.EditorTools
             if (EditorSceneManager.GetActiveScene().path != MedinaStreetBuilder.ScenePath)
                 EditorSceneManager.OpenScene(MedinaStreetBuilder.ScenePath);
             SessionState.SetBool(PortesDeTunisie.DevTools.MedinaPlaytestDriver.Flag, true);
+            EditorApplication.EnterPlaymode();
+        }
+
+        /// <summary>Automated test of the Zitouna prayer hall (enter, walk, discovery, exit). Report: Temp/ZitounaHallPlaytest/report.txt</summary>
+        [MenuItem("Tools/Portes de Tunisie/Test Zitouna Prayer Hall", priority = 22)]
+        public static void StartZitounaHallTest()
+        {
+            if (EditorSceneManager.GetActiveScene().path != MedinaStreetBuilder.ScenePath)
+                EditorSceneManager.OpenScene(MedinaStreetBuilder.ScenePath);
+            SessionState.SetBool(PortesDeTunisie.DevTools.ZitounaHallPlaytestDriver.Flag, true);
+            EditorApplication.EnterPlaymode();
+        }
+
+        /// <summary>Milestone 6: Route A (souk) and Route B (mosque) walked by the Bey with manual-style controls. Report: Temp/AccessibilityTest/report.md</summary>
+        [MenuItem("Tools/Portes de Tunisie/Test Accessibility Routes (souk, mosque)", priority = 24)]
+        public static void StartAccessibilityTest()
+        {
+            if (EditorSceneManager.GetActiveScene().path != MedinaStreetBuilder.ScenePath)
+                EditorSceneManager.OpenScene(MedinaStreetBuilder.ScenePath);
+            SessionState.SetBool(PortesDeTunisie.DevTools.AccessibilityRouteDriver.Flag, true);
             EditorApplication.EnterPlaymode();
         }
 

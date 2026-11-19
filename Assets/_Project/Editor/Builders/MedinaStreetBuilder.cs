@@ -73,6 +73,8 @@ namespace PortesDeTunisie.EditorTools
             BuildFX();
             BuildLighting(lighting);
             BuildCameras(cams);
+            // Milestone 5: the Zitouna quarter (mosque and souk), built after the cameras so the existing shots are unchanged
+            ZitounaQuarterBuilder.BuildInto(_env, _fx, lighting);
             var spawn = Group("PlayerSpawn", gameplay, new Vector3(0, 0, -6f));
             Group("InscriptionPoint", gameplay, new Vector3(0, MonumentalPlaqueY, MedinaLayout.PlacetteEnd - 0.1f));
 
@@ -113,9 +115,9 @@ namespace PortesDeTunisie.EditorTools
         }
 
         // ================================================================== facades
-        enum Kind { House, Shop, Plain }
-        class Win { public WindowType t; public float x, y; public string paint; public Win(WindowType t, float x, float y, string paint = "M_Shutter_Blue") { this.t = t; this.x = x; this.y = y; this.paint = paint; } }
-        class Spec
+        internal enum Kind { House, Shop, Plain }
+        internal class Win { public WindowType t; public float x, y; public string paint; public Win(WindowType t, float x, float y, string paint = "M_Shutter_Blue") { this.t = t; this.x = x; this.y = y; this.paint = paint; } }
+        internal class Spec
         {
             public int side; public float z0, z1, height = 7f; public string plaster = "M_Plaster_White";
             public Kind kind = Kind.House;
@@ -190,7 +192,8 @@ namespace PortesDeTunisie.EditorTools
 
         static int _moduleSeed;
 
-        static void BuildModuleContent(Spec s, Transform t, float len, string key)
+        /// <summary>Builds one facade module in frame t (front = local -Z). Also used by ZitounaSoukBuilder.</summary>
+        internal static void BuildModuleContent(Spec s, Transform t, float len, string key)
         {
             float L = len + 0.04f, H = s.height;
             int seed = ++_moduleSeed * 97 + 13;
@@ -606,7 +609,9 @@ namespace PortesDeTunisie.EditorTools
             BuildFountain(ModuleRoot(fountain, L, "Sabil_Fountain"));
             BuildModule(new Spec { side = -1, z0 = 41.5f, z1 = z1 + 0.3f, height = 8f, plaster = "M_Plaster_White", overhang = true, mouchX = 0.3f, mouchY = 4.1f, mouchMat = "M_Shutter_Green", windows = new[] { new Win(G, -1.6f, 1.35f), new Win(NI, 1.5f, 1.3f) }, wallLantern = true, wallLanternX = 0.3f, quoins = true }, L);
 
-            BuildModule(new Spec { side = 1, z0 = z0, z1 = 36.5f, height = 7.4f, plaster = "M_Plaster_Ochre", windows = new[] { new Win(G, -0.8f, 1.35f), new Win(SM, 0.8f, 4.5f) }, climber = "M_Leaf_Jasmine", climberX = 1.0f, quoins = true, spouts = new[] { 0f } }, R);
+            // Milestone 5: the plain facade R z 32..36.5 became the gateway to the Zitouna quarter (ZitounaSoukBuilder.BuildGateway).
+            // Former spec: height 7.4, M_Plaster_Ochre, windows (G -0.8 1.35) (SM 0.8 4.5), jasmine climber, quoins, spout.
+            _moduleSeed++; // keep the random seeds (grime, patches) of the following facades unchanged
             BuildModule(new Spec { side = 1, z0 = 36.5f, z1 = 41.5f, height = 7f, plaster = "M_Plaster_White", door = "02_Blue", doorX = 1.1f, windows = new[] { new Win(SM, 1.1f, 4.6f) }, mouchX = -1.1f, mouchMat = "M_Wood_Dark", wallLantern = true, wallLanternX = -0.05f }, R);
             BuildModule(new Spec { side = 1, z0 = 41.5f, z1 = z1 + 0.3f, height = 8.4f, plaster = "M_Plaster_Sand", windows = new[] { new Win(GH, 0.3f, 1.35f), new Win(SH, 0.3f, 4.6f, "M_Shutter_Green") }, spill = "M_Leaf_Jasmine", spouts = new[] { 1.5f }, patches = 1 }, R);
 
@@ -616,7 +621,7 @@ namespace PortesDeTunisie.EditorTools
             bench.BevelBox(0, new Vector3(0, 0.38f, 0), new Vector3(2.0f, 0.1f, 0.5f), 0.02f, Quaternion.identity);
             foreach (var x in new[] { -0.8f, 0f, 0.8f }) bench.BevelBox(0, new Vector3(x, 0.17f, 0), new Vector3(0.3f, 0.34f, 0.42f), 0.015f, Quaternion.identity);
             var b = bench.ToObject("StoneBench", life, "square_bench", new[] { M("M_Stone_Kadhal") });
-            b.transform.SetLocalPositionAndRotation(new Vector3(phw - 0.3f, 0, 34.8f), Quaternion.Euler(0, 90, 0));
+            b.transform.SetLocalPositionAndRotation(new Vector3(phw - 0.3f, 0, 40.1f), Quaternion.Euler(0, 90, 0)); // Milestone 5: moved from z 34.8, which is now the gateway to the Zitouna quarter
             var bc = b.AddComponent<BoxCollider>(); bc.center = new Vector3(0, 0.22f, 0); bc.size = new Vector3(2.0f, 0.45f, 0.5f);
             PrefabFactory.Place(MedinaProps.Stool(), life, new Vector3(phw - 1.1f, 0, 39.9f), new Vector3(0, 12, 0));
             PrefabFactory.Place(MedinaProps.Basket(1.4f), life, new Vector3(phw - 0.5f, 0, 42.2f));
@@ -763,9 +768,9 @@ namespace PortesDeTunisie.EditorTools
             }
         }
 
-        static void Dust(string name, Vector3 centre, Vector3 size, int max)
+        internal static void Dust(string name, Vector3 centre, Vector3 size, int max, Transform parent = null)
         {
-            var go = Group(name, _fx, centre);
+            var go = Group(name, parent != null ? parent : _fx, centre);
             var ps = go.AddComponent<ParticleSystem>();
             var main = ps.main;
             main.loop = true; main.prewarm = true; main.startLifetime = new ParticleSystem.MinMaxCurve(8, 14);

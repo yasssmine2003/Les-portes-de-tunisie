@@ -289,10 +289,14 @@ namespace PortesDeTunisie.EditorTools
         /// <summary>Drain spout projecting from the parapet, with its rain streak below.</summary>
         public static void Spout(Transform parent, float x, float H, float frontZ, int seed)
         {
+            // Milestone 6 fix: the mesh is built at the origin and the object carries the position. The previous version baked each
+            // spout's position into one shared mesh asset ("spout"), so every spout of the street showed the last one's offset
+            // (one floated in front of the souk gateway, at x 3.2 z 35.1).
             var mb = new MeshBuilder(1);
             mb.AddMesh(0, MedinaMeshes.Lathe("spout", new[] { new Vector2(0.05f, 0), new Vector2(0.046f, 0.25f), new Vector2(0.036f, 0.42f), new Vector2(0.032f, 0.46f) }, 12, true, false),
-                Matrix4x4.TRS(new Vector3(x, H - 0.42f, frontZ + 0.05f), Quaternion.Euler(-100, 0, 0), Vector3.one));
-            mb.ToObject("Spout", parent, "spout", new[] { M("M_Terracotta") });
+                Matrix4x4.TRS(Vector3.zero, Quaternion.Euler(-100, 0, 0), Vector3.one));
+            var go = mb.ToObject("Spout", parent, "spout_local", new[] { M("M_Terracotta") });
+            go.transform.localPosition = new Vector3(x, H - 0.42f, frontZ + 0.05f);
             var streak = Mesh("SpoutStreak", parent, MedinaMeshes.Quad("quad_streak", 0.5f, 2.6f), M("M_Streak"), new Vector3(x, H - 3.4f, frontZ - 0.008f), null, null, false, false);
             GameObjectUtility_ClearStatic(streak);
         }

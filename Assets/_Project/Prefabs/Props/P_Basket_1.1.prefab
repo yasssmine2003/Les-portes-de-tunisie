@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2211109590055385342}
-  - component: {fileID: 6236661880740232735}
+  - component: {fileID: 516521715510655195}
   m_Layer: 0
   m_Name: P_Basket_1.1
   m_TagString: Untagged
@@ -34,7 +34,7 @@ Transform:
   - {fileID: 1714592759010642309}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!136 &6236661880740232735
+--- !u!136 &516521715510655195
 CapsuleCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

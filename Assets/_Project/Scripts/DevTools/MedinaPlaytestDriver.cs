@@ -130,6 +130,48 @@ namespace PortesDeTunisie.DevTools
             Check(DiscoveryJournal.Instance.Entries.Count == 1, "Re-reading an inscription does not duplicate the journal entry");
             yield return Tap(Key.Escape);
             yield return new WaitForSeconds(1.5f);
+
+            // ---- Milestone 5: the Zitouna quarter (world = (4.5 + z, y, 34.25 - x) of the quarter's local plan)
+            if (GameObject.Find("ZITOUNA_Quarter") != null)
+            {
+                var zst = new (Vector3 pos, string expect, string shot)[]
+                {
+                    (new Vector3(10.5f, 0.05f, 34.25f), "H_Zitouna_Gateway", "20_zitouna_gateway"),
+                    (new Vector3(22.5f, 0.05f, 34.25f), "I_Zitouna_Lane", "21_zitouna_lane"),
+                    (new Vector3(32.5f, 0.05f, 34.25f), "J_Zitouna_Forecourt", "22_zitouna_forecourt"),
+                    (new Vector3(39.8f, 1.25f, 34.25f), "K_Zitouna_Loggia", "23_zitouna_loggia"),
+                    (new Vector3(51.5f, 1.25f, 34.25f), "L_Zitouna_Courtyard_East", "24_zitouna_courtyard"),
+                    (new Vector3(66.5f, 1.25f, 37.25f), "M_Zitouna_Courtyard_West", "25_zitouna_courtyard_west"),
+                };
+                foreach (var s in zst)
+                {
+                    Teleport(player, s.pos, 90f);
+                    yield return new WaitForSeconds(2.2f);
+                    Check(Zone().Contains(s.expect), $"Zitouna camera zone at x={s.pos.x:0.0}: {Zone()} (expected {s.expect})");
+                    Check(Visible(player.transform), "Player visible in the active shot");
+                    yield return Shot(s.shot);
+                }
+                // climbing the steps to the loggia
+                Teleport(player, new Vector3(34.5f, 0.05f, 34.25f), 90f);
+                yield return new WaitForSeconds(2.2f);
+                yield return Hold(Key.W, 3.5f);
+                Check(player.transform.position.y > 1.0f, $"Walking up the steps reaches the loggia platform (y = {player.transform.position.y:0.00}, zone {Zone()})");
+                // two discoveries
+                int before = DiscoveryJournal.Instance.Entries.Count;
+                foreach (var (pos, yaw, expect) in new[] { (new Vector3(9.5f, 0.05f, 35.2f), 0f, "Discovery_Zitouna_Ceramics"), (new Vector3(58.1f, 1.25f, 40.65f), 0f, "Discovery_Zitouna_Mosque") })
+                {
+                    Teleport(player, pos, yaw);
+                    yield return new WaitForSeconds(1.6f);
+                    Check(interactor.Focus != null && interactor.Focus.name == expect, $"Prompt focus: {(interactor.Focus ? interactor.Focus.name : "none")} (expected {expect})");
+                    yield return Tap(Key.E);
+                    yield return new WaitForSeconds(2.4f);
+                    Check(InscriptionView.Instance.IsOpen, $"E opens the card of {expect}");
+                    yield return Shot("26_" + expect);
+                    yield return Tap(Key.E);
+                    yield return new WaitForSeconds(1.8f);
+                }
+                Check(DiscoveryJournal.Instance.Entries.Count == before + 2, $"Journal now holds {DiscoveryJournal.Instance.Entries.Count} entries (expected {before + 2})");
+            }
             Finish();
         }
 
