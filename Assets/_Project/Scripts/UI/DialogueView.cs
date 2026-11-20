@@ -78,6 +78,9 @@ namespace PortesDeTunisie
         public void Say(string speaker, string text, float seconds = 4.5f, bool interrupt = true)
         {
             if (string.IsNullOrWhiteSpace(text)) return;
+            // option « sous-titres » : masque les paroles d'ambiance des personnages ; la narration (indices) reste toujours affichée
+            var settings = SaveSystem.Data.settings;
+            if (settings != null && !settings.subtitles && !string.IsNullOrEmpty(speaker)) return;
             if (interrupt)
             {
                 _barks.Clear();
@@ -124,6 +127,8 @@ namespace PortesDeTunisie
                 if (input != null && input.InteractPressed) Advance();
                 return;
             }
+            // les phrases d'ambiance s'effacent derrière les écrans pleins (cartes, carnet, menu)
+            if (FullscreenOpen) { _group.alpha = Mathf.MoveTowards(_group.alpha, 0f, Time.unscaledDeltaTime / 0.15f); return; }
             if (_barkRoutine == null && _barks.Count > 0) _barkRoutine = StartCoroutine(Bark(_barks.Dequeue()));
             else if (_barkRoutine == null)
             {
@@ -131,6 +136,10 @@ namespace PortesDeTunisie
                 if (_group.alpha <= 0f && _box.gameObject.activeSelf) _box.gameObject.SetActive(false);
             }
         }
+
+        static bool FullscreenOpen =>
+            (WorldMapView.Instance != null && WorldMapView.Instance.IsOpen) || (MinimapView.Instance != null && MinimapView.Instance.IsOpen) ||
+            (PauseMenu.Instance != null && PauseMenu.Instance.IsOpen);
 
         IEnumerator Bark((string speaker, string text, float seconds) b)
         {
@@ -140,6 +149,7 @@ namespace PortesDeTunisie
             for (float t = 0; t < b.seconds + b.text.Length / charsPerSecond; t += Time.unscaledDeltaTime)
             {
                 if (_conversation != null) { _barkRoutine = null; yield break; }
+                if (FullscreenOpen) { _barkRoutine = null; yield break; } // pas de phrase par-dessus une carte
                 _group.alpha = Mathf.MoveTowards(_group.alpha, 1f, Time.unscaledDeltaTime / 0.25f);
                 _typed = Mathf.Min(b.text.Length, _typed + charsPerSecond * Time.unscaledDeltaTime);
                 _text.text = b.text.Substring(0, Mathf.FloorToInt(_typed));

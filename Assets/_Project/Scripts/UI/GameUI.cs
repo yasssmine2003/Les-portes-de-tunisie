@@ -17,6 +17,8 @@ namespace PortesDeTunisie
         public static RectTransform CanvasRoot { get; private set; }
 
         public UITheme theme;
+        [Tooltip("Phase 2 : lieux, cartes et pictogrammes (carte des Portes, plan du lieu).")]
+        public MapConfig maps;
         public bool showControlsHint = true;
 
         void Awake()
@@ -47,6 +49,10 @@ namespace PortesDeTunisie
             gameObject.AddComponent<ToastView>().Build(rt);
             gameObject.AddComponent<JournalView>().Build(rt);
             gameObject.AddComponent<InscriptionView>().Build(rt);
+            // Phase 2 : plan du lieu (médaillon + vue agrandie), carte des Portes, menu
+            var mini = gameObject.AddComponent<MinimapView>(); mini.config = maps; mini.Build(rt);
+            var world = gameObject.AddComponent<WorldMapView>(); world.config = maps; world.Build(rt);
+            gameObject.AddComponent<PauseMenu>().Build(rt);
             gameObject.AddComponent<RewardFX>().Build(rt);
         }
     }

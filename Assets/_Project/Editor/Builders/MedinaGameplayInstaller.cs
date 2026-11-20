@@ -98,6 +98,8 @@ namespace PortesDeTunisie.EditorTools
             ZitounaGameplay.Install(root.transform, rt, gcams);
             // Phase 1: challenges, Bey (quest giver), Qattous the guide cat, save-backed journal
             ChallengeInstaller.Install(root.transform, rt, gcams, systems, theme);
+            // Phase 2: world map (la carte des Portes), local plan (minimap, fog, golden path), pause menu
+            MapInstaller.Install(root.transform, rt, systems);
             // autonomous exploration (F6): its route references the discoveries created above
             Debug.Log(AutonomousExplorationInstaller.Install(scene));
             EditorSceneManager.MarkSceneDirty(scene);

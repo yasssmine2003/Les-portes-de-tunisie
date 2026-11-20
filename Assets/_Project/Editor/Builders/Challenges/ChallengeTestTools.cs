@@ -42,6 +42,16 @@ namespace PortesDeTunisie.EditorTools
             EditorApplication.EnterPlaymode();
         }
 
+        [MenuItem("Tools/Portes de Tunisie/Test Maps (Phase 2)", priority = 26)]
+        public static void StartMapPlaytest()
+        {
+            if (EditorSceneManager.GetActiveScene().path != MedinaStreetBuilder.ScenePath)
+                EditorSceneManager.OpenScene(MedinaStreetBuilder.ScenePath);
+            UseEphemeralSave();
+            SessionState.SetBool(PortesDeTunisie.DevTools.MapPlaytestDriver.Flag, true);
+            EditorApplication.EnterPlaymode();
+        }
+
         [MenuItem("Tools/Portes de Tunisie/Effacer la sauvegarde", priority = 40)]
         public static void DeleteSave()
         {
@@ -58,7 +68,7 @@ namespace PortesDeTunisie.EditorTools
         public static void RunAllFromCommandLine()
         {
             File.WriteAllText(ReportPath, $"AutoRun started {System.DateTime.Now}\n");
-            SessionState.SetString(QueueKey, "build;challenges;playtest;hall;routes;quit");
+            SessionState.SetString(QueueKey, "build;challenges;maps;playtest;hall;routes;quit");
             Next();
         }
 
@@ -66,7 +76,7 @@ namespace PortesDeTunisie.EditorTools
         public static void RunTestsFromCommandLine()
         {
             File.WriteAllText(ReportPath, $"AutoRun (tests only) started {System.DateTime.Now}\n");
-            SessionState.SetString(QueueKey, "challenges;playtest;hall;routes;quit");
+            SessionState.SetString(QueueKey, "challenges;maps;playtest;hall;routes;quit");
             Next();
         }
 
@@ -85,6 +95,7 @@ namespace PortesDeTunisie.EditorTools
                 {
                     case "build": MedinaStreetBuilder.Build(false); EditorApplication.delayCall += Next; break;
                     case "challenges": StartChallengePlaytest(); break;
+                    case "maps": StartMapPlaytest(); break;
                     case "playtest": UseEphemeralSave(); MedinaReviewTools.StartPlaytest(); break;
                     case "hall": UseEphemeralSave(); MedinaReviewTools.StartZitounaHallTest(); break;
                     case "routes": UseEphemeralSave(); MedinaReviewTools.StartAccessibilityTest(); break;

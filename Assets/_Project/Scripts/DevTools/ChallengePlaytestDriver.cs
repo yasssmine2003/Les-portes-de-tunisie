@@ -226,7 +226,19 @@ namespace PortesDeTunisie.DevTools
                   $"{label} réussi : {cm.Stars(data)} étoile(s), fragment « {(data.fragment != null ? data.fragment.nameFr : "?")} », carte « {(data.heritageCard != null ? data.heritageCard.titleFr : "?")} »");
             yield return new WaitForSeconds(0.5f);
             if (DialogueView.Instance.IsOpen) yield return AdvanceDialogue();
-            yield return new WaitForSeconds(1.0f);
+            yield return new WaitForSeconds(1.5f);
+            // Phase 2 : après le dernier fragment, la carte des Portes s'ouvre d'elle-même (ligne d'encre vers Sidi Bou Saïd)
+            var world = WorldMapView.Instance;
+            if (world != null && world.IsOpen)
+            {
+                for (float t = 0; t < 2f && !world.Revealing; t += Time.unscaledDeltaTime) yield return null;
+                yield return Shot("38_world_map_auto_reveal");
+                for (float t = 0; t < 15f && world.Revealing; t += Time.unscaledDeltaTime) yield return null;
+                Check(SaveSystem.HasFlag("map.sidibou.revealed"), $"{label} : la carte des Portes s'ouvre seule et révèle Sidi Bou Saïd");
+                yield return Shot("39_world_map_revealed");
+                world.Close();
+                yield return new WaitForSeconds(1.0f);
+            }
             Check(!GameState.GameplayLocked, $"{label} : retour à l'exploration");
         }
 

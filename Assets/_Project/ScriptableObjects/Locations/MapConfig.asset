@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a72e4b57fe1864488a8caf8fadae180, type: 3}
+  m_Name: MapConfig
+  m_EditorClassIdentifier: Assembly-CSharp::PortesDeTunisie.MapConfig
+  locations:
+  - {fileID: 11400000, guid: 4ea3d81c240989749b228a0231ec2f33, type: 2}
+  - {fileID: 11400000, guid: 2be1ee222209767449a7a0c22e46be63, type: 2}
+  - {fileID: 11400000, guid: 64d27d1aa4017c541a506d98bffe9875, type: 2}
+  - {fileID: 11400000, guid: e4af4b6e316ea4b4db9956407c3c3a10, type: 2}
+  - {fileID: 11400000, guid: ee8b4d8a41cd3ae4b924b84e2f685382, type: 2}
+  - {fileID: 11400000, guid: f167bd0a54d3b174ba7800e6cf7a616c, type: 2}
+  - {fileID: 11400000, guid: c789cdb979b62684382c4485cbf55e8a, type: 2}
+  - {fileID: 11400000, guid: 18d25c89cbe38a74e99293c25cfa6980, type: 2}
+  countryMap: {fileID: 21300000, guid: 78972794302004148a313298954b1e99, type: 3}
+  countryBounds:
+    serializedVersion: 2
+    x: 7.2
+    y: 30
+    width: 4.8
+    height: 7.6
+  gulfMap: {fileID: 21300000, guid: ef7d2467b7f46b64fb7762ce4fd7eebf, type: 3}
+  gulfBounds:
+    serializedVersion: 2
+    x: 10.05
+    y: 36.68
+    width: 0.42
+    height: 0.32
+  seal: {fileID: 21300000, guid: f985294b32e9de2439abf6b2c3720327, type: 3}
+  arch: {fileID: 21300000, guid: 4db4d50c7f3634044bbc4f100f55a9b9, type: 3}
+  minaret: {fileID: 21300000, guid: d52af7dfad76da742bcd529901b7b983, type: 3}
+  fez: {fileID: 21300000, guid: 220f148f79ec5a74abd9f81e645eb0fc, type: 3}
+  pin: {fileID: 21300000, guid: ff2013f0646bf964b9712238a53b9814, type: 3}
+  arrow: {fileID: 21300000, guid: aadf0fe7918f53043bc6cb66ff947e7f, type: 3}
+  check: {fileID: 0}
+  dot: {fileID: 21300000, guid: a6677c9182a6ed04493e1bb552d68e01, type: 3}
+  sealHalf: {fileID: 0}
+  revealFlag: map.sidibou.revealed
+  fromLocation: {fileID: 11400000, guid: 4ea3d81c240989749b228a0231ec2f33, type: 2}
+  revealedLocation: {fileID: 11400000, guid: 2be1ee222209767449a7a0c22e46be63, type: 2}

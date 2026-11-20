@@ -70,6 +70,7 @@ namespace PortesDeTunisie.EditorTools
                     else if (part == "hall") StartZitounaHallTest();
                     else if (part == "zitouna") ZitounaQuarterBuilder.BuildInOpenScene(false);
                     else if (part == "challenges") ChallengeTestTools.StartChallengePlaytest();
+                    else if (part == "maps") ChallengeTestTools.StartMapPlaytest();
                     else log.AppendLine($"Unknown command '{part}'");
                 }
                 log.Insert(0, $"OK '{cmd}' in {(DateTime.Now - t0).TotalSeconds:0.0}s\n");

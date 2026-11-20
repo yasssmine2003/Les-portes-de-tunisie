@@ -13,7 +13,7 @@ namespace PortesDeTunisie
     {
         public static InputReader Instance { get; private set; }
 
-        InputAction _move, _sprint, _interact, _journal, _cancel, _hint, _click;
+        InputAction _move, _sprint, _interact, _journal, _cancel, _hint, _click, _map, _localMap, _clearMarker, _togglePath;
         InputAction _autoStart, _autoPause, _autoStop;
 
         /// <summary>Buttons that automated players (autonomous exploration, tests) press through the same pipeline as the keys.</summary>
@@ -31,6 +31,14 @@ namespace PortesDeTunisie
         /// <summary>H (manette : Y / triangle) : demander un indice au chat de la médina.</summary>
         public bool HintPressed => (_hint != null && _hint.WasPressedThisFrame()) || (_activeVirtual & VirtualButton.Hint) != 0;
         /// <summary>Clic gauche (puzzles jouables à la souris en plus du clavier et de la manette).</summary>
+        /// <summary>M (manette : Start) : la carte des Portes.</summary>
+        public bool MapPressed => _map != null && _map.WasPressedThisFrame();
+        /// <summary>N (manette : stick droit) : le plan agrandi du lieu.</summary>
+        public bool LocalMapPressed => _localMap != null && _localMap.WasPressedThisFrame();
+        /// <summary>X (manette : X / carré) : effacer le marqueur posé sur le plan.</summary>
+        public bool ClearMarkerPressed => _clearMarker != null && _clearMarker.WasPressedThisFrame();
+        /// <summary>G : afficher / masquer le chemin de pas dorés.</summary>
+        public bool TogglePathPressed => _togglePath != null && _togglePath.WasPressedThisFrame();
         public bool ClickPressed => _click != null && _click.WasPressedThisFrame();
         public Vector2 PointerPosition => Pointer.current != null ? Pointer.current.position.ReadValue() : Vector2.zero;
         /// <summary>F6 / F7 / F8: start, pause-resume and stop the autonomous exploration.</summary>
@@ -64,6 +72,14 @@ namespace PortesDeTunisie
             _hint = new InputAction("Hint", InputActionType.Button, "<Keyboard>/h");
             _hint.AddBinding("<Gamepad>/buttonNorth");
             _click = new InputAction("Click", InputActionType.Button, "<Mouse>/leftButton");
+            // M est lié par son caractère (et non sa position) : sur AZERTY, la touche M n'est pas à la place du M QWERTY
+            _map = new InputAction("Map", InputActionType.Button, "<Keyboard>/#(m)");
+            _map.AddBinding("<Gamepad>/start");
+            _localMap = new InputAction("LocalMap", InputActionType.Button, "<Keyboard>/n");
+            _localMap.AddBinding("<Gamepad>/rightStickPress");
+            _clearMarker = new InputAction("ClearMarker", InputActionType.Button, "<Keyboard>/x");
+            _clearMarker.AddBinding("<Gamepad>/buttonWest");
+            _togglePath = new InputAction("TogglePath", InputActionType.Button, "<Keyboard>/g");
 
             _autoStart = new InputAction("AutoExploreStart", InputActionType.Button, "<Keyboard>/f6");
             _autoPause = new InputAction("AutoExplorePause", InputActionType.Button, "<Keyboard>/f7");
@@ -72,7 +88,7 @@ namespace PortesDeTunisie
             foreach (var a in All) a.Enable();
         }
 
-        InputAction[] All => new[] { _move, _sprint, _interact, _journal, _cancel, _hint, _click, _autoStart, _autoPause, _autoStop };
+        InputAction[] All => new[] { _move, _sprint, _interact, _journal, _cancel, _hint, _click, _map, _localMap, _clearMarker, _togglePath, _autoStart, _autoPause, _autoStop };
 
         // Runs first (execution order -100): a virtual press requested during frame N is seen by every reader in frame N+1 only.
         void Update()

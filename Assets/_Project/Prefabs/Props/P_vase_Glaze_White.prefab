@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1913195697801390334}
-  - component: {fileID: 2170349350665605784}
+  - component: {fileID: 7107809458003742200}
   m_Layer: 0
   m_Name: P_vase_Glaze_White
   m_TagString: Untagged
@@ -33,7 +33,7 @@ Transform:
   - {fileID: 4005730001161764386}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!136 &2170349350665605784
+--- !u!136 &7107809458003742200
 CapsuleCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

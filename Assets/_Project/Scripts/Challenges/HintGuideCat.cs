@@ -85,7 +85,7 @@ namespace PortesDeTunisie
             if (meow == null || _audio == null) return;
             _audio.pitch = pitch * Random.Range(0.95f, 1.08f);
             var s = SaveSystem.Data.settings;
-            _audio.PlayOneShot(meow, s != null ? s.masterVolume * s.sfxVolume : 1f);
+            _audio.PlayOneShot(meow, s != null ? s.sfxVolume : 1f); // volume général : AudioListener.volume
         }
 
         /// <summary>Va se poster près d'un indice (null : se rapproche du joueur et le regarde).</summary>

@@ -49,7 +49,7 @@ namespace PortesDeTunisie
             };
             float v = cue switch { Cue.Select => 0.35f, Cue.PageClose => 0.6f, Cue.Tick => 0.45f, Cue.Whoosh => 0.5f, Cue.SoftError => 0.8f, _ => 1f };
             var settings = SaveSystem.Data.settings;
-            float master = settings != null ? settings.masterVolume * settings.sfxVolume : 1f;
+            float master = settings != null ? settings.sfxVolume : 1f; // le volume général passe par AudioListener.volume
             if (clip == null) return;
             i._source.pitch = pitch;
             i._source.PlayOneShot(clip, i.volume * v * master);

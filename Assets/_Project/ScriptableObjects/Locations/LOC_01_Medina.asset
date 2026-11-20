@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03d46230384af05488e89ee54688321e, type: 3}
+  m_Name: LOC_01_Medina
+  m_EditorClassIdentifier: Assembly-CSharp::PortesDeTunisie.LocationData
+  id: location.medina
+  nameFr: "M\xE9dina de Tunis"
+  nameAr: "\u0645\u062F\u064A\u0646\u0629 \u062A\u0648\u0646\u0633"
+  tagline: "Le c\u0153ur ancien de la capitale : ses souks, ses ruelles et la Grande Mosqu\xE9e Zitouna."
+  illustration: {fileID: 21300000, guid: 01f6b6ad2cdf6e54bbca51fb5646d6c6, type: 3}
+  latitude: 36.798
+  longitude: 10.171
+  inGulfInset: 1
+  sceneName: Medina_01_MainStreet
+  challengeIds:
+  - medina.chechia
+  - medina.perfume
+  - medina.tile
+  - medina.messenger
+  startUnlocked: 1
+  unlockFlag: 
+  comingLater: 0

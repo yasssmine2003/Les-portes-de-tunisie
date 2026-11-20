@@ -189,7 +189,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3897459990453702826}
-  - component: {fileID: 2545523765317801762}
+  - component: {fileID: 3027155525081827293}
   m_Layer: 0
   m_Name: P_Jug_Copper
   m_TagString: Untagged
@@ -215,7 +215,7 @@ Transform:
   - {fileID: 6023573853969506158}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!136 &2545523765317801762
+--- !u!136 &3027155525081827293
 CapsuleCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03d46230384af05488e89ee54688321e, type: 3}
+  m_Name: LOC_02_SidiBouSaid
+  m_EditorClassIdentifier: Assembly-CSharp::PortesDeTunisie.LocationData
+  id: location.sidibousaid
+  nameFr: "Sidi Bou Sa\xEFd"
+  nameAr: "\u0633\u064A\u062F\u064A \u0628\u0648 \u0633\u0639\u064A\u062F"
+  tagline: "Le village blanc et bleu, perch\xE9 sur son cap au-dessus du golfe de Tunis."
+  illustration: {fileID: 21300000, guid: e33d52da16903044e8f034aaf06b5a83, type: 3}
+  latitude: 36.871
+  longitude: 10.345
+  inGulfInset: 1
+  sceneName: SidiBouSaid
+  challengeIds: []
+  startUnlocked: 0
+  unlockFlag: map.sidibou.revealed
+  comingLater: 0

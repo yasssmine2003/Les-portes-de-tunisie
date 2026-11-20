@@ -12,10 +12,15 @@ namespace PortesDeTunisie
         static int _locks;
         public static bool GameplayLocked => _locks > 0;
 
-        public static void Lock() => _locks++;
-        public static void Unlock() => _locks = Mathf.Max(0, _locks - 1);
+        /// <summary>Image où le verrou a changé pour la dernière fois : une même touche (Échap) ne doit pas fermer un écran
+        /// puis en ouvrir un autre dans la même image.</summary>
+        public static int LastChangeFrame { get; private set; } = -1;
+        public static bool ChangedThisFrame => LastChangeFrame == Time.frameCount;
+
+        public static void Lock() { _locks++; LastChangeFrame = Time.frameCount; }
+        public static void Unlock() { _locks = Mathf.Max(0, _locks - 1); LastChangeFrame = Time.frameCount; }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void ResetStatics() => _locks = 0;
+        static void ResetStatics() { _locks = 0; LastChangeFrame = -1; }
     }
 }
