@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce7e5d9635167634b96a89daffcce01e, type: 3}
+  m_Name: HC_Medina_Qallaline
+  m_EditorClassIdentifier: Assembly-CSharp::PortesDeTunisie.HeritageCardData
+  id: medina.card.qallaline
+  titleFr: Les carreaux de Qallaline
+  titleAr: "\u062E\u0632\u0641 \u0627\u0644\u0642\u0644\u0627\u0644\u064A\u0646"
+  region: "M\xE9dina de Tunis"
+  illustration: {fileID: 21300000, guid: 250e39808f0657b4796a505c492d0706, type: 3}
+  history: "Les carreaux peints de Tunis portent le nom du quartier de Qallaline, o\xF9 la plupart \xE9taient fabriqu\xE9s. Leur \xE2ge d'or se situe aux XVIIe et XVIIIe si\xE8cles, avec une palette domin\xE9e par le bleu, le vert et le jaune ocre. Ils ornaient palais et demeures aristocratiques et furent export\xE9s en Alg\xE9rie, en Libye, en \xC9gypte, parfois jusqu'en Espagne, avant de d\xE9cliner au XIXe si\xE8cle."
+  secret: "Sur un panneau, le motif ne se r\xE9v\xE8le qu'\xE0 l'assemblage : quatre carreaux identiques, tourn\xE9s d'un quart de tour, composent une rosace."
+  sources: "en.wikipedia.org/wiki/Qallalin_tiles (nom du quartier, XVIIe-XVIIIe s., bleu-vert-jaune ocre, palais et maisons aristocratiques, exportations, d\xE9clin au XIXe s.)."

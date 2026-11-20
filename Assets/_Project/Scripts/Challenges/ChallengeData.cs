@@ -70,6 +70,8 @@ namespace PortesDeTunisie
         [Header("Équilibre")]
         [Tooltip("Temps de référence (s) : sous ce temps et sans indice, 3 étoiles.")]
         public float referenceTime = 150f;
+        [Tooltip("Afficher le chronomètre pendant le défi (désactivé pour les défis contemplatifs ; le temps compte quand même pour les étoiles).")]
+        public bool showTimer = true;
         [Tooltip("Après ce nombre d'erreurs, l'indice suivant est proposé automatiquement.")]
         public int autoHintAfterFailures = 3;
         public List<ChallengeHint> hints = new();

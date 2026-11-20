@@ -75,6 +75,8 @@ namespace PortesDeTunisie.EditorTools
             BuildCameras(cams);
             // Milestone 5: the Zitouna quarter (mosque and souk), built after the cameras so the existing shots are unchanged
             ZitounaQuarterBuilder.BuildInto(_env, _fx, lighting);
+            // Phase 1 (défi 4) : la ruelle de l'est, vers Bab el Bhar
+            MessengerAlleyBuilder.BuildInto(_env, _fx);
             var spawn = Group("PlayerSpawn", gameplay, new Vector3(0, 0, -6f));
             Group("InscriptionPoint", gameplay, new Vector3(0, MonumentalPlaqueY, MedinaLayout.PlacetteEnd - 0.1f));
 
@@ -603,7 +605,10 @@ namespace PortesDeTunisie.EditorTools
                 BuildModuleContent(new Spec { height = 7.2f, plaster = sx < 0 ? "M_Plaster_Sand" : "M_Plaster_White", potX = 0f, potLeaf = sx < 0 ? "M_Leaf_Jasmine" : "M_Leaf_Bougainvillea", windows = new[] { new Win(SM, 0f, 4.2f) }, quoins = sx > 0 }, t, width, sx < 0 ? "Corner_L" : "Corner_R");
             }
             var L = Group("Placette_Left", P).transform; var R = Group("Placette_Right", P).transform;
-            BuildModule(new Spec { side = -1, z0 = z0, z1 = 37, height = 7.6f, plaster = "M_Plaster_White", windows = new[] { new Win(G, 0.6f, 1.35f), new Win(SH, 0.6f, 4.5f), new Win(SM, -1.5f, 4.6f) }, spill = "M_Leaf_Bougainvillea", climber = "M_Leaf_Bougainvillea", climberX = -1.5f, spouts = new[] { -0.5f }, patches = 1 }, L);
+            // Phase 1 (défi 4) : la maison L z 32..37 est percée d'une entrée couverte vers la ruelle de l'est (MessengerAlleyBuilder).
+            // Module d'origine : Spec L 32..37, M_Plaster_White, fenêtres G / SH / SM. On consomme sa graine aléatoire
+            // pour que les façades suivantes restent identiques.
+            _moduleSeed++;
             var fountain = new Spec { side = -1, z0 = 37, z1 = 41.5f, height = 7.0f, plaster = "M_Plaster_Ochre", windows = new[] { new Win(GH, -1.4f, 4.5f), new Win(GH, 1.4f, 4.5f) } };
             BuildModule(fountain, L);
             BuildFountain(ModuleRoot(fountain, L, "Sabil_Fountain"));
@@ -627,7 +632,7 @@ namespace PortesDeTunisie.EditorTools
             PrefabFactory.Place(MedinaProps.Basket(1.4f), life, new Vector3(phw - 0.5f, 0, 42.2f));
             PrefabFactory.Place(MedinaProps.Basket(1.1f), life, new Vector3(phw - 0.55f, 0.27f, 42.25f), new Vector3(0, 30, 0));
             PrefabFactory.Place(MedinaProps.Jar("M_Terracotta", "jar"), life, new Vector3(phw - 0.45f, 0, 43.0f), new Vector3(0, 33, 0), 1.6f);
-            PrefabFactory.Place(MedinaProps.PottedPlant("M_Leaf_Jasmine", 1.1f), life, new Vector3(-phw + 0.5f, 0, 35.5f));
+            PrefabFactory.Place(MedinaProps.PottedPlant("M_Leaf_Jasmine", 1.1f), life, new Vector3(-phw + 0.5f, 0, 36.5f)); // Phase 1 : décalé hors de l'entrée de la ruelle (z 35.5 → 36.5)
         }
 
         static void BuildFountain(Transform t)

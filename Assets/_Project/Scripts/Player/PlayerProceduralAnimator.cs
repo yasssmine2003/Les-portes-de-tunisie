@@ -10,6 +10,8 @@ namespace PortesDeTunisie
     public class PlayerProceduralAnimator : MonoBehaviour
     {
         public PlayerMotor motor;
+        [Tooltip("Vitesse imposée (m/s) pour un personnage non joueur sans PlayerMotor (messager…). Négatif = inutilisé.")]
+        public float externalSpeed = -1f;
         public Transform body, robe, head, armLeft, armRight, footLeft, footRight;
         [Tooltip("Steps per metre walked.")] public float stepsPerMetre = 1.35f;
         public float armSwing = 28f, bobHeight = 0.025f;
@@ -32,7 +34,7 @@ namespace PortesDeTunisie
 
         void LateUpdate()
         {
-            float speed = motor != null ? motor.CurrentSpeed : 0f;
+            float speed = motor != null ? motor.CurrentSpeed : Mathf.Max(0f, externalSpeed);
             _speedSmoothed = Mathf.Lerp(_speedSmoothed, speed, 1f - Mathf.Exp(-10f * Time.deltaTime));
             float s01 = Mathf.Clamp01(_speedSmoothed / 3.4f);
             _phase += _speedSmoothed * stepsPerMetre * Mathf.PI * Time.deltaTime;

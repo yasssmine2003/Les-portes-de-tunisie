@@ -79,8 +79,21 @@ namespace PortesDeTunisie
 
             if (!cm.Begin(data)) { End(cam); yield break; }
             bool? result = null;
+            bool free = runner.PlayerMovesDuringChallenge;
+            if (free)
+            {
+                // le joueur reprend la main (poursuite) : plan d'exploration et déplacements libres
+                if (cam != null && CameraDirector.Instance != null) CameraDirector.Instance.PopOverride(cam);
+                GameState.Unlock();
+            }
             runner.Run(ok => result = ok);
             while (result == null) yield return null;
+            if (free)
+            {
+                GameState.Lock();
+                if (interactor != null && interactor.Motor != null && host != null) interactor.Motor.FaceTowards(host.position);
+                if (cam != null && CameraDirector.Instance != null) CameraDirector.Instance.PushOverride(cam);
+            }
 
             if (result.Value)
             {
@@ -101,6 +114,8 @@ namespace PortesDeTunisie
         static IEnumerator Glide(Transform player, Vector3 to)
         {
             var cc = player.GetComponent<CharacterController>();
+            var motor = player.GetComponent<PlayerMotor>();
+            if (motor != null) motor.enabled = false; // le moteur n'appelle pas Move sur un contrôleur coupé
             if (cc != null) cc.enabled = false;
             Vector3 from = player.position; to.y = from.y;
             float d = Vector3.Distance(from, to);
@@ -116,6 +131,7 @@ namespace PortesDeTunisie
                 player.position = to;
             }
             if (cc != null) cc.enabled = true;
+            if (motor != null) motor.enabled = true;
         }
 
         IEnumerator Talk(List<DialogueLine> lines)

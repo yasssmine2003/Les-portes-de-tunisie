@@ -35,14 +35,15 @@ namespace PortesDeTunisie.EditorTools
             var stepIcons = ProceduralTextures.ChechiaStepIcons();
             var cardChechia = CardChechia();
             var chechia = ChallengeChechia(croissant, cardChechia);
+            var more = ChallengeInstallerMedina.CreateData(cypres, etoile, poisson, chechia);
             AssetDatabase.SaveAssets();
 
             // ---- systèmes
             var cm = systems.AddComponent<ChallengeManager>();
             cm.regionName = "Médina";
-            cm.challenges = new List<ChallengeData> { chechia };
+            cm.challenges = new List<ChallengeData> { chechia, more.perfume, more.tile, more.messenger };
             cm.fragmentCatalogue = new List<DoorPatternData> { croissant, etoile, cypres, poisson };
-            cm.cardCatalogue = new List<HeritageCardData> { cardChechia };
+            cm.cardCatalogue = new List<HeritageCardData> { cardChechia, more.cardAttarine, more.cardQallaline, more.cardRuelles };
             var journal = systems.GetComponent<DiscoveryJournal>();
             if (journal != null)
                 journal.catalogue = AssetDatabase.FindAssets("t:DiscoveryData", new[] { DiscoveryFolder })
@@ -52,6 +53,7 @@ namespace PortesDeTunisie.EditorTools
             var bey = PlaceBey(runtime);
             var cat = PlaceCat(runtime, bey);
             InstallChechia(root, runtime, gcams, chechia, stepIcons);
+            ChallengeInstallerMedina.Install(root, runtime, gcams, more, bey);
             Debug.Log($"[Challenges] Installed: {cm.challenges.Count} challenge(s), Bey at {bey.position}, cat at {cat.position}.");
         }
 
@@ -68,7 +70,7 @@ namespace PortesDeTunisie.EditorTools
         }
 
         // =================================================================== données
-        static T Asset<T>(string folder, string file, System.Action<T> fill) where T : ScriptableObject
+        internal static T Asset<T>(string folder, string file, System.Action<T> fill) where T : ScriptableObject
         {
             MedinaAssetUtil.EnsureFolder(folder);
             string path = $"{folder}/{file}.asset";
@@ -225,13 +227,7 @@ namespace PortesDeTunisie.EditorTools
             }
 
             // ---- marqueur doré de sélection (losange de laiton)
-            var selMat = MedinaMaterials.Emissive("M_Selector_Gold", MedinaMaterials.Hex("#c99a44"), MedinaMaterials.Hex("#ffbf55"), 1.6f);
-            var sel = new GameObject("Selector").transform; sel.SetParent(g, false);
-            var diamond = MedinaMeshes.Lathe("selector_diamond", new[] { new Vector2(0f, -0.04f), new Vector2(0.03f, 0f), new Vector2(0f, 0.04f) }, 4, false, false);
-            var dm = MedinaKit.Mesh("Diamond", sel, diamond, selMat, Vector3.zero, null, null, false, false);
-            GameObjectUtility.SetStaticEditorFlags(dm, 0);
-            sel.position = candidates[0].position + Vector3.up * 0.24f;
-            sel.gameObject.SetActive(false);
+            var sel = Selector(g, candidates[0].position + Vector3.up * 0.24f);
 
             // ---- caméra rapprochée : depuis la rue, sur l'étal et la vitrine
             // le joueur se place à droite de l'étal (standPoint) ; la caméra filme depuis la gauche, en léger surplomb
@@ -277,8 +273,34 @@ namespace PortesDeTunisie.EditorTools
             station.catSpot = cs;
         }
 
+        /// <summary>Losange de laiton doré qui flotte au-dessus de l'objet désigné (caché hors défi).</summary>
+        internal static Transform Selector(Transform parent, Vector3 position)
+        {
+            var selMat = MedinaMaterials.Emissive("M_Selector_Gold", MedinaMaterials.Hex("#c99a44"), MedinaMaterials.Hex("#ffbf55"), 1.6f);
+            var sel = new GameObject("Selector").transform; sel.SetParent(parent, false);
+            var diamond = MedinaMeshes.Lathe("selector_diamond", new[] { new Vector2(0f, -0.04f), new Vector2(0.03f, 0f), new Vector2(0f, 0.04f) }, 4, false, false);
+            var dm = MedinaKit.Mesh("Diamond", sel, diamond, selMat, Vector3.zero, null, null, false, false);
+            GameObjectUtility.SetStaticEditorFlags(dm, 0);
+            sel.position = position;
+            sel.gameObject.SetActive(false);
+            return sel;
+        }
+
+        /// <summary>Petit étal de bois devant une boutique (plateau à 0,79 m), non statique, avec collision.</summary>
+        internal static Transform Etal(Transform parent, float localZ, float width = 1.24f)
+        {
+            var table = new GameObject("Etal").transform; table.SetParent(parent, false);
+            table.localPosition = new Vector3(0, 0, localZ);
+            MedinaKit.Box("Top", table, new Vector3(width, 0.05f, 0.4f), M("M_WoodAged"), new Vector3(0, 0.76f, 0), null, true);
+            foreach (var sx in new[] { -1f, 1f }) foreach (var sz in new[] { -1f, 1f })
+                MedinaKit.Box("Leg", table, new Vector3(0.05f, 0.74f, 0.05f), M("M_WoodAged"), new Vector3(sx * (width / 2 - 0.06f), 0.37f, sz * 0.16f));
+            MedinaKit.Box("Cloth", table, new Vector3(width - 0.24f, 0.006f, 0.34f), M("M_Kilim_Red"), new Vector3(0, 0.788f, 0));
+            foreach (var r in table.GetComponentsInChildren<MeshRenderer>()) GameObjectUtility.SetStaticEditorFlags(r.gameObject, 0);
+            return table;
+        }
+
         /// <summary>Personnage temporaire d'artisan : silhouette du Bey dépaquetée, sans contrôle, robe recolorée.</summary>
-        static Transform Artisan(Transform parent, string name, Vector3 pos, Quaternion rot, string robeMat, string hex)
+        internal static Transform Artisan(Transform parent, string name, Vector3 pos, Quaternion rot, string robeMat, string hex)
         {
             var robe = MedinaMaterials.Opaque(robeMat, "T_Grain", MedinaMaterials.Hex(hex), 0.12f, 0, 3f, 0.4f);
             var go = (GameObject)PrefabUtility.InstantiatePrefab(PlayerCharacterBuilder.Prefab(), parent);

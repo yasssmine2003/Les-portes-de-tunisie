@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b63e32acff8d3c84680de6258dd595dd, type: 3}
+  m_Name: CH_Medina_04_Messager
+  m_EditorClassIdentifier: Assembly-CSharp::PortesDeTunisie.ChallengeData
+  id: medina.messenger
+  titleFr: Le messager du Bey
+  titleAr: "\u0631\u0633\u0648\u0644 \u0627\u0644\u0628\u0627\u064A"
+  location: "Les ruelles de la m\xE9dina"
+  region: medina
+  order: 4
+  description: "Slah, le messager du Bey, porte un pli jusqu'\xE0 une maison cach\xE9e au fond d'une impasse, du c\xF4t\xE9 de la mer. Suivez-le sans le perdre de vue ; s'il dispara\xEEt, retrouvez sa trace."
+  hostName: Slah
+  intro:
+  - speaker: Slah
+    text: "Ah, c'est toi le voyageur ! Le Bey m'a confi\xE9 un pli pour le ma\xEEtre forgeron. C'est lui qui saura poser tes fragments sur une porte."
+    textAr: 
+  - speaker: Slah
+    text: "Sa maison se cache au fond d'une impasse, du c\xF4t\xE9 de la mer. Je ne vais pas t'attendre : suis-moi, et ne me perds pas de vue !"
+    textAr: 
+  - speaker: 
+    text: "[Maj] pour presser le pas   \xB7   [H] si vous perdez sa trace"
+    textAr: 
+  outro:
+  - speaker: Slah
+    text: "Nous y voil\xE0 : Dar el Haddad, la maison du forgeron. Tu as de bons yeux\u2026 et de bonnes jambes !"
+    textAr: 
+  - speaker: 
+    text: "Derri\xE8re la porte entrouverte, une voix grave : \xAB Les portes ne s'ouvrent qu'\xE0 ceux qui en connaissent les clous. Prends ce poisson : il te montrera le chemin de la mer. \xBB"
+    textAr: 
+  beyCongrats: "Slah est revenu tout essouffl\xE9 : tu as suivi mon messager jusqu'au bout. Yaatik saha !"
+  fragment: {fileID: 11400000, guid: 7df05465b120da14687b913890525f50, type: 2}
+  heritageCard: {fileID: 11400000, guid: 792feff699def6b468a0637c7e1c577d, type: 2}
+  requiredFlag: bey.intro
+  requiredChallenges:
+  - {fileID: 11400000, guid: 7e41fdf3b7f0d1b4caeb4439b4ab3221, type: 2}
+  - {fileID: 11400000, guid: 9f13c3259c10e51468059e10a7c5ff03, type: 2}
+  - {fileID: 11400000, guid: 6eaa636e81f52b34d9989d973c236974, type: 2}
+  referenceTime: 75
+  showTimer: 1
+  autoHintAfterFailures: 2
+  hints:
+  - stage: 0
+    level: 1
+    text: "Qattous renifle le sol : des p\xE9tales de jasmin, tomb\xE9s du mechmoum du messager. Ils filent vers l'est de la place de la fontaine."
+    target: Ruelle
+  - stage: 0
+    level: 2
+    text: "Qattous s'arr\xEAte \xE0 l'entr\xE9e d'une impasse et vous attend, la queue fr\xE9missante."
+    target: Impasse
+  - stage: 0
+    level: 3
+    text: "Qattous trotte jusqu'\xE0 une porte entrouverte, tout au fond de l'impasse."
+    target: Porte

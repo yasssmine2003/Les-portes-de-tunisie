@@ -93,6 +93,8 @@ namespace PortesDeTunisie
         {
             Meow(1.1f);
             if (target == null) { _mode = Mode.Follow; return; }
+            // pendant un défi où l'on marche (messager), le chat guide au lieu de foncer seul
+            if (!GameState.GameplayLocked) { Lead(target.position, target.position + target.forward); return; }
             _mode = Mode.Show;
             SetGoal(target.position);
             _lookAt = target.position + target.forward; _hasLook = true;
@@ -131,7 +133,7 @@ namespace PortesDeTunisie
             float dt = Time.deltaTime;
             var input = InputReader.Instance;
             // [H] en exploration (pendant un défi, c'est le runner qui gère la touche)
-            if (input != null && input.HintPressed && !GameState.GameplayLocked) GuideToNextGoal();
+            if (input != null && input.HintPressed && !GameState.GameplayLocked && (ChallengeManager.Instance == null || ChallengeManager.Instance.Active == null)) GuideToNextGoal();
 
             Vector3 pos = transform.position;
             float toPlayer = Flat(player.position - pos).magnitude;

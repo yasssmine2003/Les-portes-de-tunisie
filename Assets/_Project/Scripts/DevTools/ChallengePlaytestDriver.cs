@@ -46,7 +46,7 @@ namespace PortesDeTunisie.DevTools
             var cm = ChallengeManager.Instance;
             var bey = FindAnyObjectByType<QuestGiver>();
             var cat = HintGuideCat.Instance;
-            var station = ChallengeStation.Stations.FirstOrDefault();
+            var station = ChallengeStation.Stations.FirstOrDefault(s => s.runner is ChechiaChallenge);
             var runner = station != null ? station.runner as ChechiaChallenge : null;
             Check(SaveSystem.IsEphemeral, "Test sur une sauvegarde vierge en mémoire (le fichier du joueur n'est pas touché)");
             Check(player != null && player.name.Contains("Voyageur"), $"Le joueur incarne le voyageur ({(player ? player.name : "absent")})");
@@ -149,7 +149,7 @@ namespace PortesDeTunisie.DevTools
             Check(cm.Stars(data) >= 1 && cm.Stars(data) <= 3, "Étoiles entre 1 et 3");
             Check(cm.HasFragment(data.fragment), $"Fragment gagné : {data.fragment?.nameFr} ({data.fragment?.studs.Count} clous)");
             Check(cm.HasCard(data.heritageCard), $"Carte patrimoine gagnée : {data.heritageCard?.titleFr}");
-            Check(cm.Memory > 0.5f, $"Jauge Mémoire en hausse ({cm.Memory:P0})");
+            Check(cm.Memory > 0.15f, $"Jauge Mémoire en hausse ({cm.Memory:P0})");
             Check(SaveSystem.Data.fragments.Contains(data.fragment.id) && SaveSystem.Data.challenges.Any(c => c.id == data.id && c.stars > 0), "Progression enregistrée dans la sauvegarde");
             yield return new WaitForSeconds(0.5f);
             if (DialogueView.Instance.IsOpen) { yield return Shot("10_outro"); yield return AdvanceDialogue(); }
@@ -182,8 +182,164 @@ namespace PortesDeTunisie.DevTools
             yield return new WaitForSeconds(0.4f);
             Check(station.PromptText.StartsWith("Rejouer"), $"Défi rejouable (« {station.PromptText} »)");
             yield return Shot("12_replay_prompt");
+
+            yield return PerfumeTest(player, cm);
+            yield return TileTest(player, cm);
+            yield return MessengerTest(player, cm);
+            yield return KhamsaTest(player, cm);
+            Check(cm.AllFragmentsCollected, $"Tous les fragments de la médina réunis ({string.Join(", ", cm.OwnedFragments.Select(f => f.nameFr))})");
+            Check(cm.Memory >= 0.8f, $"Jauge Mémoire presque pleine ({cm.Memory:0.00})");
+            yield return GoTo(player, bey.transform.position + bey.transform.forward * 1.4f, bey.transform.position);
+            yield return Tap(Key.E);
+            yield return new WaitForSeconds(1.2f);
+            yield return Shot("40_bey_all_done");
+            yield return AdvanceDialogue();
+            journal.Open(); journal.SetTab(3);
+            yield return new WaitForSeconds(0.6f);
+            yield return Shot("41_journal_fragments");
+            journal.SetTab(2);
+            yield return new WaitForSeconds(0.4f);
+            yield return Shot("42_journal_cards");
+            journal.Close();
             Finish();
         }
+
+        ChallengeStation StationOf<T>() where T : ChallengeRunner => ChallengeStation.Stations.FirstOrDefault(s => s.runner is T);
+
+        IEnumerator StartStation(PlayerMotor player, ChallengeStation st, string label)
+        {
+            yield return GoTo(player, st.InteractionPosition, st.host != null ? st.host.position : st.PromptPosition);
+            yield return new WaitForSeconds(0.3f);
+            yield return Tap(Key.E);
+            yield return new WaitForSeconds(2.2f);
+            Check(DialogueView.Instance.IsOpen, $"{label} : dialogue d'introduction");
+            yield return AdvanceDialogue();
+            yield return new WaitForSeconds(0.8f);
+            Check(st.runner.IsRunning, $"{label} : le défi est en cours");
+        }
+
+        IEnumerator WaitReward(ChallengeManager cm, ChallengeData data, string label)
+        {
+            for (float t = 0; t < 4f && !RewardFX.Instance.Busy && cm.State(data) != ChallengeState.Completed; t += Time.deltaTime) yield return null;
+            for (float t = 0; t < 14f && RewardFX.Instance.Busy; t += Time.deltaTime) yield return null;
+            Check(cm.State(data) == ChallengeState.Completed && cm.HasFragment(data.fragment) && cm.HasCard(data.heritageCard),
+                  $"{label} réussi : {cm.Stars(data)} étoile(s), fragment « {(data.fragment != null ? data.fragment.nameFr : "?")} », carte « {(data.heritageCard != null ? data.heritageCard.titleFr : "?")} »");
+            yield return new WaitForSeconds(0.5f);
+            if (DialogueView.Instance.IsOpen) yield return AdvanceDialogue();
+            yield return new WaitForSeconds(1.0f);
+            Check(!GameState.GameplayLocked, $"{label} : retour à l'exploration");
+        }
+
+        IEnumerator PerfumeTest(PlayerMotor player, ChallengeManager cm)
+        {
+            var st = StationOf<PerfumeChallenge>();
+            Check(st != null, "Défi 2 (parfum) installé");
+            if (st == null) yield break;
+            var r = (PerfumeChallenge)st.runner;
+            Check(cm.State(r.data) == ChallengeState.Available, $"Parfum disponible ({cm.State(r.data)})");
+            yield return StartStation(player, st, "Parfum");
+            yield return Shot("20_perfume_start");
+            yield return Tap(Key.E); // une mesure de jasmin, au clavier
+            yield return new WaitForSeconds(0.9f);
+            r.TestPour(2); // de la rose : erreur
+            r.TestPour(0); r.TestPour(1);
+            yield return new WaitForSeconds(1.2f);
+            yield return Shot("21_perfume_mix");
+            int f0 = cm.Record(r.data).failures;
+            r.TestPresent();
+            yield return new WaitForSeconds(1.0f);
+            Check(cm.Record(r.data).failures == f0 + 1, "Parfum : une mauvaise recette compte une erreur, sans punition");
+            r.TestEmpty();
+            r.TestPour(0); r.TestPour(0); r.TestPour(1); r.TestPour(3);
+            yield return new WaitForSeconds(0.8f);
+            r.TestPresent();
+            yield return new WaitForSeconds(1.2f);
+            yield return Shot("22_perfume_success");
+            yield return WaitReward(cm, r.data, "Parfum");
+        }
+
+        IEnumerator TileTest(PlayerMotor player, ChallengeManager cm)
+        {
+            var st = StationOf<TileChallenge>();
+            Check(st != null, "Défi 3 (carreau) installé");
+            if (st == null) yield break;
+            var r = (TileChallenge)st.runner;
+            yield return StartStation(player, st, "Carreau");
+            yield return new WaitForSeconds(0.3f);
+            yield return Shot("25_tile_start");
+            yield return Tap(Key.E); // tourne le premier carreau, au clavier
+            yield return new WaitForSeconds(0.4f);
+            r.TestFillWithIntruder();
+            yield return new WaitForSeconds(0.4f);
+            yield return Tap(Key.H);
+            yield return new WaitForSeconds(1.0f);
+            Check(cm.HintsUsed >= 1, "Carreau : [H] donne un indice");
+            yield return Shot("26_tile_hint");
+            r.TestSolve();
+            yield return new WaitForSeconds(1.6f);
+            yield return Shot("27_tile_solved");
+            yield return WaitReward(cm, r.data, "Carreau");
+        }
+
+        IEnumerator MessengerTest(PlayerMotor player, ChallengeManager cm)
+        {
+            var st = StationOf<MessengerChallenge>();
+            Check(st != null, "Défi 4 (messager) installé");
+            if (st == null) yield break;
+            var r = (MessengerChallenge)st.runner;
+            Check(cm.State(r.data) == ChallengeState.Available, $"Messager débloqué après les trois artisans ({cm.State(r.data)})");
+            yield return StartStation(player, st, "Messager");
+            Check(!GameState.GameplayLocked, "Messager : le joueur reprend la main pendant la poursuite");
+            // 1) on suit le messager par bonds jusqu'à la place
+            for (int k = 0; k < 60 && r.IsRunning && r.messenger.position.z < 33.5f; k++)
+            {
+                Vector3 behind = r.messenger.position - r.messenger.forward * 2.2f;
+                yield return GoTo(player, behind, r.messenger.position);
+                yield return new WaitForSeconds(0.35f);
+            }
+            Check(!r.Lost, $"Messager suivi jusqu'à la place (perdu : {r.Lost})");
+            yield return new WaitForSeconds(1.0f);
+            yield return Shot("30_messenger_alley");
+            Note($"Plan de la ruelle : {(CameraDirector.Instance.CurrentZone != null ? CameraDirector.Instance.CurrentZone.name : "aucun")}");
+            // 2) on traîne : il disparaît, la trace reste
+            for (float t = 0; t < 14f && !r.Lost; t += Time.deltaTime) yield return null;
+            Check(r.Lost && cm.Record(r.data).failures >= 1, "Messager perdu de vue : signalé et compté comme erreur");
+            Check(FindObjectsByType<Transform>().Count(t => t.name.StartsWith("P_JasminePetals")) > 3, "Des pétales de jasmin marquent sa trace");
+            yield return Tap(Key.H);
+            yield return new WaitForSeconds(1.5f);
+            Check(cm.HintsUsed >= 1, "Messager : [H] lance Qattous sur la trace");
+            // 3) on suit la trace jusqu'à la porte entrouverte
+            yield return GoTo(player, new Vector3(-9.5f, 0.05f, 34.25f), new Vector3(-12f, 1, 34.25f));
+            yield return new WaitForSeconds(1.0f);
+            yield return Shot("31_messenger_petals");
+            Note($"Plan : {(CameraDirector.Instance.CurrentZone != null ? CameraDirector.Instance.CurrentZone.name : "aucun")}");
+            yield return GoTo(player, new Vector3(-11.5f, 0.05f, 37.2f), new Vector3(-11.5f, 1, 41f));
+            yield return new WaitForSeconds(1.0f);
+            yield return Shot("32_messenger_impasse");
+            Note($"Plan : {(CameraDirector.Instance.CurrentZone != null ? CameraDirector.Instance.CurrentZone.name : "aucun")}");
+            for (float t = 0; t < 30f && r.IsRunning; t += 0.6f)
+                yield return GoTo(player, r.destination.position + new Vector3(0.2f, 0.05f, -0.6f), r.destination.position + Vector3.forward);
+            yield return WaitReward(cm, r.data, "Messager");
+        }
+
+        IEnumerator KhamsaTest(PlayerMotor player, ChallengeManager cm)
+        {
+            var ks = FindObjectsByType<KhamsaSecret>().OrderBy(k => k.name).ToList();
+            Check(ks.Count == 5, $"Cinq khamsas cachées dans la médina ({ks.Count})");
+            int found = 0;
+            foreach (var k in ks)
+            {
+                yield return GoTo(player, k.InteractionPosition, k.transform.position);
+                yield return new WaitForSeconds(0.5f);
+                var focus = player.GetComponent<PlayerInteractor>().Focus;
+                if (focus == k) { yield return Tap(Key.E); yield return new WaitForSeconds(0.5f); }
+                else Note($"{k.name} : focus = {(focus != null ? focus.name : "aucun")}");
+                if (SaveSystem.Data.secrets.Contains(k.id)) found++;
+                if (k.name == "Khamsa_3") yield return Shot("35_khamsa_fountain");
+            }
+            Check(found == 5, $"Les cinq khamsas trouvées ({found} / 5, succès débloqué)");
+        }
+
 
         // ---------------------------------------------------------------- utilitaires
         IEnumerator AdvanceDialogue()

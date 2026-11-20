@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b63e32acff8d3c84680de6258dd595dd, type: 3}
+  m_Name: CH_Medina_02_Parfum
+  m_EditorClassIdentifier: Assembly-CSharp::PortesDeTunisie.ChallengeData
+  id: medina.perfume
+  titleFr: "Le parfum de la mari\xE9e"
+  titleAr: "\u0639\u0637\u0631 \u0627\u0644\u0639\u0631\u0648\u0633\u0629"
+  location: Souk el Attarine
+  region: medina
+  order: 2
+  description: "Si Tahar, parfumeur, doit livrer ce soir le parfum d'une mari\xE9e. Retrouvez la recette cach\xE9e dans sa devinette et versez les bonnes mesures d'essences."
+  hostName: Si Tahar
+  intro:
+  - speaker: Si Tahar
+    text: "Aslema, ya wlidi ! Chez les attarines, on vend le jasmin, l'eau de rose, l'ambre et le henn\xE9 depuis des si\xE8cles."
+    textAr: "\u0639\u0633\u0644\u0627\u0645\u0629 \u064A\u0627 \u0648\u0644\u064A\u062F\u064A"
+  - speaker: Si Tahar
+    text: "Ce soir, une mari\xE9e attend son parfum\u2026 et moi, j'ai mal au dos. C'est toi qui vas le composer."
+    textAr: 
+  - speaker: Si Tahar
+    text: "Ma devinette est \xE9crite devant toi. Verse les bonnes mesures dans la fiole, puis pr\xE9sente-la-moi. Et si tu te trompes, on vide et on recommence : le jasmin ne co\xFBte rien, ici !"
+    textAr: 
+  outro:
+  - speaker: Si Tahar
+    text: "Yaatik saha ! La mari\xE9e sentira bon jusqu'au matin."
+    textAr: "\u064A\u0639\u0637\u064A\u0643 \u0627\u0644\u0635\u062D\u0629"
+  - speaker: Si Tahar
+    text: "Prends ce motif de clous, un cypr\xE8s. Je l'avais recopi\xE9 sur une vieille porte, il y a bien longtemps. Le Bey saura o\xF9 le mettre."
+    textAr: 
+  beyCongrats: "Le parfum de la mari\xE9e embaume jusqu'ici ! Yaatik saha."
+  fragment: {fileID: 11400000, guid: 9c0acc876f6bfeb4ea2ac2206e4e1efb, type: 2}
+  heritageCard: {fileID: 11400000, guid: 45998488cf6834a49ad2504835591a0f, type: 2}
+  requiredFlag: bey.intro
+  requiredChallenges: []
+  referenceTime: 150
+  showTimer: 1
+  autoHintAfterFailures: 3
+  hints:
+  - stage: 0
+    level: 1
+    text: "Qattous \xE9ternue devant le flacon de jasmin. La fleur qu'on glisse derri\xE8re l'oreille les soirs d'\xE9t\xE9, c'est le jasmin : le petit bouquet s'appelle le mechmoum."
+    target: Jasmin
+  - stage: 0
+    level: 2
+    text: "Qattous s'\xE9carte du flacon de rose en secouant la t\xEAte, puis tapote celui de la fleur d'oranger : l'eau des orangers du Cap Bon."
+    target: Oranger
+  - stage: 0
+    level: 3
+    text: "Qattous s'installe pr\xE8s de l'ambre, qui fait durer le souvenir. Deux de jasmin, une de fleur d'oranger, une d'ambre : la fiole est pr\xEAte, il ne reste qu'\xE0 la pr\xE9senter."
+    target: Ambre

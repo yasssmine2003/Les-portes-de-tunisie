@@ -22,6 +22,8 @@ namespace PortesDeTunisie
         public Transform burstPoint;
 
         public bool IsRunning { get; private set; }
+        /// <summary>true : le joueur se déplace librement pendant le défi (poursuite du messager) ; la station rend la main.</summary>
+        public virtual bool PlayerMovesDuringChallenge => false;
         public int Stage { get; private set; }
         int _stageHintLevel;
         Action<bool> _onEnd;
@@ -100,7 +102,7 @@ namespace PortesDeTunisie
             if (DialogueView.Instance != null && DialogueView.Instance.IsOpen) return;
             if (input.HintPressed) RequestHint();
             else if (input.CancelPressed) Abort();
-            if (Hud != null && ChallengeManager.Instance != null) Hud.SetTime(ChallengeManager.Instance.Elapsed);
+            if (Hud != null && ChallengeManager.Instance != null && data.showTimer) Hud.SetTime(ChallengeManager.Instance.Elapsed);
         }
     }
 
@@ -121,7 +123,7 @@ namespace PortesDeTunisie
             UIFactory.Place(title.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(44, -12), new Vector2(640, 40));
             var place = UIFactory.Label(root, "Place", data != null ? data.location.ToUpperInvariant() : "", 18, UIFactory.Accent, TextAnchor.MiddleLeft, false, FontStyle.Bold);
             UIFactory.Place(place.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(44, -52), new Vector2(640, 26));
-            hud._time = UIFactory.Label(root, "Time", "0:00", 30, UIFactory.InkSoft, TextAnchor.MiddleRight, false, FontStyle.Bold);
+            hud._time = UIFactory.Label(root, "Time", data != null && !data.showTimer ? "" : "0:00", 30, UIFactory.InkSoft, TextAnchor.MiddleRight, false, FontStyle.Bold);
             UIFactory.Place(hud._time.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-44, -12), new Vector2(200, 40));
             hud._keys = UIFactory.Label(root, "Keys", "[H] Indice   ·   [Échap] Quitter", 18, UIFactory.InkSoft, TextAnchor.MiddleRight, false, FontStyle.Bold);
             UIFactory.Place(hud._keys.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-44, -52), new Vector2(420, 26));

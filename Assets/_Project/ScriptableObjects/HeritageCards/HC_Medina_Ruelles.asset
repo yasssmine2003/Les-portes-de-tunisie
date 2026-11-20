@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce7e5d9635167634b96a89daffcce01e, type: 3}
+  m_Name: HC_Medina_Ruelles
+  m_EditorClassIdentifier: Assembly-CSharp::PortesDeTunisie.HeritageCardData
+  id: medina.card.ruelles
+  titleFr: Ruelles, impasses et sabats
+  titleAr: "\u0623\u0632\u0642\u0629 \u0627\u0644\u0645\u062F\u064A\u0646\u0629"
+  region: "M\xE9dina de Tunis"
+  illustration: {fileID: 21300000, guid: f1e76016041c3614ca149c8a737a907b, type: 3}
+  history: "La m\xE9dina de Tunis, inscrite au patrimoine mondial de l'UNESCO en 1979, a gard\xE9 son r\xE9seau de ruelles \xE9troites et sinueuses. Beaucoup se terminent en impasse et ne desservent que quelques maisons. Par endroits, une pi\xE8ce b\xE2tie au-dessus de la ruelle, le sabat, relie deux maisons et forme un passage couvert."
+  secret: 
+  sources: "whc.unesco.org/fr/list/36 (M\xE9dina de Tunis, inscription 1979) ; descriptions g\xE9n\xE9rales du tissu urbain des m\xE9dinas (impasses, sabats)."

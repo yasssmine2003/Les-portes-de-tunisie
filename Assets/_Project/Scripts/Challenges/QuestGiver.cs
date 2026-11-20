@@ -87,9 +87,9 @@ namespace PortesDeTunisie
             var next = cm != null ? cm.NextAvailable : null;
             if (done == 0) l.Add(new DialogueLine(speakerName, "Chbik ? Tu hésites ? Les artisans du souk t'attendent."));
             else l.Add(new DialogueLine(speakerName, $"Yaatik saha ! {done} défi{(done > 1 ? "s" : "")} sur {total} : la médina commence à te reconnaître."));
-            if (next != null) l.Add(new DialogueLine(speakerName, $"Va voir du côté de {next.location}. {next.hostName} a besoin d'une main habile."));
+            if (next != null) l.Add(new DialogueLine(speakerName, $"Va voir {next.hostName} ({next.location}) : « {next.titleFr} ». Il compte sur toi."));
             else if (cm != null && cm.challenges.Any(c => cm.State(c) == ChallengeState.Locked))
-                l.Add(new DialogueLine(speakerName, "Les autres artisans ne sont pas encore prêts à te recevoir. Reviens me voir bientôt."));
+                l.Add(new DialogueLine(speakerName, "Quand tu auras aidé les artisans du souk, Slah, mon messager, te conduira plus loin. Il attend ici, devant la maison d'en face."));
             l.Add(new DialogueLine(speakerName, "Et si tu te perds, suis Qattous. [H]"));
             return l;
         }
