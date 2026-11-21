@@ -57,7 +57,7 @@ namespace PortesDeTunisie.SidiBou.EditorTools
 
         public static void ToutGenerer()
         {
-            Chaux(); Paves(); PierreMarche(); PlanchesPeintes(); Enseigne("T_SB_Enseigne_Ceramique", 0); Enseigne("T_SB_Enseigne_Cages", 1); Houle(); Tomettes();
+            Chaux(); Paves(); PierreMarche(); PlanchesPeintes(); Enseigne("T_SB_Enseigne_Ceramique", 0); Enseigne("T_SB_Enseigne_Cages", 1); Enseigne("T_SB_Enseigne_Cafe", 2); Houle(); Tomettes();
         }
 
         // ================================================================== chaux (1 tuile = 2 m)
@@ -209,6 +209,22 @@ namespace PortesDeTunisie.SidiBou.EditorTools
                     if (d < petale) c = bleu;
                     if (d < 0.05f) c = jaune;
                     if (d > 0.16f && d < 0.21f && Mathf.Cos(a * 16) > 0.3f) c = vert;
+                }
+                else if (motif == 2)
+                {
+                    // théière et verre de café-thé : bec cintré, couvercle, petit verre fumant
+                    float x0 = q.x + 0.15f, y0 = q.y + 0.05f;
+                    float e = (x0 * x0) / (0.17f * 0.17f) + (y0 * y0) / (0.15f * 0.15f);
+                    if (e < 1f) c = bleu;
+                    if (y0 > 0.12f && y0 < 0.2f && Mathf.Abs(x0) < 0.07f - (y0 - 0.12f) * 0.5f) c = bleu;
+                    if (Mathf.Abs(y0 - 0.22f) < 0.025f && Mathf.Abs(x0) < 0.02f) c = jaune;
+                    float bx = x0 - 0.16f; if (bx > 0 && bx < 0.18f && Mathf.Abs(y0 - (bx * 0.9f)) < 0.025f) c = bleu;     // bec
+                    float hx = x0 + 0.2f; if (Mathf.Abs(Mathf.Sqrt(hx * hx + y0 * y0) - 0.07f) < 0.018f && hx < 0) c = bleu; // anse
+                    float gx = q.x - 0.42f, gy = q.y + 0.1f;
+                    if (gy > -0.1f && gy < 0.08f && Mathf.Abs(gx) < 0.045f + gy * 0.12f) c = gy > 0.04f ? Color.Lerp(fond, Color.white, 0.5f) : Hex("#b0602a");
+                    if (Mathf.Abs(gy - 0.08f) < 0.008f && Mathf.Abs(gx) < 0.06f) c = jaune;
+                    for (int k = 0; k < 2; k++) { float sx = gx + 0.015f - k * 0.03f - Mathf.Sin(gy * 30f) * 0.01f; if (gy > 0.12f && gy < 0.3f && Mathf.Abs(sx) < 0.006f) c = Color.Lerp(c, bleu, 0.5f); }
+                    if (y0 < -0.16f && y0 > -0.19f && Mathf.Abs(q.x) < 0.5f) c = vert;
                 }
                 else
                 {

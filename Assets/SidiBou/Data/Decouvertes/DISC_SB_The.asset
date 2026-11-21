@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23da147239d46914eb0240501cf650c4, type: 3}
+  m_Name: DISC_SB_The
+  m_EditorClassIdentifier: Assembly-CSharp::PortesDeTunisie.DiscoveryData
+  id: sidibou.the
+  title: "Le th\xE9 aux pignons"
+  category: Tradition
+  region: "Sidi Bou Sa\xEFd"
+  inscription: 
+  inscriptionIsFictional: 0
+  narrative: "Le client pousse son verre vers toi : \xAB Go\xFBte. Le th\xE9 de Am Hamadi, il le verse de si haut que la mousse monte jusqu'au bord. Et les pignons, c'est pour les invit\xE9s. \xBB"
+  historicalNote: "Attention \xE0 l'anachronisme : le th\xE9 vert \xE0 la menthe, servi avec des pignons de pin d'Alep, est devenu une tradition tunisienne \xE0 la fin du XIXe et surtout au XXe si\xE8cle. Au XVIIIe si\xE8cle, on aurait surtout servi du caf\xE9, pr\xE9par\xE9 dans une petite cafeti\xE8re de cuivre (la zezoua visible sur le comptoir). Le service du th\xE9 de cette sc\xE8ne est un clin d'\u0153il assum\xE9 aux caf\xE9s de Sidi Bou Sa\xEFd d'aujourd'hui."

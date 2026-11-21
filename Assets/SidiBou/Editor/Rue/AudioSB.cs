@@ -26,7 +26,150 @@ namespace PortesDeTunisie.SidiBou.EditorTools
             for (int i = 0; i < 3; i++) Ecrire($"SB_Outil_Pince_{i}", Pince(rng, 2600f + i * 900f));
             Ecrire("SB_Ambiance_Vent", Vent(rng, 14f));
             Ecrire("SB_Ambiance_OiseauxLointains", OiseauxLointains(rng, 18f));
+            GenererCafeEtLarge();
             AssetDatabase.Refresh();
+        }
+
+        /// <summary>Sons de l'étape 3 : café (murmures, verres, oud), large (vagues, goélands), pas.</summary>
+        public static void GenererCafeEtLarge()
+        {
+            var rng = new System.Random(91);
+            Ecrire("SB_Ambiance_Cafe", Murmures(rng, 22f));
+            for (int i = 0; i < 3; i++) Ecrire($"SB_Verre_{i}", Verre(rng, 3100f + i * 700f));
+            Ecrire("SB_Musique_Oud", Oud(rng, 24f));
+            Ecrire("SB_Ambiance_Vagues", Vagues(rng, 16f));
+            for (int i = 0; i < 3; i++) Ecrire($"SB_Goeland_{i}", Goeland(rng, 0.8f + i * 0.25f));
+            for (int i = 0; i < 3; i++) Ecrire($"SB_Pas_{i}", Pas(rng));
+        }
+
+        /// <summary>Conversations lointaines : syllabes (bruit filtré par des formants qui changent), trois voix, jamais intelligibles.</summary>
+        static float[] Murmures(System.Random rng, float duree)
+        {
+            int n = (int)(duree * F); var s = new float[n];
+            for (int voix = 0; voix < 3; voix++)
+            {
+                float t = (float)rng.NextDouble() * 1.5f, f0 = 105f + voix * 45f + (float)rng.NextDouble() * 20f;
+                double ph = 0; float bp1 = 0, bp2 = 0, lp = 0;
+                while (t < duree - 0.5f)
+                {
+                    int syl = 4 + rng.Next(9);
+                    for (int k = 0; k < syl && t < duree - 0.3f; k++)
+                    {
+                        float d = 0.09f + (float)rng.NextDouble() * 0.14f;
+                        float fo = 400f + (float)rng.NextDouble() * 900f;
+                        int a = (int)(t * F), b = Mathf.Min(n, (int)((t + d) * F));
+                        float pitch = f0 * (1f + ((float)rng.NextDouble() - 0.5f) * 0.25f);
+                        for (int i = a; i < b; i++)
+                        {
+                            float u = (i - a) / (float)(b - a);
+                            ph += 2 * Math.PI * pitch / F;
+                            float source = (float)(ph % (2 * Math.PI) / Math.PI - 1.0) * 0.6f + ((float)rng.NextDouble() * 2 - 1) * 0.25f;
+                            float c = 2 * Mathf.PI * fo / F;
+                            bp1 += (source - bp1) * 0.12f; bp2 += (bp1 - bp2) * Mathf.Clamp01(c);
+                            float env = Mathf.Sin(Mathf.PI * u);
+                            lp += (bp2 * env - lp) * 0.25f;
+                            s[i] += lp * (voix == 0 ? 0.5f : 0.35f);
+                        }
+                        t += d + 0.02f;
+                    }
+                    t += 0.6f + (float)rng.NextDouble() * 2.2f;
+                }
+            }
+            for (int k = 0; k < 5; k++) { var v = Verre(rng, 2800f + (float)rng.NextDouble() * 1500f); int a = rng.Next(n - v.Length); for (int i = 0; i < v.Length; i++) s[a + i] += v[i] * 0.18f; }
+            return Boucler(s, F);
+        }
+
+        static float[] Verre(System.Random rng, float f)
+        {
+            int n = (int)(0.6f * F); var s = new float[n];
+            for (int i = 0; i < n; i++)
+            {
+                float t = i / (float)F;
+                float tinte = Mathf.Sin(2 * Mathf.PI * f * t) * 0.6f + Mathf.Sin(2 * Mathf.PI * f * 2.32f * t) * 0.3f + Mathf.Sin(2 * Mathf.PI * f * 3.9f * t) * 0.12f;
+                s[i] = (tinte * Mathf.Exp(-t * 9f) + ((float)rng.NextDouble() * 2 - 1) * Mathf.Exp(-t * 600f) * 0.4f) * 0.5f;
+            }
+            return s;
+        }
+
+        /// <summary>Oud très discret : cordes pincées (Karplus-Strong) sur le mode hijaz, avec un bendir léger.</summary>
+        static float[] Oud(System.Random rng, float duree)
+        {
+            int n = (int)(duree * F); var s = new float[n];
+            float[] hijaz = { 0, 1, 4, 5, 7, 8, 10, 12 };
+            float tonique = 146.83f, t = 0.2f;
+            int idx = 0;
+            while (t < duree - 1f)
+            {
+                idx = Mathf.Clamp(idx + rng.Next(-2, 3), 0, hijaz.Length - 1);
+                float f = tonique * Mathf.Pow(2f, hijaz[idx] / 12f) * (rng.NextDouble() < 0.2 ? 2f : 1f);
+                int period = Mathf.Max(2, (int)(F / f)); var buf = new float[period];
+                for (int i = 0; i < period; i++) buf[i] = (float)rng.NextDouble() * 2 - 1;
+                int a = (int)(t * F), len = (int)(1.6f * F), p = 0;
+                for (int i = 0; i < len && a + i < n; i++)
+                {
+                    int q = (p + 1) % period;
+                    float v = 0.5f * (buf[p] + buf[q]) * 0.994f;
+                    s[a + i] += buf[p] * 0.4f; buf[p] = v; p = q;
+                }
+                t += rng.NextDouble() < 0.3 ? 0.18f : 0.36f + (float)rng.NextDouble() * 0.36f;
+            }
+            for (float b = 0.2f; b < duree - 0.5f; b += 1.44f)
+            {
+                var frappes = new (float o, float g, bool grave)[] { (0f, 0.5f, true), (0.72f, 0.25f, false), (1.08f, 0.2f, false) };
+                foreach (var fr in frappes)
+                {
+                    int a = (int)((b + fr.o) * F);
+                    for (int i = 0; i < (int)(0.25f * F) && a + i < n; i++)
+                    {
+                        float tt = i / (float)F;
+                        s[a + i] += (fr.grave ? Mathf.Sin(2 * Mathf.PI * 80f * tt) * Mathf.Exp(-tt * 14f) : ((float)rng.NextDouble() * 2 - 1) * Mathf.Exp(-tt * 40f) * 0.5f) * fr.g;
+                    }
+                }
+            }
+            return Boucler(s, F);
+        }
+
+        /// <summary>Ressac lointain : longues vagues (bruit filtré, enveloppe lente), entendues d'en haut.</summary>
+        static float[] Vagues(System.Random rng, float duree)
+        {
+            int n = (int)(duree * F); var s = new float[n];
+            float lp = 0, lp2 = 0;
+            for (int i = 0; i < n; i++)
+            {
+                float t = i / (float)F;
+                float vague = Mathf.Pow(0.5f + 0.5f * Mathf.Sin(2 * Mathf.PI * t / 5.3f), 3f) * 0.8f + Mathf.Pow(0.5f + 0.5f * Mathf.Sin(2 * Mathf.PI * t / 8f + 2f), 4f) * 0.5f;
+                float c = 0.02f + vague * 0.06f;
+                lp += (((float)rng.NextDouble() * 2 - 1) - lp) * c; lp2 += (lp - lp2) * c;
+                s[i] = lp2 * (0.25f + vague) * 5f;
+            }
+            return Boucler(s, F);
+        }
+
+        static float[] Goeland(System.Random rng, float duree)
+        {
+            int n = (int)(duree * F); var s = new float[n];
+            double ph = 0; int cris = 2 + rng.Next(3); float t = 0;
+            for (int k = 0; k < cris; k++)
+            {
+                float d = duree / cris * 0.8f; int a = (int)(t * F), b = Mathf.Min(n, (int)((t + d) * F));
+                for (int i = a; i < b; i++)
+                {
+                    float u = (i - a) / (float)(b - a);
+                    float f = Mathf.Lerp(1350f, 850f, u) + Mathf.Sin(u * 30f) * 60f;
+                    ph += 2 * Math.PI * f / F;
+                    float v = (float)(Math.Sin(ph) + 0.6 * Math.Sin(2 * ph + Math.Sin(ph * 0.5)) + 0.3 * Math.Sin(3 * ph));
+                    s[i] += v * Mathf.Sin(Mathf.PI * u) * 0.35f;
+                }
+                t += duree / cris;
+            }
+            return s;
+        }
+
+        static float[] Pas(System.Random rng)
+        {
+            int n = (int)(0.18f * F); var s = new float[n]; float lp = 0;
+            for (int i = 0; i < n; i++) { float t = i / (float)F; lp += (((float)rng.NextDouble() * 2 - 1) - lp) * 0.2f; s[i] = (lp * Mathf.Exp(-t * 35f) + Mathf.Sin(2 * Mathf.PI * 90f * t) * Mathf.Exp(-t * 50f) * 0.5f) * 0.7f; }
+            return s;
         }
 
         // ------------------------------------------------------------------ synthèse

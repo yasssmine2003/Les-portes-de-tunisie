@@ -134,7 +134,7 @@ namespace PortesDeTunisie.SidiBou.EditorTools
                 g.Barre(2, new Vector3(0, y0 + hCorps * 0.7f, -r * 0.85f), new Vector3(0, y0 + hCorps * 0.7f, r * 0.85f), 0.005f, 6);
                 // mangeoire de terre cuite
                 g.Tour(2, new[] { new Vector2(0.03f, 0), new Vector2(0.035f, 0.025f), new Vector2(0.03f, 0.026f), new Vector2(0, 0.015f) }, Matrix4x4.Translate(new Vector3(r * 0.45f, y0, -r * 0.3f)), 12, true, false);
-                g.VersObjet("Cage", root.transform, nom.Replace("P_SB_", "cage_"), new[] { M.Get("M_SB_BoisBlanc"), M.Get(filBleu ? "M_SB_FerBleu" : "M_SB_FerBlanc"), M.Get("M_SB_BoisOlivier") });
+                g.VersObjet("Cage", root.transform, nom.Replace("P_SB_", "cage_"), new[] { M.Get("M_SB_BoisBlanc"), M.Get(filBleu ? "M_SB_FerBleu" : "M_SB_FerBlanc"), M.Get("M_SB_BoisOlivier") }, false, false);
                 return root;
             });
         }

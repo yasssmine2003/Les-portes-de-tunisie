@@ -142,11 +142,39 @@ namespace PortesDeTunisie.SidiBou.EditorTools
             Opaque("M_SB_Enseigne_Cages", "T_SB_Enseigne_Cages", Color.white, 0.25f, 0, 1f, 1f, null);
             Opaque("M_SB_Coussin", "T_SB_PlanchesPeintes", Hex("#b84d3a"), 0.05f, 0, 4f, 0.3f);
             Opaque("M_SB_Natte", "T_ReedMat", Hex("#d8bd86"), 0.1f, 0, 1.5f, 0.8f, null);
+            // ---- étape 3 : le café et le panorama
+            Opaque("M_SB_Etain", "T_Hammered", Hex("#c7cacd"), 0.78f, 0.9f, 3f, 0.25f);                 // théières et sucriers d'étain
+            Transparent("M_SB_Verre", new Color(0.92f, 0.95f, 0.93f, 0.28f), 0.97f);
+            Transparent("M_SB_The", new Color(0.55f, 0.27f, 0.08f, 0.82f), 0.9f);                       // thé ambré
+            Opaque("M_SB_Menthe", "T_Grain", Hex("#3c8a3d"), 0.35f, 0, 6f, 0.3f);
+            Opaque("M_SB_Pignon", null, Hex("#eadbb4"), 0.35f);
+            Opaque("M_SB_Patisserie", "T_Grain", Hex("#c47f3a"), 0.55f, 0, 6f, 0.6f);                   // makroudh au miel
+            Opaque("M_SB_PeintVert", "T_Grain", Hex("#2f6b48"), 0.38f, 0, 3f, 0.2f);
+            Opaque("M_SB_PeintRouge", "T_Grain", Hex("#9c2b22"), 0.38f, 0, 3f, 0.2f);
+            Emissif("M_SB_Braise", Hex("#3a1206"), Hex("#ff5a14"), 2.2f);
+            Opaque("M_SB_Dallage", "T_Flagstone", Hex("#ded2bd"), 0.24f, 0, 1f / 1.3f, 1.3f);            // grandes dalles de la terrasse
+            Opaque("M_SB_Sable", "T_Grain", Hex("#dccaa3"), 0.15f, 0, 2f, 0.6f);
+            Opaque("M_SB_Rocher", "T_Limestone", Hex("#8c7a64"), 0.15f, 0, 0.25f, 1.2f);
+            Transparent("M_SB_Ecume", new Color(0.97f, 0.98f, 0.97f, 0.55f), 0.6f);
+            Transparent("M_SB_HautFond", new Color(0.25f, 0.62f, 0.66f, 0.3f), 0.96f);
+            Transparent("M_SB_HautFondClair", new Color(0.45f, 0.82f, 0.78f, 0.35f), 0.96f);                // eaux turquoise près de la côte
+            Opaque("M_SB_PinVert", "T_Grain", Hex("#47603a"), 0.08f, 0, 1f, 0.8f);
+            Opaque("M_SB_Palme", "T_Grain", Hex("#5c7a36"), 0.12f, 0, 1f, 0.6f);
+            Opaque("M_SB_FeuillageOlivier", "T_Grain", Hex("#8a9670"), 0.1f, 0, 1f, 0.8f);
+            Opaque("M_SB_Tronc", "T_WoodAged", Hex("#6e5a46"), 0.1f, 0, 1f, 1f);
+            Opaque("M_SB_GoelandBlanc", null, Hex("#f2f1ec"), 0.3f);
+            Opaque("M_SB_GoelandGris", null, Hex("#9aa1a7"), 0.3f);
+            Opaque("M_SB_Robe_Cafetier", "T_Grain", Hex("#ebe5d6"), 0.12f, 0, 3f, 0.4f);   // jebba blanche du cafetier
+            Opaque("M_SB_Robe_Pecheur", "T_Grain", Hex("#3c4e63"), 0.12f, 0, 3f, 0.5f);    // vareuse de pêcheur
+            Opaque("M_SB_Robe_Causeur1", "T_Grain", Hex("#7b6a50"), 0.1f, 0, 3f, 0.5f);
+            Opaque("M_SB_Robe_Causeur2", "T_Grain", Hex("#54684f"), 0.1f, 0, 3f, 0.5f);
+            Opaque("M_SB_Robe_Visiteur", "T_Grain", Hex("#6a5a76"), 0.1f, 0, 3f, 0.5f);
+            Opaque("M_SB_Enseigne_Cafe", "T_SB_Enseigne_Cafe", Color.white, 0.25f, 0, 1f, 1f, null);
             // ---- lointain : la mer et la côte du golfe
-            var mer = Opaque("M_SB_Mer", "T_SB_Houle", Hex("#2b7d9c"), 0.9f, 0, 1f / 8f, 0.6f);
+            var mer = Opaque("M_SB_Mer", "T_SB_Houle", Hex("#1d6189"), 0.94f, 0, 1f / 8f, 0.7f);
             Opaque("M_SB_CoteLointaine", null, Hex("#8d9aa6"), 0.05f);
             Opaque("M_SB_ToitsLointains", "T_SB_Chaux", Hex("#f2efe9"), 0.08f, 0, 0.25f, 0.4f);
-            Opaque("M_SB_VerdureLointaine", null, Hex("#5c6b45"), 0.05f);
+            Opaque("M_SB_VerdureLointaine", "T_Limestone", Hex("#7f7f55"), 0.05f, 0, 0.12f, 1.4f);   // garrigue : terre, pierre et broussailles
             AssetDatabase.SaveAssets();
         }
 

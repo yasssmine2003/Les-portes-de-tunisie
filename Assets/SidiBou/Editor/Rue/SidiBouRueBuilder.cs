@@ -69,6 +69,8 @@ namespace PortesDeTunisie.SidiBou.EditorTools
                     TexturesSB.ToutGenerer();
                 }
                 if (regenererTextures || AudioSB.Charger("SB_Ambiance_Vent") == null) AudioSB.ToutGenerer();
+                else if (AudioSB.Charger("SB_Ambiance_Cafe") == null) { AudioSB.GenererCafeEtLarge(); AssetDatabase.Refresh(); }
+                if (TexturesSB.Charger("T_SB_Enseigne_Cafe") == null) TexturesSB.Enseigne("T_SB_Enseigne_Cafe", 2);
                 EditorUtility.DisplayProgressBar("Sidi Bou Saïd", "Matériaux…", 0.15f);
                 M.ToutCreer();
 
@@ -97,6 +99,11 @@ namespace PortesDeTunisie.SidiBou.EditorTools
                 AtelierDuCagier();
                 EscalierFleuri();
                 TerrasseDuManar();
+                PlaceDuCafe();
+                LeCafe();
+                RuellePanoramique();
+                TerrassePanoramique();
+                Panorama();
                 EditorUtility.DisplayProgressBar("Sidi Bou Saïd", "Lointain : toits, golfe, cap Bon…", 0.6f);
                 Lointain();
                 Limites();
@@ -798,6 +805,7 @@ namespace PortesDeTunisie.SidiBou.EditorTools
                 float x = R(5f, 75f), z = R(-25f, 80f);
                 if (x < 9f && (z < 10f || z > 18f)) continue;
                 if (x < 25f && z > 15f && z < 49f) continue;   // emprise de la cour, de l'escalier et de la terrasse du Manar
+                if (x < 41f && z > 40f && z < 66f) continue;   // emprise du café, de la ruelle et de la terrasse panoramique
                 float y = -2.5f - (x - 5f) * 0.42f + R(-1f, 1f);
                 float lx = R(4f, 8f), lz = R(4f, 9f), h = R(3f, 6f);
                 toits.Bloc(0, new Vector3(x, y - h / 2, z), new Vector3(lx, h, lz), 0.12f, Quaternion.Euler(0, R(-8f, 8f), 0));
@@ -817,6 +825,7 @@ namespace PortesDeTunisie.SidiBou.EditorTools
             float yMer = -80f;
             mer.Poly(0, new[] { new Vector3(-3000f, yMer, -3000f), new Vector3(4000f, yMer, -3000f), new Vector3(4000f, yMer, 4000f), new Vector3(-3000f, yMer, 4000f) }, Vector3.up);
             var gm = mer.VersObjet("Mer", t, "lointain_mer", new[] { M.Get("M_SB_Mer") }, false, false);
+            NonStatique(gm); gm.AddComponent<EauAnimee>();
             var cote = new GeoSB(1);
             void Massif(float azimutDeg, float dist, float largeur, float haut, int seed)
             {
@@ -893,7 +902,7 @@ namespace PortesDeTunisie.SidiBou.EditorTools
             RenderSettings.ambientGroundColor = new Color(0.5f, 0.44f, 0.36f);
             RenderSettings.defaultReflectionMode = DefaultReflectionMode.Skybox; RenderSettings.reflectionIntensity = 0.8f;
             RenderSettings.fog = true; RenderSettings.fogMode = FogMode.Exponential;
-            RenderSettings.fogDensity = 0.0009f; RenderSettings.fogColor = new Color(0.78f, 0.85f, 0.92f);
+            RenderSettings.fogDensity = 0.0006f; RenderSettings.fogColor = new Color(0.66f, 0.78f, 0.9f);
 
             // lumière de rebond : les façades ensoleillées (à gauche) renvoient une lumière chaude sur le côté à l'ombre
             var rebond = Groupe("Rebond_MursBlancs", parent, new Vector3(0, 8, 10), Quaternion.Euler(18, 95, 0)).gameObject.AddComponent<Light>();
@@ -1026,6 +1035,7 @@ namespace PortesDeTunisie.SidiBou.EditorTools
             };
             foreach (var (n, p) in etapes) Groupe(n, route, p);
             CourGameplay(cams, systemes);
+            CafeGameplay(cams);
         }
 
         static void Zone(Transform parent, string nom, Vector3 centre, Vector3 taille, int priorite, Vector3 posCam, Vector3 vise, float fov)

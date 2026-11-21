@@ -51,7 +51,7 @@ namespace PortesDeTunisie.SidiBou.EditorTools
                     // ligatures de fil fin aux croisements (petits anneaux)
                     for (int i = 0; i < n; i += 2) { float a = i / (float)n * Mathf.PI * 2; g.Sphere(2, new Vector3(Mathf.Cos(a), 0, Mathf.Sin(a)) * r + Vector3.up * y1, Vector3.one * 0.0055f, 4); }
                 }
-                g.VersObjet("Cage", root.transform, nom.Replace("P_SB_", "cage_"), new[] { M.Get("M_SB_BoisNaturel"), M.Get("M_SB_FerNu"), M.Get("M_SB_FerNu") });
+                g.VersObjet("Cage", root.transform, nom.Replace("P_SB_", "cage_"), new[] { M.Get("M_SB_BoisNaturel"), M.Get("M_SB_FerNu"), M.Get("M_SB_FerNu") }, false, false);
                 return root;
             });
         }
@@ -109,7 +109,7 @@ namespace PortesDeTunisie.SidiBou.EditorTools
             // perchoirs et mangeoire
             g.Barre(0, new Vector3(-c * 0.8f, y0 + h * 0.35f, 0), new Vector3(c * 0.8f, y0 + h * 0.35f, 0), 0.007f, 6);
             g.Barre(0, new Vector3(0, y0 + h * 0.62f, -c * 0.8f), new Vector3(0, y0 + h * 0.62f, c * 0.8f), 0.006f, 6);
-            g.VersObjet("CagePalais", root.transform, "cage_palais", new[] { M.Get("M_SB_BoisBlanc"), M.Get("M_SB_FerBlanc"), M.Get("M_SB_FerBleu") });
+            g.VersObjet("CagePalais", root.transform, "cage_palais", new[] { M.Get("M_SB_BoisBlanc"), M.Get("M_SB_FerBlanc"), M.Get("M_SB_FerBleu") }, false, false);
             return root;
         });
 

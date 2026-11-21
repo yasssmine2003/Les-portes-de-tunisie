@@ -209,6 +209,15 @@ namespace PortesDeTunisie.SidiBou.EditorTools
             Tour(sub, prof, Matrix4x4.TRS(centre, Quaternion.identity, rayons), seg * 2, false, false);
         }
 
+        /// <summary>Ellipsoïde orienté (palmes, feuilles, pierres).</summary>
+        public void SphereOrientee(int sub, Vector3 centre, Vector3 rayons, Quaternion rot, int seg = 8)
+        {
+            var prof = new Vector2[seg + 1];
+            for (int i = 0; i <= seg; i++) { float a = -Mathf.PI / 2 + Mathf.PI * i / seg; prof[i] = new Vector2(Mathf.Cos(a), Mathf.Sin(a)); }
+            prof[0].x = 0; prof[seg].x = 0;
+            Tour(sub, prof, Matrix4x4.TRS(centre, rot, rayons), seg * 2, false, false);
+        }
+
         public void AjouterMaillage(int sub, Mesh mesh, Matrix4x4 m)
         {
             var mv = mesh.vertices; var mn = mesh.normals; var muv = mesh.uv; var mt = mesh.triangles;

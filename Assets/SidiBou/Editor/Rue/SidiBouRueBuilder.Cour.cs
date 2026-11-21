@@ -575,9 +575,18 @@ namespace PortesDeTunisie.SidiBou.EditorTools
             var fn = FacadeLibre("Manar_MaisonNord", new Vector3(xn, YD, ZM1), Vector3.forward, XM1 - XS0);
             float LN(float x) => x - xn;
             var pm = new PorteSB { Id = "Manar", Largeur = 1.2f, Naissance = 2.15f, Outre = 0.1f, Cadre = CadrePorte.Chaux, Motif = MotifClous.Maison, DeuxAnneaux = true, Tableau = 0.3f, RayonClou = 0.015f };
-            Batir(fn, "manar_n", new List<A.Ouverture> { pm.Ouverture(LN(15.0f)), A.OuvertureFenetre(A.TypeFenetre.Volets, LN(17.9f), 1.25f) },
-                new OptionsMur { H = 4.4f, chaux = "M_SB_Chaux", y0 = YFond - YD, angleD = true, gargouilles = new[] { LN(19.6f) } });
-            var pg = PortesSB.Construire(fn.t, pm); pg.transform.localPosition = new Vector3(LN(15.0f), 0, 0); Reperes["PorteManar"] = pg.transform;
+            // étape 3 : la porte est devenue un passage sous la maison (vers la placette du café)
+            Batir(fn, "manar_n", new List<A.Ouverture> { A.Ouverture.Rect(LN(15.0f), 0, 1.5f, 2.45f, 3.0f), A.OuvertureFenetre(A.TypeFenetre.Volets, LN(17.9f), 1.25f) },
+                new OptionsMur { H = 4.4f, chaux = "M_SB_Chaux", y0 = YFond - YD, angleD = true, collision = false, gargouilles = new[] { LN(19.6f) } });
+            var lm = new GeoSB(2);
+            foreach (var sx in new[] { -1f, 1f }) lm.Bloc(1, new Vector3(LN(15.0f) + sx * 0.85f, 1.225f, -0.03f), new Vector3(0.2f, 2.45f, 0.09f), 0.015f, Quaternion.identity);
+            lm.Bloc(0, new Vector3(LN(15.0f), 2.57f, -0.05f), new Vector3(2.15f, 0.24f, 0.14f), 0.025f, Quaternion.Euler(0, 0, 0.6f));
+            lm.VersObjet("Encadrement_Passage", fn.t, "manar_passage_cadre", new[] { M.Get("M_SB_BoisOlivierFonce"), M.Get("M_SB_PierreGrise") });
+            var plaf = new GeoSB(1);
+            for (float z = ZM1 + 0.25f; z < ZM1 + 2.9f; z += 0.4f) plaf.Barre(0, new Vector3(14.25f, YD + 2.38f, z), new Vector3(15.75f, YD + 2.38f, z), 0.05f, 7);
+            plaf.VersObjet("Rondins_Passage", fn.t.parent, "manar_passage_rondins", new[] { M.Get("M_SB_BoisSombre") });
+            Dalle(fn.t.parent, "Paves_PassageManar", 14.25f, 15.75f, ZM1, ZM1 + 3f, YD);
+            Reperes["PassageManar"] = fn.t;
             Fen(fn, A.TypeFenetre.Volets, LN(17.9f), 1.25f, "manar_n_v");
             Vent(P.Poser(P.Projet("Plants/P_Climber_Bougainvillea_1.8x3.6_7"), fn.t, new Vector3(LN(20.15f), 0, -0.02f), null, 1.45f, "Bougainvillier_Manar"), 0.9f, 0.6f);
             Vent(P.Poser(P.Projet("Plants/P_Spill_Bougainvillea_2.6_8"), fn.t, new Vector3(LN(19.4f), 4.35f, -0.1f), null, 1f), 1.4f, 0.7f);
@@ -731,7 +740,6 @@ namespace PortesDeTunisie.SidiBou.EditorTools
             };
             foreach (var (n, p) in etapes) Groupe(n, route, p);
             // marqueur de la suite du chemin (la porte de la maison du nord)
-            var suite = Groupe("NextDoorSpot", _jeu, new Vector3(15.0f, YD, ZM1 - 0.6f));
             // ambiance : oiseaux lointains sur toute la cour (2D, très doux)
             var amb = new GameObject("Ambiance_OiseauxLointains"); amb.transform.SetParent(_jeu, false); amb.transform.position = new Vector3(12f, YC + 3f, 27f);
             var sa = amb.AddComponent<AudioSource>(); sa.clip = AudioSB.Charger("SB_Ambiance_OiseauxLointains"); sa.loop = true; sa.playOnAwake = true; sa.volume = 0.35f; sa.spatialBlend = 0.4f; sa.minDistance = 10f; sa.maxDistance = 50f;
