@@ -1,0 +1,155 @@
+using System.Collections.Generic;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.Rendering;
+using PortesDeTunisie.EditorTools;
+
+namespace PortesDeTunisie.SidiBou.EditorTools
+{
+    /// <summary>
+    /// Matériaux URP de la rue de Sidi Bou Saïd (Assets/SidiBou/Materials/Rue). Ils utilisent les textures de
+    /// Sidi Bou (TexturesSB) et, en lecture seule, quelques textures de la Médina (bois, calcaire, fer).
+    /// Les matériaux de la Médina réutilisés tels quels (céramiques, feuillages, salissures) sont chargés sans être modifiés.
+    /// Palette : chaux blanc cassé (jamais blanc pur), bleu de Sidi Bou profond pour les portes, bleu plus clair
+    /// pour les volets et les grilles, pierre beige, bois d'olivier chaud, terre cuite.
+    /// </summary>
+    public static class MateriauxSB
+    {
+        public const string Dossier = "Assets/SidiBou/Materials/Rue";
+        const string TexMedina = "Assets/_Project/Art/Textures/Generated";
+        static readonly Dictionary<string, Material> Cache = new();
+        public static void ViderCache() => Cache.Clear();
+        static Shader Lit => Shader.Find("Universal Render Pipeline/Lit");
+        static Color Hex(string h) { ColorUtility.TryParseHtmlString(h, out var c); return c; }
+
+        static Texture2D Tex(string nom)
+        {
+            if (string.IsNullOrEmpty(nom)) return null;
+            return nom.StartsWith("T_SB_") ? TexturesSB.Charger(nom) : MedinaAssetUtil.Load(TexMedina, nom);
+        }
+
+        static Material Creer(string nom)
+        {
+            MedinaAssetUtil.EnsureFolder(Dossier);
+            string chemin = $"{Dossier}/{nom}.mat";
+            var m = AssetDatabase.LoadAssetAtPath<Material>(chemin);
+            if (m == null) { m = new Material(Lit); AssetDatabase.CreateAsset(m, chemin); }
+            else m.shader = Lit;
+            return Cache[nom] = m;
+        }
+
+        /// <summary>Matériau opaque. repet = répétitions de la texture par mètre (les maillages ont des UV en mètres).</summary>
+        public static Material Opaque(string nom, string albedo, Color teinte, float lisse, float metal = 0f, float repet = 1f, float normale = 1f, string carteNormale = "auto")
+        {
+            var m = Creer(nom);
+            m.SetFloat("_Surface", 0); m.SetFloat("_AlphaClip", 0); m.SetOverrideTag("RenderType", "Opaque");
+            m.DisableKeyword("_SURFACE_TYPE_TRANSPARENT"); m.DisableKeyword("_ALPHATEST_ON");
+            m.SetInt("_SrcBlend", (int)BlendMode.One); m.SetInt("_DstBlend", (int)BlendMode.Zero); m.SetInt("_ZWrite", 1);
+            m.renderQueue = -1;
+            m.SetTexture("_BaseMap", Tex(albedo)); m.SetColor("_BaseColor", teinte);
+            m.SetTextureScale("_BaseMap", Vector2.one * repet);
+            m.SetFloat("_Smoothness", lisse); m.SetFloat("_Metallic", metal);
+            string nn = carteNormale == "auto" ? (albedo != null ? albedo + "_N" : null) : carteNormale;
+            var n = Tex(nn);
+            if (n != null) { m.SetTexture("_BumpMap", n); m.SetFloat("_BumpScale", normale); m.EnableKeyword("_NORMALMAP"); }
+            else { m.SetTexture("_BumpMap", null); m.DisableKeyword("_NORMALMAP"); }
+            m.SetFloat("_EnvironmentReflections", 1); m.SetFloat("_SpecularHighlights", 1);
+            EditorUtility.SetDirty(m);
+            return m;
+        }
+
+        public static Material Emissif(string nom, Color baseC, Color emission, float intensite)
+        {
+            var m = Opaque(nom, null, baseC, 0.6f);
+            m.EnableKeyword("_EMISSION"); m.SetColor("_EmissionColor", emission * intensite);
+            m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeEmissive;
+            EditorUtility.SetDirty(m);
+            return m;
+        }
+
+        public static Material Transparent(string nom, Color teinte, float lisse)
+        {
+            var m = Creer(nom);
+            m.SetFloat("_Surface", 1); m.SetFloat("_Blend", 0); m.SetFloat("_AlphaClip", 0);
+            m.SetOverrideTag("RenderType", "Transparent");
+            m.EnableKeyword("_SURFACE_TYPE_TRANSPARENT"); m.DisableKeyword("_ALPHATEST_ON");
+            m.SetInt("_SrcBlend", (int)BlendMode.SrcAlpha); m.SetInt("_DstBlend", (int)BlendMode.OneMinusSrcAlpha);
+            m.SetInt("_ZWrite", 0); m.renderQueue = (int)RenderQueue.Transparent;
+            m.SetColor("_BaseColor", teinte); m.SetFloat("_Smoothness", lisse);
+            EditorUtility.SetDirty(m);
+            return m;
+        }
+
+        /// <summary>Couleurs de référence (relevées sur des photographies du village, adaptées à l'éclairage du jeu).</summary>
+        public static class Palette
+        {
+            public static readonly Color BleuPorte = Hex("#1d5c9f");    // bleu profond des grandes portes
+            public static readonly Color BleuVolet = Hex("#2d77b7");    // bleu plus clair des volets et moucharabiehs
+            public static readonly Color BleuGrille = Hex("#2a6cab");   // fer forgé peint
+            public static readonly Color VertPorte = Hex("#3d6b52");    // porte verte (plus rare, plus ancienne)
+            public static readonly Color Chaux = Hex("#ffffff");        // la texture porte déjà le blanc cassé
+            public static readonly Color ChauxChaude = Hex("#fbf4e8");
+            public static readonly Color ChauxBleutee = Hex("#f0f3f8");
+        }
+
+        public static void ToutCreer()
+        {
+            // ---- chaux (tuile de 2 m)
+            Opaque("M_SB_Chaux", "T_SB_Chaux", Palette.Chaux, 0.1f, 0, 0.5f, 0.9f);
+            Opaque("M_SB_ChauxChaude", "T_SB_Chaux", Palette.ChauxChaude, 0.1f, 0, 0.5f, 0.9f);
+            Opaque("M_SB_ChauxBleutee", "T_SB_Chaux", Palette.ChauxBleutee, 0.1f, 0, 0.5f, 0.9f);
+            Opaque("M_SB_ChauxSoubassement", "T_SB_Chaux", Hex("#e2ddd2"), 0.12f, 0, 0.5f, 1.1f);   // bas de mur plus exposé, plus gris
+            Opaque("M_SB_ChauxInterieur", "T_SB_Chaux", Hex("#e9dcc6"), 0.06f, 0, 0.5f, 0.7f);
+            Opaque("M_SB_Tableau", "T_SB_Chaux", Hex("#ece8df"), 0.08f, 0, 0.5f, 0.9f);           // tableaux des baies (ombrés)
+            // ---- sols
+            Opaque("M_SB_Paves", "T_SB_Paves", Color.white, 0.22f, 0, 0.5f, 1.2f);
+            Opaque("M_SB_PierreMarche", "T_SB_PierreMarche", Color.white, 0.2f, 0, 1f, 1f);
+            Opaque("M_SB_PierreTaille", "T_SB_PierreMarche", Hex("#e6dcc8"), 0.18f, 0, 1.4f, 0.9f);  // encadrements, appuis
+            Opaque("M_SB_PierreGrise", "T_Limestone", Hex("#b3ada2"), 0.2f, 0, 1f, 1f);                // kadhal gris
+            Opaque("M_SB_Marbre", "T_Marble", Hex("#f2efe8"), 0.65f, 0, 1f, 0.3f);                     // colonnettes
+            Opaque("M_SB_Tomettes", "T_SB_Tomettes", Color.white, 0.25f, 0, 1f / 0.6f, 1f);
+            // ---- bois peint et bois nu
+            Opaque("M_SB_BleuPorte", "T_SB_PlanchesPeintes", Palette.BleuPorte, 0.34f, 0, 1f, 1f);
+            Opaque("M_SB_BleuVolet", "T_SB_PlanchesPeintes", Palette.BleuVolet, 0.32f, 0, 1.5f, 0.8f);
+            Opaque("M_SB_VertPorte", "T_SB_PlanchesPeintes", Palette.VertPorte, 0.3f, 0, 1f, 1f);
+            Opaque("M_SB_BoisBlanc", null, Hex("#eeebe4"), 0.35f);        // cages, étagères peintes
+            Opaque("M_SB_BoisNaturel", "T_WoodAged", Hex("#c9b49a"), 0.25f, 0, 1f, 1f);
+            Opaque("M_SB_BoisSombre", "T_Wood", Hex("#7d6550"), 0.25f, 0, 1f, 1f);
+            Opaque("M_SB_BoisOlivier", "T_Wood", Hex("#d9a874"), 0.55f, 0, 3f, 0.6f);                  // bois d'olivier huilé
+            Opaque("M_SB_BoisOlivierFonce", "T_Wood", Hex("#a8784c"), 0.5f, 0, 3f, 0.6f);
+            // ---- métaux
+            Opaque("M_SB_FerNoir", null, Hex("#141312"), 0.42f, 0.55f);                                  // clous des portes
+            Opaque("M_SB_FerBleu", null, Palette.BleuGrille, 0.38f, 0.25f);                              // grilles peintes
+            Opaque("M_SB_FerBlanc", null, Hex("#eceae4"), 0.4f, 0.2f);                                   // fil des cages
+            Opaque("M_SB_Laiton", "T_Hammered", Hex("#c49a4f"), 0.7f, 1f, 1f, 0.4f);
+            // ---- divers
+            Opaque("M_SB_Fond", "T_SB_Chaux", Hex("#3a312a"), 0.05f, 0, 0.5f, 0.4f);                     // intérieur sombre derrière les baies
+            Transparent("M_SB_Vitre", new Color(0.12f, 0.16f, 0.2f, 0.82f), 0.95f);
+            Emissif("M_SB_VerreLanterne", Hex("#efe2c4"), Hex("#ffc27a"), 0.5f);   // verre de lanterne, à peine allumé de jour
+            Opaque("M_SB_Enseigne_Ceramique", "T_SB_Enseigne_Ceramique", Color.white, 0.25f, 0, 1f, 1f, null);
+            Opaque("M_SB_Enseigne_Cages", "T_SB_Enseigne_Cages", Color.white, 0.25f, 0, 1f, 1f, null);
+            Opaque("M_SB_Coussin", "T_SB_PlanchesPeintes", Hex("#b84d3a"), 0.05f, 0, 4f, 0.3f);
+            Opaque("M_SB_Natte", "T_ReedMat", Hex("#d8bd86"), 0.1f, 0, 1.5f, 0.8f, null);
+            // ---- lointain : la mer et la côte du golfe
+            var mer = Opaque("M_SB_Mer", "T_SB_Houle", Hex("#2b7d9c"), 0.9f, 0, 1f / 8f, 0.6f);
+            Opaque("M_SB_CoteLointaine", null, Hex("#8d9aa6"), 0.05f);
+            Opaque("M_SB_ToitsLointains", "T_SB_Chaux", Hex("#f2efe9"), 0.08f, 0, 0.25f, 0.4f);
+            Opaque("M_SB_VerdureLointaine", null, Hex("#5c6b45"), 0.05f);
+            AssetDatabase.SaveAssets();
+        }
+
+        public static Material Get(string nom)
+        {
+            if (Cache.TryGetValue(nom, out var m) && m != null) return m;
+            if (nom.StartsWith("M_SB_")) m = AssetDatabase.LoadAssetAtPath<Material>($"{Dossier}/{nom}.mat");
+            else
+            {
+                // matériaux de la Médina et de la Zitouna, réutilisés en lecture seule
+                m = AssetDatabase.LoadAssetAtPath<Material>($"Assets/_Project/Art/Materials/Medina/{nom}.mat")
+                    ?? AssetDatabase.LoadAssetAtPath<Material>($"Assets/_Project/Art/Materials/Zitouna/{nom}.mat");
+            }
+            if (m == null) Debug.LogError($"[SidiBou] Matériau introuvable : {nom}");
+            return Cache[nom] = m;
+        }
+    }
+}

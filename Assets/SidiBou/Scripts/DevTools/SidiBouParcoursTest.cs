@@ -1,0 +1,236 @@
+#if UNITY_EDITOR
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text;
+using Unity.Cinemachine;
+using UnityEngine;
+using UnityEngine.AI;
+using Unity.Profiling;
+
+namespace PortesDeTunisie.SidiBou.DevTools
+{
+    /// <summary>
+    /// Test automatique en mode Play (éditeur seulement) : le personnage du joueur parcourt réellement les six zones
+    /// de Sidi Bou Saïd, étape par étape (objet « ParcoursDeTest »). Il est piloté par PlayerMotor.SetExternalVelocity :
+    /// mêmes accélérations, mêmes collisions (CharacterController) que le joueur ; le NavMesh sert seulement à planifier.
+    /// Les passages à fondu sont utilisés par le système d'interaction. Mesures : arrivée, temps, blocages, chutes,
+    /// zones de caméra traversées, visibilité du personnage à l'écran, erreurs de la console, images par seconde.
+    /// Une capture est faite depuis la vraie caméra du jeu à chaque étape. Rapport : Temp/SidiBouParcours/report.txt.
+    /// </summary>
+    public class SidiBouParcoursTest : MonoBehaviour
+    {
+        public const string Flag = "PDT.SidiBou.ParcoursTest";
+        public const string FlagCaptures = "PDT.SidiBou.ParcoursTest.Dossier";
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+        static void Demarrer()
+        {
+            if (!UnityEditor.SessionState.GetBool(Flag, false)) return;
+            UnityEditor.SessionState.SetBool(Flag, false);
+            new GameObject("~SidiBouParcoursTest").AddComponent<SidiBouParcoursTest>();
+        }
+
+        class Resultat
+        {
+            public string etape; public bool ok; public float duree, distance; public int blocages; public string note = "";
+            public float hauteurArrivee; public string zoneCamera = "";
+        }
+
+        PlayerMotor _motor; PlayerInteractor _interactor; Transform _joueur;
+        readonly List<Resultat> _resultats = new();
+        readonly List<string> _erreurs = new();
+        readonly List<string> _zonesVues = new();
+        readonly Dictionary<string, (int vus, int total)> _visibilite = new();
+        readonly List<float> _dt = new();
+        readonly List<string> _perf = new();
+        string _dossier;
+
+        ProfilerRecorder _batches, _setPass, _tris, _draw;
+
+        void OnEnable()
+        {
+            _batches = ProfilerRecorder.StartNew(ProfilerCategory.Render, "Batches Count");
+            _setPass = ProfilerRecorder.StartNew(ProfilerCategory.Render, "SetPass Calls Count");
+            _tris = ProfilerRecorder.StartNew(ProfilerCategory.Render, "Triangles Count");
+            _draw = ProfilerRecorder.StartNew(ProfilerCategory.Render, "Draw Calls Count");
+        }
+        void OnDisable() { _batches.Dispose(); _setPass.Dispose(); _tris.Dispose(); _draw.Dispose(); }
+
+        void Awake()
+        {
+            Application.logMessageReceived += SurLog;
+            string phase = UnityEditor.SessionState.GetString(FlagCaptures, "Parcours");
+            _dossier = Path.Combine(Path.GetFullPath(Path.Combine(Application.dataPath, "..")), "Screenshots", "SidiBou", phase);
+            Directory.CreateDirectory(_dossier);
+        }
+        void OnDestroy() => Application.logMessageReceived -= SurLog;
+        void SurLog(string msg, string pile, LogType t)
+        {
+            if (t == LogType.Error || t == LogType.Exception || t == LogType.Assert) _erreurs.Add($"[{t}] {msg}");
+        }
+        void Update() { _dt.Add(Time.unscaledDeltaTime); SuivreZone(); }
+
+        void SuivreZone()
+        {
+            var z = CameraDirector.Instance != null ? CameraDirector.Instance.CurrentZone : null;
+            string nom = z != null ? z.name : "(aucune)";
+            if (_zonesVues.Count == 0 || _zonesVues[^1] != nom) _zonesVues.Add(nom);
+        }
+
+        IEnumerator Start()
+        {
+            yield return null; yield return new WaitForSecondsRealtime(1f);
+            _motor = FindAnyObjectByType<PlayerMotor>();
+            if (_motor == null) { Terminer("PlayerMotor introuvable"); yield break; }
+            _joueur = _motor.transform; _interactor = _motor.GetComponent<PlayerInteractor>();
+            var route = GameObject.Find("ParcoursDeTest");
+            if (route == null) { Terminer("ParcoursDeTest introuvable"); yield break; }
+            yield return Capturer("Jeu_00_Depart_PorteBleue");
+            _motor.SetExternalControl(true);
+            foreach (Transform etape in route.transform)
+            {
+                var r = new Resultat { etape = etape.name };
+                float t0 = Time.time;
+                if (etape.name.Contains("Passage")) yield return Passage(etape.position, r);
+                else yield return Marcher(etape.position, r);
+                r.duree = Time.time - t0; r.hauteurArrivee = _joueur.position.y;
+                r.zoneCamera = CameraDirector.Instance?.CurrentZone != null ? CameraDirector.Instance.CurrentZone.name : "(aucune)";
+                _resultats.Add(r);
+                yield return new WaitForSecondsRealtime(1.6f); // la caméra se pose avant la capture
+                _perf.Add($"{etape.name} : {_batches.LastValue} batches, {_setPass.LastValue} SetPass, {_tris.LastValue / 1000f:0}k triangles, {_draw.LastValue} draw calls");
+                yield return Capturer("Jeu_" + etape.name.Replace("Etape_", ""));
+            }
+            _motor.SetExternalControl(false);
+            Terminer(null);
+        }
+
+        IEnumerator Passage(Vector3 point, Resultat r)
+        {
+            yield return Marcher(point, r);
+            var pf = FindObjectsByType<PassageFondu>().OrderBy(p => Vector3.Distance(p.transform.position, point)).FirstOrDefault();
+            if (pf == null) { r.ok = false; r.note += " aucun passage"; yield break; }
+            int avant = PassageFondu.Compteur;
+            pf.Interact(_interactor); // le même appel que la touche d'interaction
+            float t = 0;
+            while (PassageFondu.Compteur == avant && t < 8f) { t += Time.unscaledDeltaTime; yield return null; }
+            bool atteint = r.ok; // le personnage a-t-il réellement rejoint le point de passage à pied ?
+            bool arrive = pf.destination != null && Vector3.Distance(_joueur.position, pf.destination.position) < 1.5f;
+            r.ok = atteint && PassageFondu.Compteur > avant && arrive;
+            r.note += r.ok ? " passage à fondu effectué" : " passage ÉCHOUÉ";
+        }
+
+        IEnumerator Marcher(Vector3 cible, Resultat r)
+        {
+            float limite = 25f + Vector3.Distance(_joueur.position, cible) / 1.2f;
+            float debut = Time.time, dernierControle = Time.time; Vector3 dernierePos = _joueur.position;
+            List<Vector3> coins = Planifier(cible); int i = 1;
+            if (coins == null) { r.ok = false; r.note = " pas de chemin NavMesh"; yield break; }
+            float echantillon = 0;
+            while (Time.time - debut < limite)
+            {
+                Vector3 p = _joueur.position;
+                Vector2 vers = new Vector2(cible.x - p.x, cible.z - p.z);
+                if (vers.magnitude < 0.7f && Mathf.Abs(cible.y - p.y) < 1.2f) { r.ok = true; break; }
+                while (i < coins.Count - 1 && new Vector2(coins[i].x - p.x, coins[i].z - p.z).magnitude < 0.6f) i++;
+                Vector3 c = coins[Mathf.Min(i, coins.Count - 1)];
+                Vector3 dir = new Vector3(c.x - p.x, 0, c.z - p.z);
+                _motor.SetExternalVelocity(dir.normalized * 2.2f);
+
+                // visibilité du personnage depuis la caméra active
+                echantillon += Time.deltaTime;
+                if (echantillon > 0.25f) { echantillon = 0; MesurerVisibilite(); }
+
+                // blocage : moins de 25 cm en 1,5 s → on replanifie
+                if (Time.time - dernierControle > 1.5f)
+                {
+                    float bouge = Vector3.Distance(_joueur.position, dernierePos);
+                    r.distance += bouge;
+                    if (bouge < 0.25f) { r.blocages++; r.note += $" blocage@({p.x:0.0},{p.y:0.0},{p.z:0.0})"; coins = Planifier(cible) ?? coins; i = 1; }
+                    dernierePos = _joueur.position; dernierControle = Time.time;
+                    if (r.blocages > 5) break;
+                }
+                if (_joueur.position.y < SidiBouNiveau.Plancher(cible.y)) { r.note += " CHUTE"; break; }
+                yield return null;
+            }
+            _motor.SetExternalVelocity(Vector3.zero);
+            if (!r.ok) r.note += $" non atteint (reste {Vector3.Distance(_joueur.position, cible):0.0} m)";
+        }
+
+        List<Vector3> Planifier(Vector3 cible)
+        {
+            if (!NavMesh.SamplePosition(_joueur.position, out var a, 2f, NavMesh.AllAreas) || !NavMesh.SamplePosition(cible, out var b, 2f, NavMesh.AllAreas)) return null;
+            var path = new NavMeshPath();
+            if (!NavMesh.CalculatePath(a.position, b.position, NavMesh.AllAreas, path) || path.status != NavMeshPathStatus.PathComplete) return null;
+            var l = path.corners.ToList(); l.Add(cible);
+            return l;
+        }
+
+        void MesurerVisibilite()
+        {
+            var cam = Camera.main; if (cam == null) return;
+            string zone = CameraDirector.Instance?.CurrentZone != null ? CameraDirector.Instance.CurrentZone.name : "(aucune)";
+            Vector3 torse = _joueur.position + Vector3.up * 1.2f;
+            Vector3 vp = cam.WorldToViewportPoint(torse);
+            bool dansCadre = vp.z > 0 && vp.x > 0.02f && vp.x < 0.98f && vp.y > 0.02f && vp.y < 0.98f;
+            bool degage = true;
+            if (dansCadre && Physics.Linecast(cam.transform.position, torse, out var hit, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+                degage = hit.transform == _joueur || hit.transform.IsChildOf(_joueur);
+            _visibilite.TryGetValue(zone, out var v);
+            _visibilite[zone] = (v.vus + (dansCadre && degage ? 1 : 0), v.total + 1);
+        }
+
+        IEnumerator Capturer(string nom)
+        {
+            yield return new WaitForEndOfFrame();
+            var cam = Camera.main; if (cam == null) yield break;
+            var rt = new RenderTexture(1600, 900, 24, RenderTextureFormat.ARGB32) { antiAliasing = 4 };
+            var prev = cam.targetTexture; cam.targetTexture = rt; cam.Render(); cam.targetTexture = prev;
+            var act = RenderTexture.active; RenderTexture.active = rt;
+            var tex = new Texture2D(1600, 900, TextureFormat.RGB24, false); tex.ReadPixels(new Rect(0, 0, 1600, 900), 0, 0); tex.Apply();
+            RenderTexture.active = act;
+            File.WriteAllBytes(Path.Combine(_dossier, nom + ".png"), tex.EncodeToPNG());
+            Destroy(tex); rt.Release(); Destroy(rt);
+        }
+
+        void Terminer(string erreur)
+        {
+            var sb = new StringBuilder("== Test de parcours de Sidi Bou Saïd (mode Play, personnage réel)\n");
+            if (erreur != null) sb.AppendLine("ERREUR : " + erreur);
+            int ok = _resultats.Count(r => r.ok);
+            foreach (var r in _resultats)
+                sb.AppendLine($"{(r.ok ? "OK   " : "ÉCHEC")} {r.etape,-34} {r.duree,5:0.0} s, {r.distance,5:0} m, y={r.hauteurArrivee,6:0.0}, blocages {r.blocages}, caméra {r.zoneCamera}{r.note}");
+            sb.AppendLine($"=> {ok}/{_resultats.Count} étapes atteintes");
+            sb.AppendLine("\n== Visibilité du personnage par zone de caméra (dans le cadre et non masqué)");
+            foreach (var kv in _visibilite.OrderBy(k => k.Key))
+            {
+                float pc = kv.Value.total > 0 ? 100f * kv.Value.vus / kv.Value.total : 0;
+                sb.AppendLine($"   {(pc < 70 ? "À REVOIR " : "         ")}{kv.Key,-48} {pc,5:0} %  ({kv.Value.total} mesures)");
+            }
+            sb.AppendLine($"\n== Changements de caméra : {_zonesVues.Count - 1}");
+            sb.AppendLine("   " + string.Join(" → ", _zonesVues.Select(z => z.Replace("Zone_", ""))));
+            if (_dt.Count > 10)
+            {
+                var tri = _dt.Skip(5).OrderBy(x => x).ToList();
+                sb.AppendLine($"\n== Performance (mode Play dans l'éditeur, indicatif) : moyenne {1f / tri.Average():0} i/s, 5 % les plus lents {1f / tri[(int)(tri.Count * 0.95f)]:0} i/s");
+            }
+            foreach (var p in _perf) sb.AppendLine("   " + p);
+            sb.AppendLine($"\n== Console : {_erreurs.Count} erreur(s)");
+            foreach (var e in _erreurs.Distinct().Take(30)) sb.AppendLine("   " + e);
+            string dossier = Path.Combine(Path.GetFullPath(Path.Combine(Application.dataPath, "..")), "Temp", "SidiBouParcours");
+            Directory.CreateDirectory(dossier);
+            File.WriteAllText(Path.Combine(dossier, "report.txt"), sb.ToString());
+            Debug.Log(sb.ToString());
+            UnityEditor.EditorApplication.isPlaying = false;
+        }
+    }
+
+    /// <summary>Petits repères de niveau utilisés par le test (évite de dépendre du code éditeur).</summary>
+    public static class SidiBouNiveau
+    {
+        /// <summary>En dessous de cette altitude, le personnage est considéré comme tombé.</summary>
+        public static float Plancher(float yCible) => yCible < -50f ? -84f : -6f;
+    }
+}
+#endif

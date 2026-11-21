@@ -22,7 +22,7 @@ namespace PortesDeTunisie.SidiBou.EditorTools
         static readonly string Racine = Path.GetFullPath(Path.Combine(Application.dataPath, ".."));
         static string Declencheur => Path.Combine(Racine, "Temp", "sidibou_trigger.txt");
         static string Resultat => Path.Combine(Racine, "Temp", "sidibou_result.txt");
-        public static string Phase = "Phase1_Blockout";
+        public static string Phase = "Phase2_Blockout6Zones";
         public static string DossierCaptures => Path.Combine(Racine, "Screenshots", "SidiBou", Phase);
         static double _prochain;
 
@@ -59,13 +59,35 @@ namespace PortesDeTunisie.SidiBou.EditorTools
                     else if (part == "capture") log.AppendLine(Capturer());
                     else if (part == "nav") log.AppendLine(SidiBouBlockoutBuilder.VerifierNavMesh());
                     else if (part == "stats") log.AppendLine(Statistiques());
+                    else if (part == "navtest") { LancerParcours(); log.AppendLine("Parcours lancé : rapport dans Temp/SidiBouParcours/report.txt"); }
                     else if (part.StartsWith("phase ")) Phase = part.Substring(6).Trim();
+                    // la rue des artisans (tranche finie)
+                    else if (part == "rue") { SidiBouRueBuilder.Construire(false); log.AppendLine(SidiBouRueBuilder.DernierRapport); }
+                    else if (part == "ruetextures") { SidiBouRueBuilder.Construire(true); log.AppendLine(SidiBouRueBuilder.DernierRapport); }
+                    else if (part == "rueopen") EditorSceneManager.OpenScene(SidiBouRueBuilder.ScenePath);
+                    else if (part == "ruecapture") log.AppendLine(SidiBouRueBuilder.CapturerQC(Phase));
+                    else if (part == "ruenav") log.AppendLine(SidiBouRueBuilder.VerifierNavMesh());
+                    else if (part == "ruestats") log.AppendLine(SidiBouRueBuilder.Statistiques());
+                    else if (part == "ruetest") { SidiBouRueBuilder.LancerTest(Phase); log.AppendLine("Test lancé : rapport dans Temp/SidiBouParcours/report.txt"); }
                     else log.AppendLine($"Commande inconnue '{part}'");
                 }
                 log.Insert(0, $"OK '{cmd}' en {(DateTime.Now - t0).TotalSeconds:0.0}s\n");
             }
             catch (Exception e) { log.Insert(0, $"ÉCHEC '{cmd}' : {e}\n"); EditorUtility.ClearProgressBar(); }
             finally { Application.logMessageReceived -= SurLog; File.WriteAllText(Resultat, log.ToString()); }
+        }
+
+        /// <summary>Test en mode Play : le personnage parcourt les six zones (rapport : Temp/SidiBouParcours/report.txt).</summary>
+        [MenuItem("Tools/Portes de Tunisie/Sidi Bou Saïd/Tester le parcours des 6 zones (mode Play)", priority = 42)]
+        public static void LancerParcours()
+        {
+            if (EditorSceneManager.GetActiveScene().path != SidiBouBlockoutBuilder.ScenePath) EditorSceneManager.OpenScene(SidiBouBlockoutBuilder.ScenePath);
+            var rapport = Path.Combine(Racine, "Temp", "SidiBouParcours", "report.txt");
+            if (File.Exists(rapport)) File.Delete(rapport);
+            PortesDeTunisie.EditorTools.ChallengeTestTools.UseEphemeralSave(); // sauvegarde vierge, et le test tourne sans le focus
+            SessionState.SetString(PortesDeTunisie.SidiBou.DevTools.SidiBouParcoursTest.FlagCaptures, Phase);
+            SessionState.SetBool(PortesDeTunisie.SidiBou.DevTools.SidiBouParcoursTest.Flag, true);
+            EditorApplication.EnterPlaymode();
         }
 
         /// <summary>Capture les 3 RefCam et deux vues d'ensemble (plan vu du ciel, village vu de la mer).</summary>

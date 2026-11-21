@@ -65,13 +65,13 @@ namespace PortesDeTunisie.SidiBou.EditorTools
         static Material Magenta => Mat("SB_BO_Bougainvillier", "#C0206E", 0.1f);
         static Material Mer => Mat("SB_BO_Mer", "#1E7F95", 0.92f);
         static Material Montagne => Mat("SB_BO_Montagne", "#7D8790", 0.05f);
-        static Material Muret => Mat("SB_BO_Muret", "#E3DED3", 0.1f);
+        static Material Muret_ => Mat("SB_BO_Muret", "#E3DED3", 0.1f);
         static Material Bois => Mat("SB_BO_Bois", "#77604A", 0.15f);
         static Material Marqueur => Mat("SB_BO_Marqueur", "#E8452C", 0.3f);
         static Material MarqueurPorte => Mat("SB_BO_MarqueurPorte", "#F2B632", 0.3f);
 
         // ==================================================================== point d'entrée
-        [MenuItem("Tools/Portes de Tunisie/Sidi Bou Saïd/Construire le blockout (Phase 1)", priority = 40)]
+        [MenuItem("Tools/Portes de Tunisie/Sidi Bou Saïd/Construire le blockout (6 zones)", priority = 40)]
         public static void ConstruireMenu() => Construire();
 
         public static void Construire()
@@ -145,9 +145,27 @@ namespace PortesDeTunisie.SidiBou.EditorTools
             float xc = CoteX(z);
             float largeur = z > -40f ? 18f : 18f + (-40f - z) * 0.6f; // continu : pas de crevasse au raccord
             float d = x - xc;
-            if (d > 0) h = Mathf.Lerp(h, L.NiveauMer - 6f, Mathf.SmoothStep(0, 1, d / largeur));
-            if (L.Praticable(new Vector2(x, z), 1.5f, out float hp)) h = Mathf.Min(h, hp - 0.6f);
+            if (d > 0) { float f = 1f - Mathf.Pow(1f - Mathf.Clamp01(d / largeur), 3f); h = Mathf.Lerp(h, L.NiveauMer - 6f, f); } // bord franc, puis à-pic
+            var p2 = new Vector2(x, z);
+            if (L.Praticable(p2, 1.5f, out float hp)) h = Mathf.Min(h, hp - 0.6f);
+            float bas = SurfaceBasseProche(p2, 3f);
+            if (bas < -50f) h = Mathf.Min(h, bas - 0.6f);
             return h;
+        }
+
+        /// <summary>Altitude de la plus basse surface praticable de la crique à moins de « marge » mètres (sinon +infini).</summary>
+        static float SurfaceBasseProche(Vector2 p, float marge)
+        {
+            float bas = float.MaxValue;
+            foreach (var t in L.Troncons)
+                if (t.a.y < -50f && L.DansTroncon(t, p, marge, out float h)) bas = Mathf.Min(bas, h);
+            foreach (var a in L.Aires)
+            {
+                if (a.centre.y > -50f) continue;
+                var r = a.Rect;
+                if (p.x >= r.xMin - marge && p.x <= r.xMax + marge && p.y >= r.yMin - marge && p.y <= r.yMax + marge) bas = Mathf.Min(bas, a.centre.y);
+            }
+            return bas;
         }
 
         /// <summary>Abscisse du haut de la côte : droite au droit du village, puis la côte file vers le sud-ouest (vers Carthage).</summary>
@@ -160,10 +178,12 @@ namespace PortesDeTunisie.SidiBou.EditorTools
             {
                 float len = Vector3.Distance(t.a, t.b);
                 int n = Mathf.Max(1, Mathf.CeilToInt(len / 3f));
+                if (t.a.y < -50f) continue; // la crique est sculptée par la falaise, pas par l'interpolation
                 for (int i = 0; i <= n; i++) _pointsRelief.Add(Vector3.Lerp(t.a, t.b, i / (float)n));
             }
             foreach (var a in L.Aires)
             {
+                if (a.horsVillage || a.centre.y < -50f) continue;
                 var r = a.Rect;
                 foreach (var p in new[] { new Vector2(r.xMin, r.yMin), new Vector2(r.xMax, r.yMin), new Vector2(r.xMin, r.yMax), new Vector2(r.xMax, r.yMax), r.center })
                     _pointsRelief.Add(new Vector3(p.x, a.centre.y, p.y));
@@ -177,6 +197,8 @@ namespace PortesDeTunisie.SidiBou.EditorTools
                 new Vector3(-120f, -6f, -60f), new Vector3(-120f, 4f, 30f),
                 // au sud-est du café, le village descend vers le port : la vue depuis les terrasses passe par-dessus les toits
                 new Vector3(42f, -2f, -30f), new Vector3(30f, -3f, -52f), new Vector3(52f, -8f, -48f), new Vector3(15f, 1f, -66f),
+                // zone 1 : la pente s'abaisse au sud-est de la placette d'arrivée (la trouée laisse voir la mer)
+                new Vector3(-36f, -6f, -68f), new Vector3(-22f, -14f, -72f), new Vector3(-8f, -22f, -76f),
             });
         }
 
@@ -214,12 +236,14 @@ namespace PortesDeTunisie.SidiBou.EditorTools
 
         static void ConstruireSols(Transform parent)
         {
-            var parZone = new Dictionary<string, (MaillageSB rampes, MaillageSB marches)>();
-            (MaillageSB rampes, MaillageSB marches) Z(string z) { if (!parZone.TryGetValue(z, out var p)) parZone[z] = p = (new MaillageSB(), new MaillageSB()); return p; }
+            var parZone = new SortedDictionary<int, (MaillageSB rampes, MaillageSB marches)>();
+            (MaillageSB rampes, MaillageSB marches) Z(int z) { if (!parZone.TryGetValue(z, out var p)) parZone[z] = p = (new MaillageSB(), new MaillageSB()); return p; }
+            var jetee = new MaillageSB();
             int nbMarches = 0;
             foreach (var t in L.Troncons)
             {
                 var (rampes, marches) = Z(t.zone);
+                if (t.jetee) rampes = jetee;
                 Vector3 d = t.b - t.a; Vector3 dh = new Vector3(d.x, 0, d.z); float len = dh.magnitude; dh /= len;
                 Vector3 droite = new Vector3(dh.z, 0, -dh.x) * (t.largeur * 0.5f);
                 float yBas = Mathf.Min(t.a.y, t.b.y) - 2.5f;
@@ -239,19 +263,30 @@ namespace PortesDeTunisie.SidiBou.EditorTools
                         marches.Dalle(new[] { p0 - droite, p0 + droite, p1 + droite, p1 - droite }, yBas);
                     }
                 }
-                // disques (octogones) aux extrémités : pas de trou dans les virages
-                foreach (var nd in new[] { t.a, t.b })
-                {
-                    var oct = new List<Vector3>();
-                    for (int i = 0; i < 8; i++) { float ang = (i + 0.5f) * Mathf.PI / 4f; oct.Add(nd + new Vector3(Mathf.Cos(ang), 0, Mathf.Sin(ang)) * (t.largeur * 0.5f)); }
-                    rampes.Dalle(oct, nd.y - 2.5f);
-                }
+                // raccords aux extrémités (pas de trou dans les virages). Jamais sur un escalier : le disque, posé à la
+                // hauteur du noeud, formerait une marche haute par-dessus les dernières marches (bug relevé par le test en mode Play).
+                if (t.type == L.Type.Rampe)
+                    foreach (var nd in new[] { t.a, t.b })
+                    {
+                        bool escalierAuNoeud = L.Troncons.Any(o => o != t && o.type == L.Type.Marches && ((o.a - nd).sqrMagnitude < 0.01f || (o.b - nd).sqrMagnitude < 0.01f));
+                        Vector3 versRampe = ((nd - t.a).sqrMagnitude < 0.01f ? t.b - t.a : t.a - t.b); versRampe.y = 0; versRampe.Normalize();
+                        var oct = new List<Vector3>();
+                        for (int i = 0; i < 8; i++)
+                        {
+                            float ang = (i + 0.5f) * Mathf.PI / 4f;
+                            Vector3 q = new Vector3(Mathf.Cos(ang), 0, Mathf.Sin(ang)) * (t.largeur * 0.5f);
+                            if (escalierAuNoeud && Vector3.Dot(q, versRampe) < 0) q -= versRampe * Vector3.Dot(q, versRampe); // demi-disque, côté rampe
+                            oct.Add(nd + q);
+                        }
+                        rampes.Dalle(oct, nd.y - 2.5f);
+                    }
             }
             foreach (var a in L.Aires)
             {
                 var r = a.Rect; float y = a.centre.y;
                 Z(a.zone).rampes.Dalle(new[] { new Vector3(r.xMin, y, r.yMin), new Vector3(r.xMax, y, r.yMin), new Vector3(r.xMax, y, r.yMax), new Vector3(r.xMin, y, r.yMax) }, y - 3f);
             }
+            if (jetee.NombreSommets > 0) jetee.VersObjet("Sol_Zone6_JeteeDePierre", parent, Maillages, Pierre, true);
             foreach (var kv in parZone)
             {
                 kv.Value.rampes.VersObjet($"Sol_Zone{kv.Key}_Paves", parent, Maillages, Sol, true);
@@ -262,16 +297,57 @@ namespace PortesDeTunisie.SidiBou.EditorTools
 
         static void ConstruireMurets(Transform parent)
         {
-            var mb = new MaillageSB();
-            foreach (var m in L.Murets)
+            var mb = new MaillageSB(); var rochers = new MaillageSB();
+            foreach (var m in L.Murets) Muret(mb, m.a, m.b, m.hauteur, 0.4f);
+            int nbAuto = 0;
+            // murets naturels : le long des bords marqués, par morceaux de 0,5 m, avec une ouverture
+            // partout où une surface praticable (à la même altitude) continue de l'autre côté
+            void Bord(Vector3 p0, Vector3 p1, Vector3 dehors, float h, MaillageSB cible, float tolerance = 0.45f)
             {
-                Vector3 d = (m.b - m.a); d.y = 0; float len = d.magnitude; d /= len;
-                Vector3 c = (m.a + m.b) * 0.5f;
-                float lacet = Mathf.Atan2(d.x, d.z) * Mathf.Rad2Deg;
-                mb.Boite(new Vector2(c.x, c.z), new Vector2(0.4f, len), lacet, m.a.y - 2.5f, m.a.y + m.hauteur);
+                Vector3 d = p1 - p0; float len = new Vector2(d.x, d.z).magnitude;
+                int n = Mathf.Max(1, Mathf.CeilToInt(len / 0.5f));
+                for (int i = 0; i < n; i++)
+                {
+                    Vector3 q0 = Vector3.Lerp(p0, p1, i / (float)n), q1 = Vector3.Lerp(p0, p1, (i + 1) / (float)n);
+                    Vector3 mid = (q0 + q1) * 0.5f, test = mid + dehors * 0.45f;
+                    if (L.PraticableVers(new Vector2(test.x, test.z), mid.y, 0f, tolerance)) continue;
+                    Muret(cible, q0 + dehors * 0.2f, q1 + dehors * 0.2f, h, 0.4f); nbAuto++;
+                }
             }
-            mb.VersObjet("Murets_Terrasses", parent, Maillages, Muret, true);
-            Rapport.AppendLine($"Murets : {L.Murets.Count} (hauteur 1 m : la vue reste libre, le joueur ne passe pas).");
+            foreach (var t in L.Troncons)
+            {
+                Vector3 d = t.b - t.a; d.y = 0; d.Normalize();
+                Vector3 droite = new Vector3(d.z, 0, -d.x);
+                var cible = t.zone == 6 && t.a.y < -50f ? rochers : mb;
+                float h = t.jetee ? 0.75f : 1f;
+                if (t.murD) Bord(t.a + droite * t.largeur * 0.5f, t.b + droite * t.largeur * 0.5f, droite, h, cible);
+                if (t.murG) Bord(t.a - droite * t.largeur * 0.5f, t.b - droite * t.largeur * 0.5f, -droite, h, cible);
+            }
+            foreach (var a in L.Aires)
+            {
+                var r = a.Rect; float y = a.centre.y;
+                var coins = new[] { new Vector3(r.xMin, y, r.yMin), new Vector3(r.xMax, y, r.yMin), new Vector3(r.xMax, y, r.yMax), new Vector3(r.xMin, y, r.yMax) };
+                var dehors = new[] { Vector3.back, Vector3.right, Vector3.forward, Vector3.left };
+                var cible = a.horsVillage ? rochers : mb;
+                for (int i = 0; i < 4; i++) if (a.mur[i]) Bord(coins[i], coins[(i + 1) % 4], dehors[i], a.horsVillage ? 1.1f : 1f, cible, 1.0f);
+            }
+            mb.VersObjet("Murets", parent, Maillages, Muret_, true);
+            if (rochers.NombreSommets > 0) rochers.VersObjet("Rochers_BordDeCrique", parent, Maillages, Pierre, true);
+            Rapport.AppendLine($"Murets : {L.Murets.Count} explicites + {nbAuto} morceaux de muret naturel (1 m : la vue reste libre, le joueur ne passe pas).");
+        }
+
+        /// <summary>Muret de a à b. Sur une pente, il est découpé en gradins (comme les parapets d'escalier).</summary>
+        static void Muret(MaillageSB mb, Vector3 a, Vector3 b, float h, float ep)
+        {
+            Vector3 d = b - a; d.y = 0; float len = d.magnitude; if (len < 0.01f) return; d /= len;
+            float lacet = Mathf.Atan2(d.x, d.z) * Mathf.Rad2Deg;
+            int n = Mathf.Abs(b.y - a.y) < 0.05f ? 1 : Mathf.CeilToInt(len / 0.5f);
+            for (int i = 0; i < n; i++)
+            {
+                Vector3 c = Vector3.Lerp(a, b, (i + 0.5f) / n);
+                float y = Mathf.Max(Mathf.Lerp(a.y, b.y, i / (float)n), Mathf.Lerp(a.y, b.y, (i + 1f) / n));
+                mb.Boite(new Vector2(c.x, c.z), new Vector2(ep, len / n + 0.02f), lacet, Mathf.Min(a.y, b.y) - 2.5f, y + h);
+            }
         }
 
         // ==================================================================== bâti
@@ -288,7 +364,7 @@ namespace PortesDeTunisie.SidiBou.EditorTools
             return true;
         }
 
-        struct Bord { public string zone, nom; public Vector3 debut, dir, dehors; public float longueur, yDebut, yFin, hauteurFixe; public bool souk; }
+        struct Bord { public int zone; public string nom; public Vector3 debut, dir, dehors; public float longueur, yDebut, yFin, hauteurFixe; public bool souk; }
 
         static IEnumerable<Bord> Bords()
         {
@@ -296,12 +372,13 @@ namespace PortesDeTunisie.SidiBou.EditorTools
             {
                 Vector3 d = t.b - t.a; d.y = 0; float len = d.magnitude; d /= len;
                 Vector3 droite = new Vector3(d.z, 0, -d.x);
-                bool souk = t.nom.StartsWith("B_RueDuSouk");
+                bool souk = t.commerce;
                 if (t.batiD) yield return new Bord { zone = t.zone, nom = t.nom + "_D", debut = t.a + droite * t.largeur * 0.5f, dir = d, dehors = droite, longueur = len, yDebut = t.a.y, yFin = t.b.y, souk = souk };
                 if (t.batiG) yield return new Bord { zone = t.zone, nom = t.nom + "_G", debut = t.a - droite * t.largeur * 0.5f, dir = d, dehors = -droite, longueur = len, yDebut = t.a.y, yFin = t.b.y, souk = souk };
             }
             foreach (var a in L.Aires)
             {
+                if (a.horsVillage) continue;
                 var r = a.Rect; float y = a.centre.y;
                 var bords = new[]
                 {
@@ -318,9 +395,11 @@ namespace PortesDeTunisie.SidiBou.EditorTools
 
         static void ConstruireBati(Transform parent)
         {
-            var parZone = new Dictionary<string, MaillageSB>();
-            MaillageSB Z(string z) => parZone.TryGetValue(z, out var m) ? m : parZone[z] = new MaillageSB();
-            var boutiques = new MaillageSB(); var portes = new MaillageSB();
+            var parZone = new SortedDictionary<int, MaillageSB>();
+            MaillageSB Z(int z) => parZone.TryGetValue(z, out var m) ? m : parZone[z] = new MaillageSB();
+            var boutiques = new MaillageSB();
+            // XVIIIe siècle : portes bleues, mais aussi vertes et en bois naturel (le bleu uniforme est plus tardif)
+            var portes = new[] { new MaillageSB(), new MaillageSB(), new MaillageSB() };
             int nbMaisons = 0, nbPortes = 0;
             var boutiquesParCote = new Dictionary<string, int>();
 
@@ -352,12 +431,13 @@ namespace PortesDeTunisie.SidiBou.EditorTools
                     {
                         float l = Mathf.Min(front - 1f, 3.2f);
                         boutiques.Boite(new Vector2(mf.x, mf.z), new Vector2(0.08f, l), lacet, yMin, yMin + 2.5f);
-                        string cote = b.nom.EndsWith("_D") ? "droite" : "gauche";
+                        string cote = (b.nom.StartsWith("Z3_RuelleDesArtisans") ? "ruelle des artisans" : "rue principale") + (b.nom.EndsWith("_D") ? ", côté droit" : ", côté gauche");
                         boutiquesParCote[cote] = boutiquesParCote.TryGetValue(cote, out var nb) ? nb + 1 : 1;
                     }
                     else if (front >= 2.5f && _rng.NextDouble() < 0.45)
                     {
-                        portes.Boite(new Vector2(mf.x, mf.z), new Vector2(0.08f, 1.25f), lacet, yMin, yMin + 2.2f);
+                        double tirage = _rng.NextDouble();
+                        portes[tirage < 0.6 ? 0 : tirage < 0.8 ? 1 : 2].Boite(new Vector2(mf.x, mf.z), new Vector2(0.08f, 1.25f), lacet, yMin, yMin + 2.2f);
                         nbPortes++;
                     }
                     s += front;
@@ -365,7 +445,9 @@ namespace PortesDeTunisie.SidiBou.EditorTools
             }
             foreach (var kv in parZone) kv.Value.VersObjet($"Bati_Zone{kv.Key}", parent, Maillages, Chaux, true);
             boutiques.VersObjet("Bati_OuverturesBoutiques", parent, Maillages, Boutique, false, false);
-            portes.VersObjet("Bati_PortesBleues", parent, Maillages, BleuPorte, false, false);
+            portes[0].VersObjet("Bati_Portes_Bleues", parent, Maillages, BleuPorte, false, false);
+            portes[1].VersObjet("Bati_Portes_Vertes", parent, Maillages, Mat("SB_BO_VertPorte", "#3F6B4A", 0.3f), false, false);
+            portes[2].VersObjet("Bati_Portes_BoisNaturel", parent, Maillages, Bois, false, false);
 
             // remplissage : îlots derrière les façades, par cellules de 3 m regroupées en maisons de 9 m (hauteur commune)
             var remplissage = new MaillageSB(); int nbCellules = 0;
@@ -386,8 +468,8 @@ namespace PortesDeTunisie.SidiBou.EditorTools
                     nbCellules++;
                 }
             remplissage.VersObjet("Bati_Remplissage", parent, Maillages, Chaux, true);
-            Rapport.AppendLine($"Bâti : {nbMaisons} maisons sur rue, {nbCellules} cellules de remplissage, {nbPortes} portes bleues provisoires.");
-            Rapport.AppendLine($"Souk : {boutiquesParCote.GetValueOrDefault("gauche")} boutiques côté gauche, {boutiquesParCote.GetValueOrDefault("droite")} côté droit (objectif 8 à 12).");
+            Rapport.AppendLine($"Bâti : {nbMaisons} maisons sur rue, {nbCellules} cellules de remplissage, {nbPortes} portes provisoires (bleues, vertes, bois).");
+            foreach (var kv in boutiquesParCote.OrderBy(k => k.Key)) Rapport.AppendLine($"Boutiques, {kv.Key} : {kv.Value}");
         }
 
         // ==================================================================== monuments (formes simples)
@@ -400,50 +482,61 @@ namespace PortesDeTunisie.SidiBou.EditorTools
 
         static void ConstruireMonuments(Transform parent)
         {
-            // --- zone A : la porte bleue d'arrivée, dans le mur sud de la placette (le joueur en sort)
-            var a = Groupe("A_PorteBleueArrivee", parent, new Vector3(-50f, 0f, -64f));
+            // --- zone 1 : la porte bleue d'arrivée, dans le mur sud de la placette (le joueur en sort)
+            var a = Groupe("Z1_PorteBleueArrivee", parent, new Vector3(-50f, 0f, -64f));
             Cube("Encadrement", a, new Vector3(0, 1.35f, -0.05f), new Vector3(1.9f, 2.7f, 0.12f), Pierre, 0, false);
             Cube("Porte", a, new Vector3(0, 1.1f, -0.13f), new Vector3(1.3f, 2.2f, 0.1f), BleuPorte, 0, false);
 
-            // --- zone C : la place
-            var c = Groupe("C_Place", parent);
+            // --- zone 4 : la place
+            var c = Groupe("Z4_Place", parent);
             // mosquée et minaret de la zaouïa (non accessibles : on les regarde de la place, avec respect)
-            Cube("Mosquee_Zaouia_Volume", c, new Vector3(-13.75f, 8f + 3f - 3f, 33f), new Vector3(6.5f, 12f, 10f), Chaux);
+            Cube("Mosquee_Zaouia_Volume", c, new Vector3(-13.75f, 8f, 33f), new Vector3(6.5f, 12f, 10f), Chaux);
             Cube("Minaret_Fut", c, new Vector3(-13.5f, 8f + 8.5f, 30.5f), new Vector3(3.2f, 17f, 3.2f), Chaux);
             Cube("Minaret_Lanternon", c, new Vector3(-13.5f, 8f + 18.2f, 30.5f), new Vector3(2.1f, 2.4f, 2.1f), Chaux);
             Cube("Minaret_Balcon", c, new Vector3(-13.5f, 8f + 17.1f, 30.5f), new Vector3(3.6f, 0.25f, 3.6f), Chaux);
-            // coupole blanche à l'angle nord-est de la place
-            Cube("Coupole_Socle", c, new Vector3(6.7f, 8f + 2.2f - 1f, 27f), new Vector3(5f, 6.4f, 5f), Chaux);
+            Cube("Coupole_Socle", c, new Vector3(6.7f, 8f + 1.2f, 27f), new Vector3(5f, 6.4f, 5f), Chaux);
             MedinaKit.Sphere("Coupole_Dome", c, 2.3f, Chaux, new Vector3(6.7f, 8f + 5.2f, 27f), new Vector3(1f, 0.85f, 1f));
-            // grand palmier
             MedinaKit.Cylinder("Palmier_Stipe", c, 0.22f, 11f, Bois, new Vector3(-1f, 8f + 5.5f, 16.5f), new Vector3(0, 0, 3f)).AddComponent<CapsuleCollider>();
             MedinaKit.Sphere("Palmier_Couronne", c, 2.6f, Verdure, new Vector3(-0.7f, 8f + 11.2f, 16.5f), new Vector3(1.6f, 0.55f, 1.6f));
-            // porte cloutée à arc dans un encadrement de pierre beige (mur ouest de la place)
-            var pc = Groupe("C_PorteCloutee_ArcDePierre", c, new Vector3(-14f, 8f, 19f));
-            pc.rotation = Quaternion.Euler(0, 90f, 0); // face à l'est, vers la place
+            var pc = Groupe("Z4_PorteCloutee_ArcDePierre", c, new Vector3(-14f, 8f, 19f));
+            pc.rotation = Quaternion.Euler(0, 90f, 0);
             Cube("Encadrement_Pierre", pc, new Vector3(0, 1.75f, 0.05f), new Vector3(2.6f, 3.5f, 0.2f), Pierre, 0, false);
             Cube("Arc_Pierre", pc, new Vector3(0, 3.35f, 0.02f), new Vector3(2.0f, 0.5f, 0.24f), Pierre, 0, false);
             Cube("Porte_Bleue_Cloutee", pc, new Vector3(0, 1.4f, -0.08f), new Vector3(1.6f, 2.8f, 0.1f), BleuPorte, 0, false);
-            // porte du café de la place, en haut des marches
-            Cube("C_PorteDuCafeDeLaPlace", c, new Vector3(-6f, 11.2f + 1.2f, 38f - 0.05f), new Vector3(1.8f, 2.4f, 0.12f), Bois, 0, false);
-            // un premier bougainvillier (masse magenta) au-dessus d'un mur de la place
+            Cube("Z4_PorteDuCafeANattes", c, new Vector3(-6f, 11.2f + 1.2f, 38f - 0.05f), new Vector3(1.8f, 2.4f, 0.12f), Bois, 0, false);
+            // bancs de pierre le long des murs de la place, deux arbres d'ombre
+            Cube("Banc_Pierre_1", c, new Vector3(-12.9f, 8.25f, 15.5f), new Vector3(0.5f, 0.45f, 3f), Pierre);
+            Cube("Banc_Pierre_2", c, new Vector3(2.9f, 8.25f, 15.2f), new Vector3(0.5f, 0.45f, 2.6f), Pierre); // hors du débouché de la montée
+            Cube("Banc_Pierre_3", c, new Vector3(-3f, 8.25f, 26.3f), new Vector3(3f, 0.45f, 0.5f), Pierre);
+            foreach (var (n, p) in new[] { ("Arbre_Place_1", new Vector3(-10f, 8f, 23f)), ("Arbre_Place_2", new Vector3(1f, 8f, 23.5f)) })
+            {
+                MedinaKit.Cylinder(n + "_Tronc", c, 0.2f, 3f, Bois, p + Vector3.up * 1.5f).AddComponent<CapsuleCollider>();
+                MedinaKit.Sphere(n + "_Feuillage", c, 2f, Verdure, p + Vector3.up * 4f, new Vector3(1f, 0.8f, 1f));
+            }
             MedinaKit.Sphere("Bougainvillier_Place", c, 1.6f, Magenta, new Vector3(3.8f, 8f + 3.6f, 15f), new Vector3(0.6f, 1.2f, 2.2f));
 
-            // --- zone D : repères du café (parasols et tables en blocs)
-            var d = Groupe("D_Cafe", parent);
+            // --- zone 5 : le belvédère. Reconstitution XVIIIe : pas de parasols ni de chaises bistrot,
+            // mais des banquettes basses couvertes de nattes, à l'ombre de treilles (repères en blocs)
+            var d = Groupe("Z5_Belvedere", parent);
             float[] xs = { 35f, 45f, 53f, 60f, L.BordFalaiseX }; float[] ys = { 14f, 12.6f, 11.2f, 9.8f };
             for (int i = 0; i < 4; i++)
-                for (int k = 0; k < 3; k++)
-                {
-                    float x = Mathf.Lerp(xs[i] + 2f, xs[i + 1] - 2f, 0.5f), z = 23f + k * 3.6f;
-                    MedinaKit.Cylinder($"Parasol_{i}_{k}", d, 0.03f, 2.3f, Bois, new Vector3(x, ys[i] + 1.15f, z));
-                    MedinaKit.Cylinder($"Parasol_{i}_{k}_Toile", d, 1.2f, 0.08f, BleuClair, new Vector3(x, ys[i] + 2.3f, z));
-                    Cube($"Table_{i}_{k}", d, new Vector3(x, ys[i] + 0.35f, z), new Vector3(0.7f, 0.7f, 0.7f), Chaux);
+            {
+                float x0 = xs[i] + 1.2f, x1 = xs[i + 1] - 1.2f;
+                foreach (var (px, pz) in new[] { (x0, 22f), (x1, 22f), (x0, 29.5f), (x1, 29.5f) })
+                    MedinaKit.Cylinder($"Treille_{i}_Poteau", d, 0.07f, 2.6f, Bois, new Vector3(px, ys[i] + 1.3f, pz)).AddComponent<CapsuleCollider>();
+                Cube($"Treille_{i}_Couvert", d, new Vector3((x0 + x1) / 2, ys[i] + 2.65f, 25.75f), new Vector3(x1 - x0 + 0.4f, 0.1f, 8f), Verdure, 0, false);
+                if (i == 0)
+                {   // la sortie nord vers la ruelle du phare reste libre (le test en mode Play butait sur la banquette)
+                    Cube("Banquette_0_NordOuest", d, new Vector3((x0 + 38.2f) / 2, ys[i] + 0.22f, 30.4f), new Vector3(38.2f - x0, 0.45f, 0.8f), Chaux);
+                    Cube("Banquette_0_NordEst", d, new Vector3((41.8f + x1) / 2, ys[i] + 0.22f, 30.4f), new Vector3(x1 - 41.8f, 0.45f, 0.8f), Chaux);
                 }
+                else Cube($"Banquette_{i}_Nord", d, new Vector3((x0 + x1) / 2, ys[i] + 0.22f, 30.4f), new Vector3(x1 - x0, 0.45f, 0.8f), Chaux);
+                Cube($"TableBasse_{i}", d, new Vector3((x0 + x1) / 2, ys[i] + 0.18f, 27.5f), new Vector3(0.6f, 0.36f, 0.6f), Bois);
+            }
 
-            // --- zone E : la maison traditionnelle
-            var e = Groupe("E_Maison", parent);
-            var arc = Groupe("E_ArcEtGrille", e, new Vector3(-34f, 9.4f, 40f));
+            // --- zone 2 : la maison à cour
+            var e = Groupe("Z2_MaisonACour", parent);
+            var arc = Groupe("ArcEtGrille", e, new Vector3(-34f, 9.4f, 40f));
             arc.rotation = Quaternion.Euler(0, 90f, 0);
             Cube("Arc_Pierre", arc, new Vector3(0, 3.1f, 0), new Vector3(3.2f, 0.6f, 0.5f), Pierre, 0, false);
             Cube("Grille_FerForge", arc, new Vector3(0, 1.4f, 0.0f), new Vector3(2.4f, 2.8f, 0.03f), BleuClair, 0, false);
@@ -451,6 +544,34 @@ namespace PortesDeTunisie.SidiBou.EditorTools
             MedinaKit.Cylinder("Puits", e, 0.55f, 0.8f, Pierre, new Vector3(-41.5f, 9.4f + 0.4f, 40f)).AddComponent<CapsuleCollider>();
             MedinaKit.Sphere("Arbre_Cour", e, 2.2f, Verdure, new Vector3(-44.5f, 9.4f + 4.5f, 37.5f), new Vector3(1f, 0.9f, 1f));
             MedinaKit.Cylinder("Arbre_Cour_Tronc", e, 0.18f, 3.4f, Bois, new Vector3(-44.5f, 9.4f + 1.7f, 37.5f)).AddComponent<CapsuleCollider>();
+            // placette du puits, au bout de la ruelle ouest
+            MedinaKit.Cylinder("Puits_Placette", parent, 0.6f, 0.85f, Pierre, new Vector3(-66.5f, 2f + 0.42f, -27f)).AddComponent<CapsuleCollider>();
+
+            // --- arcs et passages couverts (sabat) au-dessus de certaines ruelles
+            var arcs = new MaillageSB();
+            foreach (var ar in L.Arcs)
+            {
+                var t = L.TronconNomme(ar.troncon); if (t == null) continue;
+                Vector3 p = Vector3.Lerp(t.a, t.b, ar.t); Vector3 dir = t.b - t.a; dir.y = 0; dir.Normalize();
+                float lacet = Mathf.Atan2(dir.x, dir.z) * Mathf.Rad2Deg;
+                // pièce haute (le sabat) posée sur les façades, à 2,9 m de hauteur libre
+                arcs.Boite(new Vector2(p.x, p.z), new Vector2(t.largeur + 1.6f, ar.epaisseur), lacet, p.y + 2.9f, p.y + 5.2f);
+            }
+            arcs.VersObjet("Arcs_Et_Sabats", parent, Maillages, Chaux, true);
+
+            // --- zone 6 : la crique des pêcheurs (reconstitution : barques, filets, cabane)
+            var cq = Groupe("Z6_Crique", parent);
+            float ym = L.NiveauMer;
+            Cube("Cabane_DePecheurs", cq, new Vector3(74.5f, ym + 1f + 1.3f, -27.5f), new Vector3(3.5f, 2.6f, 3f), Chaux);
+            Cube("Filets_Seches", cq, new Vector3(78f, ym + 1f + 0.9f, -28.9f), new Vector3(3.5f, 1.8f, 0.05f), Mat("SB_BO_Filet", "#8C7A5A", 0.1f), 0, false);
+            for (int i = 0; i < 4; i++)
+            {
+                float bx = 88f + i * 3.2f;
+                Cube($"Barque_{i}", cq, new Vector3(bx, ym + 0.35f, -26.2f + (i % 2) * 0.4f), new Vector3(1.6f, 0.7f, 4.6f), i % 2 == 0 ? BleuPorte : Mat("SB_BO_Coques", "#EEEAE0", 0.4f), Alea(-6f, 6f), false);
+            }
+            Cube("Barque_Echouee", cq, new Vector3(81.5f, ym + 1.35f, -28.3f), new Vector3(1.5f, 0.7f, 4.2f), BleuPorte, 80f); // à l'écart du chemin
+            // passage visuel : un arc de pierre marque le départ du sentier qui descend la falaise
+            Cube("Arc_DuSentierDeFalaise", parent, new Vector3(63.8f, 0.2f + 1.5f, -19.3f), new Vector3(2.2f, 3f, 0.4f), Pierre, 0, false);
         }
 
         // ==================================================================== arrière-plan non jouable
@@ -460,8 +581,9 @@ namespace PortesDeTunisie.SidiBou.EditorTools
             var mer = MedinaKit.Mesh("Mer_Golfe", parent, MedinaKit.CubeMesh, Mer, new Vector3(0, L.NiveauMer - 0.5f, 0), null, new Vector3(60000f, 1f, 60000f), false, false);
             mer.GetComponent<MeshRenderer>().receiveShadows = true;
 
-            // --- le reste du village sur les pentes (volumes simples, sans collision)
-            var village = new MaillageSB(); var jardins = new MaillageSB(); int nb = 0;
+            // --- les pentes autour du village : au XVIIIe siècle, surtout des jardins et des vergers,
+            // avec quelques maisons de campagne isolées (reconstitution, densité volontairement faible)
+            var village = new MaillageSB(); var jardins = new MaillageSB();
             for (float x = -230f; x < 95f; x += 11f)
                 for (float z = -230f; z < 180f; z += 11f)
                 {
@@ -471,45 +593,33 @@ namespace PortesDeTunisie.SidiBou.EditorTools
                     float h = AltitudeTerrain(px, pz);
                     if (h < L.NiveauMer + 4f) continue;
                     float pente = Mathf.Abs(AltitudeTerrain(px + 4f, pz) - h) + Mathf.Abs(AltitudeTerrain(px, pz + 4f) - h);
-                    if (pente > 5f) continue; // falaise : pas de maison
+                    if (pente > 5f) continue; // falaise : rien
                     double tirage = _rng.NextDouble();
-                    if (tirage < 0.62)
+                    float dist = new Vector2(px - (-5f), pz - 0f).magnitude;
+                    float pMaison = Mathf.Lerp(0.45f, 0.08f, Mathf.InverseLerp(80f, 200f, dist)); // plus on s'éloigne, plus c'est la campagne
+                    if (tirage < pMaison)
                     {
-                        float l = Alea(6f, 11f), p = Alea(6f, 11f), haut = _rng.NextDouble() < 0.6 ? 3.8f : 7f;
+                        float l = Alea(6f, 11f), p = Alea(6f, 11f), haut = _rng.NextDouble() < 0.7 ? 3.8f : 7f;
                         village.Boite(new Vector2(px, pz), new Vector2(l, p), Alea(-12f, 12f), h - 5f, h + haut);
-                        nb++;
                     }
-                    else if (tirage < 0.85)
+                    else if (tirage < pMaison + 0.45)
                         jardins.Boite(new Vector2(px, pz), new Vector2(Alea(4f, 7f), Alea(4f, 7f)), Alea(0, 90f), h - 1f, h + Alea(3f, 6f));
                 }
-            village.VersObjet("Village_Pentes", parent, Maillages, Chaux, false);
-            jardins.VersObjet("Village_Jardins", parent, Maillages, Verdure, false);
+            village.VersObjet("Pentes_MaisonsIsolees", parent, Maillages, Chaux, false);
+            jardins.VersObjet("Pentes_JardinsEtVergers", parent, Maillages, Verdure, false);
 
-            // --- le phare au sommet de la colline, au nord (repère lointain)
-            float hp = AltitudeTerrain(45f, 110f);
-            MedinaKit.Cylinder("Phare_Tour", parent, 2.2f, 18f, Chaux, new Vector3(45f, hp + 9f, 110f));
-            MedinaKit.Cylinder("Phare_Lanterne", parent, 1.5f, 2.5f, BleuClair, new Vector3(45f, hp + 19.2f, 110f));
-
-            // --- le port de plaisance, en contrebas au sud-est : digues, pontons, bateaux
-            var port = new MaillageSB(); var coques = new MaillageSB();
-            float y = L.NiveauMer;
-            port.Boite(new Vector2(75f, -160f), new Vector2(110f, 8f), 0f, y - 4f, y + 2.2f);   // digue sud
-            port.Boite(new Vector2(128f, -128f), new Vector2(8f, 70f), 0f, y - 4f, y + 2.2f);   // digue est
-            port.Boite(new Vector2(40f, -105f), new Vector2(60f, 12f), -20f, y - 4f, y + 1.5f); // quai
-            for (int i = 0; i < 4; i++)
+            // --- des barques de pêche à voile latine dans le golfe (visibles depuis les belvédères)
+            var coques = new MaillageSB(); var voiles = new MaillageSB();
+            foreach (var (bx, bz, cap) in new[] { (190f, -120f, 30f), (260f, 40f, 200f), (330f, -260f, 75f), (150f, -330f, 120f), (420f, -60f, 10f) })
             {
-                float px = 55f + i * 16f;
-                port.Boite(new Vector2(px, -132f), new Vector2(2.2f, 36f), 0f, y - 1f, y + 0.6f); // ponton
-                for (int k = 0; k < 6; k++)
-                    foreach (var cote in new[] { -1f, 1f })
-                        if (_rng.NextDouble() < 0.75)
-                            coques.Boite(new Vector2(px + cote * 3.4f, -147f + k * 5.5f), new Vector2(Alea(2.4f, 3.2f), Alea(7f, 11f)), 90f + Alea(-3f, 3f), y - 0.4f, y + Alea(1.0f, 1.8f));
+                coques.Boite(new Vector2(bx, bz), new Vector2(2.2f, 7f), cap, L.NiveauMer - 0.4f, L.NiveauMer + 0.9f);
+                voiles.Boite(new Vector2(bx, bz), new Vector2(0.1f, 5f), cap, L.NiveauMer + 0.9f, L.NiveauMer + 7f);
             }
-            port.VersObjet("Port_DiguesEtPontons", parent, Maillages, Pierre, false);
-            coques.VersObjet("Port_Bateaux", parent, Maillages, Mat("SB_BO_Coques", "#F4F3EF", 0.5f), false);
+            coques.VersObjet("Golfe_Barques", parent, Maillages, Bois, false);
+            voiles.VersObjet("Golfe_VoilesLatines", parent, Maillages, Mat("SB_BO_Voile", "#EFE6D2", 0.1f), false);
 
             // --- la côte et les montagnes du golfe de Tunis (taille apparente fidèle, distance et hauteur × 0,3)
-            // azimut depuis le nord, dans le sens horaire ; sources : cartes topographiques usuelles (valeurs arrondies)
+            // azimut depuis le nord, dans le sens horaire ; altitudes arrondies, à vérifier sur carte topographique
             Massif(parent, "Montagne_BouKornine", 180f, 19000f, new[] { (-0.55f, 576f, 900f), (0.45f, 540f, 800f), (0f, 470f, 1300f) }); // les « deux cornes »
             Massif(parent, "Montagnes_DuGolfe_Sud", 200f, 30000f, new[] { (-6f, 380f, 4000f), (0f, 795f, 3000f), (5f, 420f, 4500f) });
             Massif(parent, "Presquile_CapBon", 120f, 45000f, new[] { (-14f, 300f, 7000f), (-5f, 637f, 6000f), (6f, 450f, 7000f), (15f, 250f, 8000f) });
@@ -631,11 +741,11 @@ namespace PortesDeTunisie.SidiBou.EditorTools
             // Caméras de référence : cadrages des vues classiques du vrai village, pour comparer à chaque phase.
             // Priorité -10 : elles ne prennent jamais la main en jeu.
             var refs = Groupe("_RefCams", cams);
-            // la vue « carte postale » depuis le haut des terrasses : gradins, toits blancs, golfe, port et cap Bon
+            // la vue « carte postale » depuis les terrasses du belvédère : gradins, toits blancs, golfe et cap Bon
             CamFixe(refs, "RefCam_Panorama", new Vector3(50.5f, 15.4f, 30.4f), new Vector3(100f, -30f, -55f), 64f, -10);
             // la cour intérieure vue depuis l'arc d'entrée
             CamFixe(refs, "RefCam_Cour", new Vector3(-35.6f, 11.0f, 40.4f), new Vector3(-45f, 9.6f, 39.2f), 72f, -10);
-            // la rue du souk vue d'en bas, qui monte entre les boutiques
+            // la rue principale vue d'en bas, qui monte entre les boutiques
             CamFixe(refs, "RefCam_Souk", new Vector3(-48.6f, 1.75f, -51f), new Vector3(-40f, 3.6f, -28f), 55f, -10);
         }
 
@@ -654,31 +764,82 @@ namespace PortesDeTunisie.SidiBou.EditorTools
             directeur.player = joueur.transform;
             directeur.lookTarget = joueur.transform.Find("CameraTarget");
 
-            // zones de caméra fixes (provisoires, une par tronçon et par aire) : de quoi parcourir le blockout
+            // zones de caméra fixes (une par tronçon et par aire) : cadrages provisoires, retravaillés en phase 7
             var zones = Groupe("Zones", cams);
             foreach (var t in L.Troncons)
             {
                 Vector3 bas = t.a.y <= t.b.y ? t.a : t.b, haut = t.a.y <= t.b.y ? t.b : t.a;
                 Vector3 d = haut - bas; d.y = 0; float len = d.magnitude; d /= len;
                 Vector3 pos = bas - d * 2.5f + Vector3.up * 3.4f + new Vector3(d.z, 0, -d.x) * 0.6f;
+                if (!L.Praticable(new Vector2(pos.x, pos.z), 0f, out _)) pos = bas + d * 0.4f + Vector3.up * 3.4f; // la caméra resterait dans une façade
+                if (t.jetee) pos = t.a + new Vector3(-2f, 4f, -6f);
                 Zone(zones, t.nom, (t.a + t.b) * 0.5f + Vector3.up * 2f, Quaternion.LookRotation(d), new Vector3(t.largeur + 1.5f, 7f, len + 1.5f), 0, pos, haut + Vector3.up * 1f, 55f);
             }
             foreach (var a in L.Aires)
             {
                 var r = a.Rect;
-                Vector3 coin = new Vector3(r.xMax, a.centre.y + 4.5f, r.yMax), vise = a.centre + Vector3.up;
-                if (a.zone == "D") { coin = new Vector3(r.xMin + 0.5f, a.centre.y + 3.2f, r.yMax - 0.5f); vise = new Vector3(r.xMax + 40f, a.centre.y - 12f, r.yMin - 10f); }
-                if (a.nom == "A_Arrivee") { coin = new Vector3(-48f, 3.4f, -57.5f); vise = new Vector3(-50f, 1.0f, -63f); }
+                Vector3 coin = new Vector3(r.xMax - 0.8f, a.centre.y + 4.5f, r.yMax - 0.8f), vise = a.centre + Vector3.up; // en retrait des façades
+                if (a.nom.StartsWith("Z5_Terrasse")) { coin = new Vector3(r.xMin + 0.5f, a.centre.y + 3.2f, r.yMax - 0.5f); vise = new Vector3(r.xMax + 40f, a.centre.y - 12f, r.yMin - 10f); }
+                if (a.nom == "Z1_Arrivee") { coin = new Vector3(-48f, 3.4f, -57.5f); vise = new Vector3(-50f, 1.0f, -63f); }
+                if (a.nom == "Z6_PalierDuRocher") { coin = new Vector3(78f, L.NiveauMer + 4.2f, -19.5f); vise = new Vector3(71.5f, L.NiveauMer + 4.5f, -10f); }
+                if (a.nom == "Z6_Crique") { coin = new Vector3(70.5f, L.NiveauMer + 6f, -14.5f); vise = new Vector3(88f, L.NiveauMer + 0.5f, -26f); }
                 Zone(zones, a.nom, a.centre + Vector3.up * 2f, Quaternion.identity, new Vector3(r.width + 1f, 7f, r.height + 1f), 1, coin, vise, 58f);
             }
+            // moments de cinéma (priorité haute) : la première vue sur le golfe, et la crique vue d'en haut
+            Zone(zones, "Cinema_PremiereVueSurLeGolfe", new Vector3(43f, 16f, 24f), Quaternion.identity, new Vector3(4f, 7f, 14f), 3,
+                new Vector3(38f, 16.1f, 18.3f), new Vector3(140f, -40f, -45f), 62f); // sous la hauteur des treilles : rien ne masque le golfe
+            Zone(zones, "Cinema_LaCriqueVueDEnHaut", new Vector3(64.2f, 2.2f, -16f), Quaternion.identity, new Vector3(4.6f, 7f, 6f), 3,
+                new Vector3(60.6f, 4.8f, -11.5f), new Vector3(84f, L.NiveauMer, -25f), 60f);
 
-            // marqueurs vides des futurs défis et de la future porte (avec un repère visible dans l'éditeur seulement)
+            // passages avec fondu (escalier de la falaise)
+            var passages = Groupe("Passages", jeu);
+            foreach (var p in L.Passages)
+            {
+                var go = Groupe(p.nom, passages, p.depart);
+                var arrivee = Groupe("Arrivee", go, p.arrivee); arrivee.rotation = Quaternion.Euler(0, p.capArrivee, 0);
+                var pf = go.gameObject.AddComponent<PassageFondu>();
+                pf.destination = arrivee; pf.promptText = p.invite; pf.range = 2.2f; pf.maxFacingAngle = 180f;
+            }
+
+            // marqueurs vides des futurs défis et de la future porte (repère visible dans l'éditeur seulement)
             var marqueurs = Groupe("Marqueurs", jeu);
-            PoserMarqueur(marqueurs, "ChallengeSpot_01", new Vector3(-44.4f, 1.75f, -38f), 0f, "Souk : devant une boutique d'artisan", Marqueur);
-            PoserMarqueur(marqueurs, "ChallengeSpot_02", new Vector3(-8f, 8f, 18.5f), 0f, "Place : au pied des marches du café", Marqueur);
-            PoserMarqueur(marqueurs, "ChallengeSpot_03", new Vector3(49f, 12.6f, 26f), 90f, "Café panoramique : gradin 1, face au golfe", Marqueur);
-            PoserMarqueur(marqueurs, "ChallengeSpot_04", new Vector3(-41.5f, 9.4f, 42f), 270f, "Maison : la cour intérieure", Marqueur);
+            PoserMarqueur(marqueurs, "ChallengeSpot_01", new Vector3(-21f, 4.85f, -21f), 300f, "Zone 3 : ruelle des artisans, devant l'atelier du potier", Marqueur);
+            PoserMarqueur(marqueurs, "ChallengeSpot_02", new Vector3(-8f, 8f, 18.5f), 0f, "Zone 4 : la place, au pied des marches du café", Marqueur);
+            PoserMarqueur(marqueurs, "ChallengeSpot_03", new Vector3(49f, 12.6f, 26f), 90f, "Zone 5 : le belvédère, gradin 1, face au golfe", Marqueur);
+            PoserMarqueur(marqueurs, "ChallengeSpot_04", new Vector3(-41.5f, 9.4f, 42f), 270f, "Zone 2 : la cour intérieure de la maison", Marqueur);
             PoserMarqueur(marqueurs, "NextDoorSpot", new Vector3(30f, 15.6f, 53.8f), 180f, "Future porte du niveau suivant, au fond de l'impasse du phare", MarqueurPorte);
+            foreach (var v in L.PointsDeVue)
+            {
+                var go = Groupe(v.nom, marqueurs, v.pos);
+                go.rotation = Quaternion.LookRotation(Vector3.ProjectOnPlane(v.regard - v.pos, Vector3.up));
+                Groupe("Regard", go, v.regard);
+                Rapport.AppendLine($"Point de vue {v.nom} ({L.NomsZones[v.zone]})");
+            }
+
+            // parcours de test : les étapes, dans l'ordre, que le test automatique fait parcourir au personnage
+            var route = Groupe("ParcoursDeTest", jeu);
+            var etapes = new (string nom, Vector3 pos)[]
+            {
+                ("Etape_01_Z1_LaTrouee", new Vector3(-47.6f, 0f, -61f)),
+                ("Etape_02_Z1_BasDeLaRue", new Vector3(-46.6f, 1.2f, -44f)),
+                ("Etape_03_Z2_PlacetteDuPuits", new Vector3(-64.5f, 2f, -26.5f)),
+                ("Etape_04_Z3_RuePrincipale", new Vector3(-38f, 3.3f, -25f)),
+                ("Etape_05_Z3_RuelleDesArtisans", new Vector3(-16f, 5f, -17f)),
+                ("Etape_06_Z4_LaPlace", new Vector3(-6f, 8f, 20f)),
+                ("Etape_07_Z4_PalierDuCafe", new Vector3(-6f, 11.2f, 36.5f)),
+                ("Etape_08_Z2_CourDeLaMaison", new Vector3(-42f, 9.4f, 41.5f)),
+                ("Etape_09_Z2_ImpasseDeLaPlace", new Vector3(12f, 7.4f, 2.5f)),
+                ("Etape_10_Z5_PremiereVue", new Vector3(44f, 14f, 24f)),
+                ("Etape_11_Z5_DernierGradin", new Vector3(65.5f, 9.8f, 24f)),
+                ("Etape_12_Z2_ImpasseDuPhare", new Vector3(30f, 15.6f, 52f)),
+                ("Etape_13_Z6_PalierEnSurplomb", new Vector3(64f, 0.2f, -16.5f)),
+                ("Etape_14_Passage_VersLaCrique", new Vector3(63.8f, 0.2f, -17.6f)),
+                ("Etape_15_Z6_BoutDeLaJetee", new Vector3(97.5f, L.NiveauMer + 0.9f, -23f)),
+                ("Etape_16_Z6_Cabane", new Vector3(77f, L.NiveauMer + 1f, -24f)),
+                ("Etape_17_Passage_VersLeVillage", new Vector3(70.3f, L.NiveauMer + 3.5f, -8.9f)),
+                ("Etape_18_Z4_RetourALaPlace", new Vector3(-2f, 8f, 16f)),
+            };
+            foreach (var (n, p) in etapes) Groupe(n, route, p);
         }
 
         static void Zone(Transform parent, string nom, Vector3 centre, Quaternion rot, Vector3 taille, int priorite, Vector3 posCam, Vector3 vise, float fov)
@@ -723,30 +884,38 @@ namespace PortesDeTunisie.SidiBou.EditorTools
             EditorUtility.SetDirty(surface);
         }
 
-        /// <summary>Vérifie que chaque lieu clé est relié à l'arrivée par le NavMesh, et donne la longueur du chemin.</summary>
+        /// <summary>Vérifie sur le NavMesh que chaque étape du parcours est reliée à la précédente (les passages à fondu sont sautés).</summary>
         public static string VerifierNavMesh()
         {
-            var sb = new StringBuilder("== NavMesh : chemins depuis l'arrivée\n");
+            var sb = new StringBuilder("== NavMesh : parcours des six zones\n");
             var tri = NavMesh.CalculateTriangulation();
             sb.AppendLine($"   {tri.vertices.Length} sommets, {tri.indices.Length / 3} triangles");
+            var route = GameObject.Find("ParcoursDeTest");
             var depart = GameObject.Find("PlayerSpawn");
-            if (depart == null) return sb.AppendLine("   PlayerSpawn introuvable").ToString();
-            var cibles = new[] { "ChallengeSpot_01", "ChallengeSpot_02", "ChallengeSpot_03", "ChallengeSpot_04", "NextDoorSpot" };
-            int ok = 0;
-            foreach (var n in cibles)
+            if (route == null || depart == null) return sb.AppendLine("   parcours ou PlayerSpawn introuvable").ToString();
+            Vector3 prec = depart.transform.position; int ok = 0, total = 0; float totalM = 0;
+            foreach (Transform e in route.transform)
             {
-                var c = GameObject.Find(n);
-                if (c == null) { sb.AppendLine($"   {n} : introuvable"); continue; }
-                if (!NavMesh.SamplePosition(depart.transform.position, out var h0, 2f, NavMesh.AllAreas) || !NavMesh.SamplePosition(c.transform.position, out var h1, 2f, NavMesh.AllAreas))
-                { sb.AppendLine($"   {n} : hors NavMesh"); continue; }
+                total++;
+                if (e.name.Contains("Passage"))
+                {
+                    var pf = Object.FindObjectsByType<PassageFondu>().OrderBy(p => Vector3.Distance(p.transform.position, e.position)).FirstOrDefault();
+                    bool okP = pf != null && pf.destination != null && Vector3.Distance(pf.transform.position, e.position) < 1f && NavMesh.SamplePosition(pf.destination.position, out _, 1.5f, NavMesh.AllAreas);
+                    sb.AppendLine($"   {e.name} : {(okP ? "OK (passage à fondu)" : "ÉCHEC passage")}");
+                    if (okP) { ok++; prec = pf.destination.position; }
+                    continue;
+                }
+                if (!NavMesh.SamplePosition(prec, out var h0, 2f, NavMesh.AllAreas) || !NavMesh.SamplePosition(e.position, out var h1, 2f, NavMesh.AllAreas))
+                { sb.AppendLine($"   {e.name} : hors NavMesh"); prec = e.position; continue; }
                 var path = new NavMeshPath();
                 NavMesh.CalculatePath(h0.position, h1.position, NavMesh.AllAreas, path);
                 float len = 0; for (int i = 1; i < path.corners.Length; i++) len += Vector3.Distance(path.corners[i - 1], path.corners[i]);
                 bool complet = path.status == NavMeshPathStatus.PathComplete;
-                if (complet) ok++;
-                sb.AppendLine($"   {n} : {(complet ? "OK" : "ÉCHEC " + path.status)}, {len:0} m de marche");
+                if (complet) { ok++; totalM += len; }
+                sb.AppendLine($"   {e.name} : {(complet ? "OK" : "ÉCHEC " + path.status)}, {len:0} m");
+                prec = e.position;
             }
-            sb.AppendLine($"   => {ok}/{cibles.Length} lieux atteignables");
+            sb.AppendLine($"   => {ok}/{total} étapes reliées, {totalM:0} m de marche au total");
             return sb.ToString();
         }
 
