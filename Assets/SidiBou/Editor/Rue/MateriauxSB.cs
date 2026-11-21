@@ -107,6 +107,8 @@ namespace PortesDeTunisie.SidiBou.EditorTools
             Opaque("M_SB_PierreTaille", "T_SB_PierreMarche", Hex("#e6dcc8"), 0.18f, 0, 1.4f, 0.9f);  // encadrements, appuis
             Opaque("M_SB_PierreGrise", "T_Limestone", Hex("#b3ada2"), 0.2f, 0, 1f, 1f);                // kadhal gris
             Opaque("M_SB_Marbre", "T_Marble", Hex("#f2efe8"), 0.65f, 0, 1f, 0.3f);                     // colonnettes
+            Opaque("M_SB_GaletsSombres", "T_Cobble", Hex("#8e8a84"), 0.25f, 0, 2.2f, 1.1f);           // rosace de galets
+            Opaque("M_SB_GaletsClairs", "T_Cobble", Hex("#e8e0cf"), 0.25f, 0, 2.2f, 1.1f);
             Opaque("M_SB_Tomettes", "T_SB_Tomettes", Color.white, 0.25f, 0, 1f / 0.6f, 1f);
             // ---- bois peint et bois nu
             Opaque("M_SB_BleuPorte", "T_SB_PlanchesPeintes", Palette.BleuPorte, 0.34f, 0, 1f, 1f);
@@ -122,6 +124,16 @@ namespace PortesDeTunisie.SidiBou.EditorTools
             Opaque("M_SB_FerBleu", null, Palette.BleuGrille, 0.38f, 0.25f);                              // grilles peintes
             Opaque("M_SB_FerBlanc", null, Hex("#eceae4"), 0.4f, 0.2f);                                   // fil des cages
             Opaque("M_SB_Laiton", "T_Hammered", Hex("#c49a4f"), 0.7f, 1f, 1f, 0.4f);
+            Opaque("M_SB_FerNu", null, Hex("#b4b8bc"), 0.6f, 0.75f);                       // fil de fer avant peinture
+            // ---- oiseaux de cage et habitants
+            Opaque("M_SB_PlumeJaune", "T_Grain", Hex("#f0c632"), 0.25f, 0, 8f, 0.3f);
+            Opaque("M_SB_PlumeBrune", "T_Grain", Hex("#a3825e"), 0.25f, 0, 8f, 0.3f);
+            Opaque("M_SB_PlumeRouge", null, Hex("#b8262a"), 0.3f);
+            Opaque("M_SB_PlumeAile", "T_Grain", Hex("#2b2622"), 0.3f, 0, 8f, 0.3f);
+            Opaque("M_SB_Bec", null, Hex("#e2c9a3"), 0.4f);
+            Opaque("M_SB_Robe_Artisan", "T_Grain", Hex("#5e6f85"), 0.12f, 0, 3f, 0.4f);     // jebba de laine bleu-gris
+            Opaque("M_SB_Tablier", "T_Grain", Hex("#6e4a2f"), 0.3f, 0, 3f, 0.5f);           // tablier de cuir
+            Opaque("M_SB_Robe_Voisin", "T_Grain", Hex("#8b7a62"), 0.1f, 0, 3f, 0.5f);       // burnous de laine écrue
             // ---- divers
             Opaque("M_SB_Fond", "T_SB_Chaux", Hex("#3a312a"), 0.05f, 0, 0.5f, 0.4f);                     // intérieur sombre derrière les baies
             Transparent("M_SB_Vitre", new Color(0.12f, 0.16f, 0.2f, 0.82f), 0.95f);

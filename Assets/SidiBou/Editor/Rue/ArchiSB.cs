@@ -41,7 +41,7 @@ namespace PortesDeTunisie.SidiBou.EditorTools
 
         // ================================================================== mur percé
         /// <summary>Face avant, tableaux des baies, dessus et extrémités d'un mur en un seul maillage. Sous-maillage 0 = mur, 1 = tableaux.</summary>
-        public static GameObject Mur(Transform parent, string cle, float L, float y0, float y1, float prof, float avant, List<Ouverture> ops, Material mur, Material tableau, bool collision = true, bool dessus = true)
+        public static GameObject Mur(Transform parent, string cle, float L, float y0, float y1, float prof, float avant, List<Ouverture> ops, Material mur, Material tableau, bool collision = true, bool dessus = true, bool dos = false)
         {
             var g = new GeoSB(2);
             float xa = -L / 2, xb = L / 2;
@@ -101,6 +101,7 @@ namespace PortesDeTunisie.SidiBou.EditorTools
             if (dessus) g.Poly(0, new[] { P(xa, y1), P(xb, y1), P(xb, y1, prof), P(xa, y1, prof) }, Vector3.up);
             g.Poly(0, new[] { P(xa, y0), P(xa, y1), P(xa, y1, prof), P(xa, y0, prof) }, Vector3.left);
             g.Poly(0, new[] { P(xb, y0), P(xb, y1), P(xb, y1, prof), P(xb, y0, prof) }, Vector3.right);
+            if (dos) g.Poly(0, new[] { P(xa, y0, prof), P(xb, y0, prof), P(xb, y1, prof), P(xa, y1, prof) }, Vector3.forward);
             var go = g.VersObjet("Mur", parent, cle, new[] { mur, tableau });
             if (collision)
             {

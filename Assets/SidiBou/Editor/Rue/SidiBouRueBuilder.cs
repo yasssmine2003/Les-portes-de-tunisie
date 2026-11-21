@@ -33,7 +33,7 @@ namespace PortesDeTunisie.SidiBou.EditorTools
     /// Reconstitution du XVIIIᵉ siècle (chaux, portes bleues, vertes ou de bois nu, cages, céramique, bois d'olivier, tissages).
     /// Le blockout des six zones (SidiBouSaid.unity) n'est pas modifié : il reste le plan d'ensemble.
     /// </summary>
-    public static class SidiBouRueBuilder
+    public static partial class SidiBouRueBuilder
     {
         public const string ScenePath = "Assets/SidiBou/Scenes/SidiBou_RueDesArtisans.unity";
         const string DossierReglages = "Assets/SidiBou/Settings";
@@ -68,6 +68,7 @@ namespace PortesDeTunisie.SidiBou.EditorTools
                     EditorUtility.DisplayProgressBar("Sidi Bou Saïd", "Textures (chaux, pavés, bois peint)…", 0.05f);
                     TexturesSB.ToutGenerer();
                 }
+                if (regenererTextures || AudioSB.Charger("SB_Ambiance_Vent") == null) AudioSB.ToutGenerer();
                 EditorUtility.DisplayProgressBar("Sidi Bou Saïd", "Matériaux…", 0.15f);
                 M.ToutCreer();
 
@@ -92,6 +93,10 @@ namespace PortesDeTunisie.SidiBou.EditorTools
                 MaisonPorteBois();
                 Sabat();
                 HautDeLaRue();
+                Cour();
+                AtelierDuCagier();
+                EscalierFleuri();
+                TerrasseDuManar();
                 EditorUtility.DisplayProgressBar("Sidi Bou Saïd", "Lointain : toits, golfe, cap Bon…", 0.6f);
                 Lointain();
                 Limites();
@@ -164,13 +169,14 @@ namespace PortesDeTunisie.SidiBou.EditorTools
             public float[] gargouilles = { };
             public float bandeau = -1f;   // hauteur du bandeau (par défaut H - 0,55)
             public bool collision = true;
+            public bool dos;              // face arrière (maisons vues de dos depuis la terrasse haute)
         }
 
         /// <summary>Mur percé + modénature (soubassement, bandeau, acrotère arrondi, angles adoucis) + salissures.</summary>
         static void Batir(Facade f, string cle, List<A.Ouverture> ops, OptionsMur o)
         {
             float L = f.L + 0.02f;
-            A.Mur(f.t, $"mur_{cle}", L, o.y0, o.H, o.prof, 0f, ops, M.Get(o.chaux), M.Get("M_SB_Tableau"), o.collision);
+            A.Mur(f.t, $"mur_{cle}", L, o.y0, o.H, o.prof, 0f, ops, M.Get(o.chaux), M.Get("M_SB_Tableau"), o.collision, true, o.dos);
             var g = new GeoSB(2);
             if (o.soubassement) A.Soubassement(g, 1, L, 0f, ops);
             if (o.couronnement)
@@ -460,7 +466,9 @@ namespace PortesDeTunisie.SidiBou.EditorTools
                 g.Barre(2, new Vector3(-w / 2, h - 0.07f, z), new Vector3(w / 2, h - 0.07f, z), 0.06f, 7);
             }
             g.Bloc(2, new Vector3(0, h - 0.17f, z0 + prof / 2), new Vector3(0.16f, 0.14f, prof), 0.02f, Quaternion.identity); // poutre maîtresse
-            g.VersObjet("Coque", t, $"interieur_{cle}", new[] { M.Get(sol), M.Get("M_SB_ChauxInterieur"), M.Get("M_SB_BoisSombre"), M.Get("M_SB_Fond") });
+            // seuil de pierre dans l'épaisseur du mur (sans lui, on verrait le vide sous le tableau)
+            g.Bloc(3, new Vector3(0, -0.03f, z0 / 2f), new Vector3(baie.largeur + 0.02f, 0.07f, z0 + 0.02f), 0.012f, Quaternion.identity);
+            g.VersObjet("Coque", t, $"interieur_{cle}", new[] { M.Get(sol), M.Get("M_SB_ChauxInterieur"), M.Get("M_SB_BoisSombre"), M.Get("M_SB_PierreMarche") });
             // lumière : une lampe à huile sur l'étagère, chaleur dans la pénombre
             var l = Groupe("Lumiere", t, new Vector3(0, h - 0.6f, z0 + prof * 0.55f)).gameObject.AddComponent<Light>();
             l.type = LightType.Point; l.color = new Color(1f, 0.76f, 0.5f); l.intensity = 1.1f; l.range = 3.4f; l.shadows = LightShadows.None;
@@ -773,12 +781,8 @@ namespace PortesDeTunisie.SidiBou.EditorTools
             Batir(fs, "impasse_s", new List<A.Ouverture> { A.OuvertureFenetre(A.TypeFenetre.Petite, 0.3f, 1.7f) }, new OptionsMur { H = 5.4f, chaux = "M_SB_ChauxBleutee", angleD = true });
             Fen(fs, A.TypeFenetre.Petite, 0.3f, 1.7f, "imp_p");
             P.Poser(P.Projet("Plants/P_Pot_Jasmine_1.1_Terracotta"), fs.t, new Vector3(1.0f, 0, -0.35f), null, 0.8f);
-            // fond de l'impasse : une porte bleue fermée (là où le chemin continuera)
-            var fi = FacadeLibre("Impasse_Fond", new Vector3(XImpasse, YC, (ZEsc2Fin + ZFin) / 2), Vector3.right, ZFin - ZEsc2Fin);
-            var pi = new PorteSB { Id = "Impasse", Largeur = 1.05f, Naissance = 1.95f, Outre = 0.15f, Cadre = CadrePorte.Chaux, Motif = MotifClous.Maison, DeuxAnneaux = false, Tableau = 0.28f, RayonClou = 0.015f };
-            Batir(fi, "impasse_fond", new List<A.Ouverture> { pi.Ouverture(0) }, new OptionsMur { H = 5.6f, chaux = "M_SB_ChauxChaude" });
-            var pg = PortesSB.Construire(fi.t, pi); Reperes["PorteImpasse"] = pg.transform;
-            P.Poser(P.Projet("Plants/P_Pot_Bougainvillea_1.0_Terracotta"), fi.t, new Vector3(-0.85f, 0, -0.32f), null, 0.8f);
+            // fond de l'impasse : le passage couvert qui mène à la cour des artisans (voir SidiBouRueBuilder.Cour.cs)
+            Passage();
         }
 
         // ==================================================================== lointain : toits du village en contrebas, golfe, cap Bon
@@ -789,10 +793,11 @@ namespace PortesDeTunisie.SidiBou.EditorTools
             float R(float a, float b) => a + (float)rng.NextDouble() * (b - a);
             // toits en gradins qui descendent vers la mer (seulement à l'est de la terrasse : c'est la seule vue dégagée)
             var toits = new GeoSB(3); // chaux, verdure, bleu
-            for (int i = 0; i < 70; i++)
+            for (int i = 0; i < 110; i++)
             {
-                float x = R(5f, 70f), z = R(-25f, 50f);
+                float x = R(5f, 75f), z = R(-25f, 80f);
                 if (x < 9f && (z < 10f || z > 18f)) continue;
+                if (x < 25f && z > 15f && z < 49f) continue;   // emprise de la cour, de l'escalier et de la terrasse du Manar
                 float y = -2.5f - (x - 5f) * 0.42f + R(-1f, 1f);
                 float lx = R(4f, 8f), lz = R(4f, 9f), h = R(3f, 6f);
                 toits.Bloc(0, new Vector3(x, y - h / 2, z), new Vector3(lx, h, lz), 0.12f, Quaternion.Euler(0, R(-8f, 8f), 0));
@@ -1020,6 +1025,7 @@ namespace PortesDeTunisie.SidiBou.EditorTools
                 ("Etape_09_LImpasse", new Vector3(3.9f, YC, 25.8f)),
             };
             foreach (var (n, p) in etapes) Groupe(n, route, p);
+            CourGameplay(cams, systemes);
         }
 
         static void Zone(Transform parent, string nom, Vector3 centre, Vector3 taille, int priorite, Vector3 posCam, Vector3 vise, float fov)

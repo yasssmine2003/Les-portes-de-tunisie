@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23da147239d46914eb0240501cf650c4, type: 3}
+  m_Name: DISC_SB_Golfe
+  m_EditorClassIdentifier: Assembly-CSharp::PortesDeTunisie.DiscoveryData
+  id: sidibou.golfe
+  title: Le golfe de Tunis
+  category: Paysage
+  region: "Sidi Bou Sa\xEFd"
+  inscription: 
+  inscriptionIsFictional: 0
+  narrative: "Du haut de l'escalier, d'un coup, toute la mer. Les toits blancs descendent vers l'eau, des barques glissent sous le vent, et la montagne aux deux cornes ferme le golfe \xE0 l'horizon."
+  historicalNote: "Sidi Bou Sa\xEFd occupe le promontoire du cap Carthage, que l'on appelait Jebel el-Manar, \xAB la montagne du phare \xBB. Le village doit son nom au saint soufi Abou Sa\xEFd el-B\xE9ji, qui s'y retira au XIIIe si\xE8cle. Au sud s'\xE9tendent les ruines de Carthage ; \xE0 l'horizon, le djebel Bou Kornine (\xAB le p\xE8re aux deux cornes \xBB) et la presqu'\xEEle du cap Bon ferment le golfe de Tunis."

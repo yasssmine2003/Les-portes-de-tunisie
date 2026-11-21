@@ -93,8 +93,9 @@ namespace PortesDeTunisie.SidiBou.DevTools
             {
                 var r = new Resultat { etape = etape.name };
                 float t0 = Time.time;
-                if (etape.name.Contains("Passage")) yield return Passage(etape.position, r);
+                if (etape.name.Contains("Passage") && !etape.name.Contains("LePassage")) yield return Passage(etape.position, r);
                 else yield return Marcher(etape.position, r);
+                if (etape.name.Contains("Interaction")) yield return Interagir(etape, r);
                 r.duree = Time.time - t0; r.hauteurArrivee = _joueur.position.y;
                 r.zoneCamera = CameraDirector.Instance?.CurrentZone != null ? CameraDirector.Instance.CurrentZone.name : "(aucune)";
                 _resultats.Add(r);
@@ -119,6 +120,28 @@ namespace PortesDeTunisie.SidiBou.DevTools
             bool arrive = pf.destination != null && Vector3.Distance(_joueur.position, pf.destination.position) < 1.5f;
             r.ok = atteint && PassageFondu.Compteur > avant && arrive;
             r.note += r.ok ? " passage à fondu effectué" : " passage ÉCHOUÉ";
+        }
+
+        /// <summary>
+        /// Interaction réelle : le personnage se tourne vers la découverte la plus proche, on vérifie que le système
+        /// d'interaction la propose (invite affichée), puis on la déclenche comme la touche d'interaction, on capture
+        /// la carte, on la referme et on vérifie qu'elle est inscrite au journal.
+        /// </summary>
+        IEnumerator Interagir(Transform etape, Resultat r)
+        {
+            var d = FindObjectsByType<DiscoveryInteractable>().OrderBy(x => Vector3.Distance(x.InteractionPosition, _joueur.position)).FirstOrDefault();
+            if (d == null) { r.ok = false; r.note += " aucune découverte"; yield break; }
+            float t = 0;
+            while (t < 1.2f) { _motor.FaceTowards(d.PromptPosition); t += Time.deltaTime; yield return null; }
+            bool proposee = _interactor != null && _interactor.Focus == d;
+            d.Interact(_interactor);
+            yield return new WaitForSecondsRealtime(2.4f);
+            yield return Capturer("Jeu_" + etape.name.Replace("Etape_", "") + "_Carte");
+            if (InscriptionView.Instance != null) InscriptionView.Instance.Close();
+            yield return new WaitForSecondsRealtime(1.5f);
+            bool notee = DiscoveryJournal.Instance != null && DiscoveryJournal.Instance.Has(d.discovery);
+            r.ok = r.ok && notee;
+            r.note += $" interaction « {d.discovery?.title} » : invite {(proposee ? "affichée" : "NON affichée")}, journal {(notee ? "OK" : "ÉCHEC")}";
         }
 
         IEnumerator Marcher(Vector3 cible, Resultat r)

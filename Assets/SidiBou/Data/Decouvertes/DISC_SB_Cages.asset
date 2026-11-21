@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23da147239d46914eb0240501cf650c4, type: 3}
+  m_Name: DISC_SB_Cages
+  m_EditorClassIdentifier: Assembly-CSharp::PortesDeTunisie.DiscoveryData
+  id: sidibou.cages
+  title: "Les cages de Sidi Bou Sa\xEFd"
+  category: Artisanat
+  region: "Sidi Bou Sa\xEFd"
+  inscription: "\xAB L'oiseau chante mieux dans une cage qui ressemble \xE0 une maison. \xBB"
+  inscriptionIsFictional: 1
+  narrative: "Am Salah tourne la grande cage vers toi : \xAB Regarde, ya weldi. La coupole du milieu, ce sont les coupoles du village. Les quatre petites, ce sont les minarets. Un oiseau qui vit dans un palais, il chante comme un sultan. \xBB"
+  historicalNote: "Les cages rondes \xE0 coupole, en bois et en fil de fer peints de blanc et de bleu, sont aujourd'hui l'un des objets les plus associ\xE9s \xE0 Sidi Bou Sa\xEFd. En Tunisie, on garde volontiers des oiseaux chanteurs ; le chardonneret, appel\xE9 maknine, est particuli\xE8rement appr\xE9ci\xE9 pour son chant.\n\nReconstitution : l'anciennet\xE9 de cet artisanat au village n'est pas document\xE9e avec pr\xE9cision. Sa pr\xE9sence au XVIIIe si\xE8cle est une hypoth\xE8se du jeu, et le dicton est invent\xE9."

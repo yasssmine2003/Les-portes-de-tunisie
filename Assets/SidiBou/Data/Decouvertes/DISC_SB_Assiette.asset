@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23da147239d46914eb0240501cf650c4, type: 3}
+  m_Name: DISC_SB_Assiette
+  m_EditorClassIdentifier: Assembly-CSharp::PortesDeTunisie.DiscoveryData
+  id: sidibou.assiette
+  title: L'assiette peinte
+  category: Objet
+  region: "Sidi Bou Sa\xEFd"
+  inscription: 
+  inscriptionIsFictional: 0
+  narrative: "La voisine a accroch\xE9 ses plus belles assiettes autour de la niche. \xAB Celle du milieu vient de Tunis, des ateliers de Qallaline. Ma m\xE8re l'a re\xE7ue pour son mariage. \xBB"
+  historicalNote: "Aux XVIIe et XVIIIe si\xE8cles, les ateliers de c\xE9ramique du quartier de Qallaline, \xE0 Tunis, produisent des carreaux et de la vaisselle \xE9maill\xE9s, aux d\xE9cors peints en vert, jaune, bleu et brun de mangan\xE8se. On en trouve dans les palais comme dans les maisons. Les d\xE9cors des assiettes de cette cour sont des interpr\xE9tations dans cet esprit."

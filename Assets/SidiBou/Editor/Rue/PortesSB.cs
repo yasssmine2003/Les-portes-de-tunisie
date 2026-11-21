@@ -159,7 +159,7 @@ namespace PortesDeTunisie.SidiBou.EditorTools
             }
         }
 
-        static GameObject Vantail(PorteSB d, string cle)
+        public static GameObject Vantail(PorteSB d, string cle)
         {
             float w = d.Largeur - 0.01f, h = d.Naissance - 0.12f;
             var F = new Feuille { w = w, h = h, arc = d.Cintree };
@@ -416,7 +416,7 @@ namespace PortesDeTunisie.SidiBou.EditorTools
         }
 
         // ================================================================== ferrures (fer noir)
-        static void Ferrures(PorteSB d, Transform vantail)
+        public static void Ferrures(PorteSB d, Transform vantail)
         {
             var g = new GeoSB(2);
             float zf = -Ep - Mou;

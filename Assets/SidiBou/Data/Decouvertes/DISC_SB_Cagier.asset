@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23da147239d46914eb0240501cf650c4, type: 3}
+  m_Name: DISC_SB_Cagier
+  m_EditorClassIdentifier: Assembly-CSharp::PortesDeTunisie.DiscoveryData
+  id: sidibou.cagier
+  title: Le travail du cagier
+  category: Savoir-faire
+  region: "Sidi Bou Sa\xEFd"
+  inscription: 
+  inscriptionIsFictional: 1
+  narrative: "Am Salah ne l\xE8ve pas les yeux de son ouvrage : \xAB D'abord la base, en bois tourn\xE9, perc\xE9e tout autour. Puis les barreaux, plant\xE9s un par un. Le d\xF4me, je le cintre sur ce cylindre de bois, et je ligature chaque croisement. \xC0 la fin, les volutes, et la peinture. Une grande cage, c'est une semaine. Une petite, deux jours, si les enfants ne viennent pas me d\xE9ranger. \xBB"
+  historicalNote: "Les \xE9tapes montr\xE9es dans l'atelier (base perc\xE9e, barreaux, arceaux cintr\xE9s sur un gabarit, ligatures, volutes, peinture) suivent la fabrication traditionnelle telle qu'on peut encore l'observer chez les artisans tunisiens. L'organisation de l'atelier au XVIIIe si\xE8cle, les outils exacts et les dur\xE9es cit\xE9es sont une reconstitution."
