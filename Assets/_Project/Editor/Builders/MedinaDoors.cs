@@ -40,7 +40,7 @@ namespace PortesDeTunisie.EditorTools
     /// joggled lintels and heavy wooden lintels on workshops. Exact stud compositions are artistic
     /// interpretations in that spirit, not copies of specific doors.
     /// </summary>
-    public static class MedinaDoors
+    public static partial class MedinaDoors
     {
         const float LeafT = 0.085f, MoldD = 0.024f;
         static Material M(string n) => MedinaMaterials.Get(n);

@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23da147239d46914eb0240501cf650c4, type: 3}
+  m_Name: DISC_Medina_BabElBhar
+  m_EditorClassIdentifier: Assembly-CSharp::PortesDeTunisie.DiscoveryData
+  id: medina.babelbhar
+  title: Bab el Bhar, la Porte de la Mer
+  category: Architecture
+  region: "M\xE9dina de Tunis"
+  inscription: "\xAB Ce que la m\xE9dina a gard\xE9, la mer le portera plus loin. \xBB"
+  inscriptionIsFictional: 1
+  narrative: "Les quatre m\xE9daillons s'allument l'un apr\xE8s l'autre : le croissant du chaouachi, le cypr\xE8s du parfumeur, l'\xE9toile du c\xE9ramiste, le poisson du messager. Les lourds vantaux c\xE8dent, et l'air sal\xE9 entre dans la ruelle."
+  historicalNote: "Bab el Bhar (\xAB la porte de la mer \xBB) est la porte orientale de la m\xE9dina de Tunis : elle ouvrait vers le lac de Tunis et, au-del\xE0, vers La Goulette et la mer. L'arc que l'on voit aujourd'hui, isol\xE9 depuis la d\xE9molition des remparts, date du XIXe si\xE8cle ; sous le protectorat fran\xE7ais, on l'appelait la Porte de France.\n\nReconstitution : la porte du jeu, ses vantaux clout\xE9s et ses m\xE9daillons sont imagin\xE9s. Le passage direct vers Sidi Bou Sa\xEFd est une libert\xE9 du r\xE9cit : au XVIIIe si\xE8cle, on rejoignait le village, \xE0 une vingtaine de kilom\xE8tres, par la route qui longe le lac."

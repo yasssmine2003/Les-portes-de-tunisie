@@ -19,6 +19,8 @@ namespace PortesDeTunisie
 
         public static void Lock() { _locks++; LastChangeFrame = Time.frameCount; }
         public static void Unlock() { _locks = Mathf.Max(0, _locks - 1); LastChangeFrame = Time.frameCount; }
+        /// <summary>Après un changement de scène : tous les écrans qui tenaient un verrou ont été détruits avec l'ancienne scène.</summary>
+        public static void ResetLocks() { _locks = 0; LastChangeFrame = Time.frameCount; }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetStatics() { _locks = 0; LastChangeFrame = -1; }

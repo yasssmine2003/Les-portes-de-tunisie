@@ -30,7 +30,7 @@ namespace PortesDeTunisie
         Vector2 _heldInput, _lastInput;
 
         // external control (autonomous exploration): a world-space velocity replaces the stick, everything else is shared
-        bool _external;
+        bool _external, _externalIgnoresLock;
         Vector3 _externalVelocity;
         Coroutine _turn;
 
@@ -44,9 +44,14 @@ namespace PortesDeTunisie
         public bool ExternalControl => _external;
 
         /// <summary>Hands movement to an automated controller (keyboard / stick ignored) or gives it back to the player.</summary>
-        public void SetExternalControl(bool on)
+        public void SetExternalControl(bool on) => SetExternalControl(on, false);
+
+        /// <summary>Same, but the external velocity is also applied while gameplay is locked (scripted cinematics:
+        /// the traveller walks to a door and through it while the player's own input is ignored).</summary>
+        public void SetExternalControl(bool on, bool ignoreLock)
         {
             _external = on;
+            _externalIgnoresLock = on && ignoreLock;
             _externalVelocity = Vector3.zero;
             _holdBasis = false;
         }
@@ -80,7 +85,7 @@ namespace PortesDeTunisie
 
             Vector3 wish = _basis * new Vector3(move.x, 0f, move.y);
             Vector3 targetVelocity = wish * (hurry ? hurrySpeed : walkSpeed);
-            if (_external) targetVelocity = GameState.GameplayLocked ? Vector3.zero : _externalVelocity;
+            if (_external) targetVelocity = GameState.GameplayLocked && !_externalIgnoresLock ? Vector3.zero : _externalVelocity;
             float rate = targetVelocity.sqrMagnitude > _planarVelocity.sqrMagnitude ? acceleration : deceleration;
             _planarVelocity = Vector3.MoveTowards(_planarVelocity, targetVelocity, rate * dt);
 

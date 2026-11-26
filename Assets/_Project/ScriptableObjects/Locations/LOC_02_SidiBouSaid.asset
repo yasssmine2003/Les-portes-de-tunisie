@@ -20,7 +20,7 @@ MonoBehaviour:
   latitude: 36.871
   longitude: 10.345
   inGulfInset: 1
-  sceneName: SidiBouSaid
+  sceneName: SidiBou_RueDesArtisans
   challengeIds: []
   startUnlocked: 0
   unlockFlag: map.sidibou.revealed

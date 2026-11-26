@@ -100,6 +100,8 @@ namespace PortesDeTunisie.EditorTools
             ChallengeInstaller.Install(root.transform, rt, gcams, systems, theme);
             // Phase 2: world map (la carte des Portes), local plan (minimap, fog, golden path), pause menu
             MapInstaller.Install(root.transform, rt, systems);
+            // Jalon « Médina → Sidi Bou Saïd » : Bab el Bhar, la porte de voyage au bout de la ruelle de l'est
+            BabElBharInstaller.Install(root.transform, rt, gcams, systems);
             // autonomous exploration (F6): its route references the discoveries created above
             Debug.Log(AutonomousExplorationInstaller.Install(scene));
             EditorSceneManager.MarkSceneDirty(scene);

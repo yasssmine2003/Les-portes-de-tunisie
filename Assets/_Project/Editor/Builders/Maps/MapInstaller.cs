@@ -82,6 +82,8 @@ namespace PortesDeTunisie.EditorTools
                 l.sceneName = "SidiBouSaid"; l.unlockFlag = c.revealFlag;
                 l.illustration = ProceduralTextures.LocationSidiBou();
             });
+            // la scène jouable de Sidi Bou Saïd est la rue des artisans (le blockout « SidiBouSaid » a été abandonné)
+            sidi.sceneName = "SidiBou_RueDesArtisans"; EditorUtility.SetDirty(sidi);
             var future = new[]
             {
                 ("LOC_03_Carthage", "location.carthage", "Carthage", "قرطاج", "Une cité fondée par les Phéniciens, face à la mer.", 36.853f, 10.323f, true),

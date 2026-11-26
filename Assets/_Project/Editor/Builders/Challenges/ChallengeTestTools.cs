@@ -52,6 +52,16 @@ namespace PortesDeTunisie.EditorTools
             EditorApplication.EnterPlaymode();
         }
 
+        [MenuItem("Tools/Portes de Tunisie/Test du voyage Médina → Sidi Bou Saïd", priority = 27)]
+        public static void StartJourneyPlaytest()
+        {
+            if (EditorSceneManager.GetActiveScene().path != MedinaStreetBuilder.ScenePath)
+                EditorSceneManager.OpenScene(MedinaStreetBuilder.ScenePath);
+            UseEphemeralSave();
+            SessionState.SetBool(PortesDeTunisie.DevTools.JourneyPlaytestDriver.Flag, true);
+            EditorApplication.EnterPlaymode();
+        }
+
         [MenuItem("Tools/Portes de Tunisie/Effacer la sauvegarde", priority = 40)]
         public static void DeleteSave()
         {

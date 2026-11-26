@@ -359,10 +359,14 @@ namespace PortesDeTunisie
             _cardList.text = string.Join("\n", lines);
             _cardAction.text = st == LocationState.Locked ? "" :
                 here ? "[E] Retourner à l'entrée de la médina" :
-                string.IsNullOrEmpty(loc.sceneName) || !Application.CanStreamedLevelBeLoaded(loc.sceneName) ? "Le chemin passe par Bab el Bhar, la Porte de la Mer." :
+                string.IsNullOrEmpty(loc.sceneName) || !Application.CanStreamedLevelBeLoaded(loc.sceneName) || NeedsDoor(loc) ? "Le chemin passe par Bab el Bhar, la Porte de la Mer, au bout de la ruelle de l'est." :
                 $"[E] Voyager vers {loc.nameFr}";
             for (int k = 0; k < _markers.Count; k++) _markers[k].root.localScale = Vector3.one * (k == _selected ? 1.18f : 1f);
         }
+
+        /// <summary>Le lieu révélé (Sidi Bou Saïd) ne s'atteint par la carte qu'après avoir franchi Bab el Bhar une première fois.</summary>
+        bool NeedsDoor(LocationData loc) => config != null && loc == config.revealedLocation && !SaveSystem.HasFlag(TravelDoor.BabElBharCrossed)
+                                            && loc.sceneName != SceneManager.GetActiveScene().name;
 
         void Activate()
         {
@@ -375,6 +379,13 @@ namespace PortesDeTunisie
                 var entrance = MinimapIcon.All.FirstOrDefault(i => i != null && i.kind == MapIconKind.QuestGiver && i.CanTravel);
                 Close();
                 if (entrance != null && MinimapView.Instance != null) MinimapView.Instance.StartCoroutine(MinimapView.Instance.Travel(entrance));
+                return;
+            }
+            if (NeedsDoor(loc))
+            {
+                // le premier voyage se fait à pied, par la porte : la carte ne sert de raccourci qu'ensuite
+                _banner.text = "La première fois, on passe par Bab el Bhar : la Porte de la Mer, au bout de la ruelle de l'est.";
+                UIAudio.Play(UIAudio.Cue.SoftError, 1.1f);
                 return;
             }
             if (!string.IsNullOrEmpty(loc.sceneName) && Application.CanStreamedLevelBeLoaded(loc.sceneName))
@@ -422,5 +433,8 @@ namespace PortesDeTunisie
         // pour les tests
         internal LocationState StateOf(string id) => _markers.First(m => m.loc.id == id).loc.State;
         internal void TestSelect(string id) => Select(_markers.FindIndex(m => m.loc.id == id));
+        internal void TestActivate() => Activate();
+        internal string BannerText => _banner != null ? _banner.text : "";
+        internal string ActionText => _cardAction != null ? _cardAction.text : "";
     }
 }

@@ -77,8 +77,18 @@ namespace PortesDeTunisie.EditorTools
             Box("Wall_S", plaza, new Vector3(AlleyEnd - PlazaEnd, 7f, 0.6f), Mt("M_Plaster_White"), new Vector3((AlleyEnd + PlazaEnd) / 2, 3.5f, AlleyZ + 2.45f + 0.3f), null, true);
             Box("Return_N", plaza, new Vector3(0.6f, 7f, 1.2f), Mt("M_Plaster_Sand"), new Vector3(AlleyEnd - 0.3f, 3.5f, zN - 0.6f), null, true);
             Box("Return_S", plaza, new Vector3(0.6f, 7f, 1.2f), Mt("M_Plaster_White"), new Vector3(AlleyEnd - 0.3f, 3.5f, zS + 0.6f), null, true);
-            Box("EastWall", plaza, new Vector3(0.8f, 8.5f, 5.6f), Mt("M_Stone_Kadhal"), new Vector3(PlazaEnd - 0.4f, 4.25f, AlleyZ), null, true);
-            Box("EastWall_Plinth", plaza, new Vector3(0.9f, 0.5f, 5.6f), Mt("M_Kadhal"), new Vector3(PlazaEnd - 0.35f, 0.25f, AlleyZ));
+            // ---- Bab el Bhar, la Porte de la Mer (le passage vers Sidi Bou Saïd) : le mur de fond devient la porte
+            var bab = Group("BabElBhar", plaza).transform;
+            bab.SetPositionAndRotation(new Vector3(PlazaEnd, 0f, AlleyZ), Quaternion.LookRotation(Vector3.left));
+            MedinaDoors.BuildBabElBhar(bab, 5.6f, 8.5f);
+            foreach (var sx in new[] { -1f, 1f }) PrefabFactory.Place(MedinaProps.WallLantern(), bab, new Vector3(sx * 2.5f, 3.05f, 0f));
+            var rake = new GameObject("Lumiere_Rasante").AddComponent<Light>();
+            rake.transform.SetParent(bab, false);
+            rake.transform.localPosition = new Vector3(0.6f, 6.4f, -2.6f);
+            rake.transform.localRotation = Quaternion.LookRotation(new Vector3(0f, 1.9f, 0.5f) - rake.transform.localPosition);
+            rake.type = LightType.Spot; rake.spotAngle = 62f; rake.innerSpotAngle = 30f; rake.range = 10f; rake.intensity = 7f;
+            rake.color = new Color(1f, 0.83f, 0.62f); rake.shadows = LightShadows.Soft; rake.shadowStrength = 0.75f;
+            MedinaStreetBuilder.Dust("Dust_BabElBhar", new Vector3(PlazaEnd + 1.3f, 2.0f, AlleyZ), new Vector3(2.4f, 3.2f, 3.6f), 40);
             PrefabFactory.Place(MedinaProps.PottedPlant("M_Leaf_Bougainvillea", 1.0f), plaza, new Vector3(PlazaEnd + 0.5f, 0, AlleyZ - 1.9f));
             PrefabFactory.Place(MedinaProps.Basket(1.2f), plaza, new Vector3(PlazaEnd + 0.6f, 0, AlleyZ + 1.9f), new Vector3(0, 25, 0));
 

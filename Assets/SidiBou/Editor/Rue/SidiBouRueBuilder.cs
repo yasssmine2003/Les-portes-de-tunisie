@@ -864,13 +864,14 @@ namespace PortesDeTunisie.SidiBou.EditorTools
         static void Limites()
         {
             var t = Groupe("Limites", _jeu);
-            Bloqueur("Limite_Sud", t, new Vector3(0, 1.5f, ZDebut - 0.25f), new Vector3(HwA * 2, 3f, 0.5f));
-            // fermeture visuelle au sud : façade qui ferme la rue derrière le point de départ (passage vers la Médina, hors cadre)
+            // la baie du mur sud est désormais la porte d'arrivée (on arrive de la médina par là) : la limite ne ferme plus que
+            // les deux côtés de la baie ; la baie elle-même est fermée par les vantaux, puis par le fond du passage
+            foreach (var sx in new[] { -1f, 1f })
+                Bloqueur(sx < 0 ? "Limite_Sud_G" : "Limite_Sud_D", t, new Vector3(sx * (LargeurBaieSud / 2f + (HwA + 0.25f - LargeurBaieSud / 2f) / 2f), 1.5f, ZDebut - 0.25f), new Vector3(HwA + 0.25f - LargeurBaieSud / 2f, 3f, 0.5f));
+            // fermeture visuelle au sud : façade qui ferme la rue derrière le point de départ, percée de la porte d'arrivée
             var f = FacadeLibre("Mur_Sud", new Vector3(0, YA, ZDebut - 0.2f), Vector3.back, HwA * 2 + 0.4f);
-            Batir(f, "sud", new List<A.Ouverture> { A.Ouverture.Arc(0, 0, 2.2f, 2.3f, 0.1f, 0.6f) }, new OptionsMur { H = 7f, chaux = "M_SB_ChauxBleutee", collision = false });
-            var fond = new GeoSB(1);
-            fond.Poly(0, new[] { new Vector3(-1.2f, 0, 0.55f), new Vector3(1.2f, 0, 0.55f), new Vector3(1.2f, 3.5f, 0.55f), new Vector3(-1.2f, 3.5f, 0.55f) }, Vector3.back);
-            fond.VersObjet("Fond_Passage", f.t, "sud_fond", new[] { M.Get("M_SB_Fond") });
+            Batir(f, "sud", new List<A.Ouverture> { A.Ouverture.Arc(0, 0, LargeurBaieSud, NaissanceBaieSud, OutreBaieSud, TableauBaieSud) }, new OptionsMur { H = 7f, chaux = "M_SB_ChauxBleutee", collision = false });
+            PorteDArrivee(f.t);
         }
 
         // ==================================================================== lumière méditerranéenne
@@ -1036,6 +1037,7 @@ namespace PortesDeTunisie.SidiBou.EditorTools
             foreach (var (n, p) in etapes) Groupe(n, route, p);
             CourGameplay(cams, systemes);
             CafeGameplay(cams);
+            ArriveeGameplay(cams);
         }
 
         static void Zone(Transform parent, string nom, Vector3 centre, Vector3 taille, int priorite, Vector3 posCam, Vector3 vise, float fov)
