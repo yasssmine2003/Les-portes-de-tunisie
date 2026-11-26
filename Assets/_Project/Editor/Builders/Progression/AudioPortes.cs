@@ -20,7 +20,7 @@ namespace PortesDeTunisie.EditorTools
         /// <summary>Génère les sons s'ils manquent (ou tous si <paramref name="force"/>).</summary>
         public static void Ensure(bool force = false)
         {
-            if (!force && Load("DOOR_Grincement") != null && Load("DOOR_Souffle") != null) return;
+            if (!force && Load("DOOR_Grincement") != null && Load("DOOR_Souffle") != null && Load("CLE_Serrure") != null) return;
             var rng = new System.Random(1848);
             Write("DOOR_Loquet", Latch(rng));
             Write("DOOR_Grincement", Creak(rng, 3.2f));
@@ -29,6 +29,8 @@ namespace PortesDeTunisie.EditorTools
             Write("DOOR_Cliquetis", Rattle(rng));
             Write("DOOR_Souffle", Swell(rng, 4.5f));
             Write("DOOR_Tintement", Chime());
+            Write("CLE_Apparition", KeyAppear(rng, 3.2f));
+            Write("CLE_Serrure", KeyInsert(rng));
             AssetDatabase.Refresh();
         }
 
@@ -150,6 +152,46 @@ namespace PortesDeTunisie.EditorTools
                 float t = i / (float)F, v = 0;
                 for (int k = 0; k < f.Length; k++) v += amp[k] * Mathf.Sin(2 * Mathf.PI * f[k] * t + k) * Mathf.Exp(-t * (4f + k * 3f));
                 s[i] = v * Mathf.Clamp01(t / 0.004f);
+            }
+            return s;
+        }
+
+        /// <summary>Apparition de la clé : un souffle qui monte, puis un arpège de cloches claires et un scintillement.</summary>
+        static float[] KeyAppear(System.Random r, float dur)
+        {
+            int n = (int)(dur * F); var s = new float[n];
+            var air = new Res(900f, 0.8f);
+            float[] notes = { 523.25f, 659.25f, 783.99f, 1046.5f, 1318.5f };
+            for (int i = 0; i < n; i++)
+            {
+                float t = i / (float)F;
+                float swell = Mathf.SmoothStep(0, 1, t / 1.2f) * Mathf.Exp(-Mathf.Max(0, t - 1.3f) * 2.5f);
+                float v = air.Step(N(r)) * 0.5f * swell;
+                for (int k = 0; k < notes.Length; k++)
+                {
+                    float t0 = 1.15f + k * 0.11f; if (t < t0) continue;
+                    float u = t - t0;
+                    v += (Mathf.Sin(2 * Mathf.PI * notes[k] * u) * 0.5f + Mathf.Sin(2 * Mathf.PI * notes[k] * 2.76f * u) * 0.15f) * Mathf.Exp(-u * 2.2f) * Mathf.Clamp01(u / 0.003f) * 0.35f;
+                }
+                if (t > 1.4f) v += Mathf.Sin(2 * Mathf.PI * (3200f + 600f * Mathf.Sin(t * 37f)) * t) * 0.03f * Mathf.Exp(-(t - 1.4f) * 1.6f) * (0.5f + 0.5f * Mathf.Sin(t * 53f));
+                s[i] = v;
+            }
+            return s;
+        }
+
+        /// <summary>La clé glisse dans la serrure (frottement métallique bref) et vient en butée.</summary>
+        static float[] KeyInsert(System.Random r)
+        {
+            int n = (int)(0.6f * F); var s = new float[n];
+            var scrape = new Res(2400f, 6f); var scrape2 = new Res(4100f, 8f); var body = new Res(300f, 3f);
+            for (int i = 0; i < n; i++)
+            {
+                float t = i / (float)F;
+                float env = t < 0.38f ? Mathf.Sin(Mathf.PI * t / 0.38f) : 0f;
+                float x = N(r) * (0.6f + 0.4f * Mathf.Sin(t * 180f));
+                float v = (scrape.Step(x) + scrape2.Step(x) * 0.6f) * env * 1.5f;
+                if (t > 0.38f) { float u = t - 0.38f; v += (body.Step(N(r)) * 2f + Mathf.Sin(2 * Mathf.PI * 1900f * u) * 0.4f) * Mathf.Exp(-u * 35f); }
+                s[i] = v;
             }
             return s;
         }

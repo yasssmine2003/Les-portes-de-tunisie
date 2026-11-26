@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5389b341e85b0e48839411b98b11ad1, type: 3}
+  m_Name: ITEM_CleSidiBou
+  m_EditorClassIdentifier: Assembly-CSharp::PortesDeTunisie.KeyItemData
+  id: item.cle.sidibou
+  nameFr: "La cl\xE9 de Sidi Bou Sa\xEFd"
+  nameAr: "\u0645\u0641\u062A\u0627\u062D \u0633\u064A\u062F\u064A \u0628\u0648 \u0633\u0639\u064A\u062F"
+  category: "Objet pr\xE9cieux"
+  description: "Bronze dor\xE9 grav\xE9 de chevrons ; dans l'anneau ajour\xE9, une \xE9toile \xE0 huit branches et une rosace ; au sommet, un croissant. Apparue quand les quatre motifs de la m\xE9dina ont \xE9t\xE9 r\xE9unis, elle ouvre Bab el Bhar et le chemin de Sidi Bou Sa\xEFd."
+  historyNote: "Reconstitution : cl\xE9 imagin\xE9e pour le jeu, d'apr\xE8s les grandes cl\xE9s de fer forg\xE9 et des motifs r\xE9pandus au Maghreb (\xE9toile \xE0 huit branches, croissant), sans copier un objet connu."
+  obtainedMessage: "Vous avez obtenu la cl\xE9 de Sidi Bou Sa\xEFd !"
+  illustration: {fileID: 787583190448696179, guid: 25a74e5e98e5c854b945cf81bee15b58, type: 3}
+  prefab: {fileID: 5501308940712693580, guid: 715e51f5a9af4f04ebb8bb678f5a73b9, type: 3}

@@ -55,7 +55,8 @@ namespace PortesDeTunisie.EditorTools
                     if (door.medallions.All(m => m.fragmentId != c.fragment.id)) Debug.LogWarning($"[BabElBhar] Aucun médaillon pour le fragment {c.fragment.id} ({c.titleFr}).");
 
             var stand = new GameObject("PointDePoussee").transform; stand.SetParent(go.transform, false);
-            stand.SetPositionAndRotation(W(0f, 0f, -0.1f), Quaternion.LookRotation(bab.forward));
+            // un peu à gauche du milieu : la main droite du voyageur arrive à la serrure du vantail gauche
+            stand.SetPositionAndRotation(W(-0.3f, 0f, -0.1f), Quaternion.LookRotation(bab.forward));
             var cross = new GameObject("AuDelaDuSeuil").transform; cross.SetParent(go.transform, false);
             cross.SetPositionAndRotation(W(0f, 0f, MedinaDoors.BabWallDepth + 1.9f), Quaternion.LookRotation(bab.forward));
             door.standPoint = stand; door.crossPoint = cross;
@@ -74,6 +75,24 @@ namespace PortesDeTunisie.EditorTools
             door.source = src;
             door.latch = AudioPortes.Load("DOOR_Loquet"); door.creak = AudioPortes.Load("DOOR_Grincement"); door.thud = AudioPortes.Load("DOOR_Choc");
             door.rattle = AudioPortes.Load("DOOR_Cliquetis"); door.swell = AudioPortes.Load("DOOR_Souffle"); door.chime = AudioPortes.Load("DOOR_Tintement");
+            door.keyTurn = AudioPortes.Load("CLE_Serrure");
+
+            // ---- la clé de Sidi Bou Saïd : récompense de fin de chapitre, et seule clé de Bab el Bhar
+            var key = AssetDatabase.LoadAssetAtPath<KeyItemData>(CleSidiBouBuilder.ItemPath);
+            if (key == null || key.prefab == null) key = CleSidiBouBuilder.Build();
+            door.requiredKey = key;
+            door.keyhole = bab.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "TrouDeSerrure");
+            if (door.keyhole == null) Debug.LogError("[BabElBhar] Entrée de serrure introuvable : reconstruire la médina.");
+            else
+            {
+                // gros plan sur la serrure, depuis la droite du voyageur (sa main droite tient la clé)
+                Vector3 kh = door.keyhole.position, right = Vector3.Cross(Vector3.up, bab.forward).normalized;
+                door.camKey = MedinaGameplayInstaller.CloseUp(gcams, "BabElBhar_Serrure", kh + right * 0.45f - bab.forward * 0.14f + Vector3.up * 0.26f, kh - bab.forward * 0.04f, 40f); // rasant le long du vantail : la clé dépasse, la main reste derrière
+            }
+            var reward = new GameObject("Recompense_CleDeSidiBou").AddComponent<KeyRewardSequence>();
+            reward.transform.SetParent(runtime, false);
+            reward.key = key;
+            reward.appearClip = AudioPortes.Load("CLE_Apparition"); reward.chimeClip = AudioPortes.Load("DOOR_Tintement");
             Debug.Log($"[BabElBhar] Porte installée : {door.medallions.Count} médaillons, vers {DestinationScene}.");
         }
 
@@ -119,6 +138,36 @@ namespace PortesDeTunisie.EditorTools
             if (glow) { Object.DestroyImmediate(glow.sharedMaterial); glow.sharedMaterial = glowMat; }
             Set(false);
             return sb.ToString();
+        }
+
+        [MenuItem("Tools/Portes de Tunisie/Construire la clé de Sidi Bou Saïd", priority = 28)]
+        public static void BuildKeyMenu() => CleSidiBouBuilder.Build();
+
+        /// <summary>Captures de la clé (vues de près sous trois angles) dans Screenshots/Cle.</summary>
+        public static string CaptureKey()
+        {
+            var item = CleSidiBouBuilder.Build();
+            string dir = System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath, "..", "Screenshots", "Cle"));
+            System.IO.Directory.CreateDirectory(dir);
+            var stage = new GameObject("_CleQC") { hideFlags = HideFlags.HideAndDontSave };
+            stage.transform.position = new Vector3(0, -300f, 0);
+            try
+            {
+                var k = (GameObject)PrefabUtility.InstantiatePrefab(item.prefab); k.hideFlags = HideFlags.HideAndDontSave;
+                k.transform.SetParent(stage.transform, false);
+                k.transform.localRotation = Quaternion.Euler(0, 0, -90f);
+                var l = new GameObject("L").AddComponent<Light>(); l.transform.SetParent(stage.transform, false); l.type = LightType.Point;
+                l.transform.localPosition = new Vector3(0.15f, 0.2f, -0.3f); l.range = 2f; l.intensity = 3f; l.color = new Color(1f, 0.85f, 0.6f);
+                var l2 = new GameObject("L2").AddComponent<Light>(); l2.transform.SetParent(stage.transform, false); l2.type = LightType.Point;
+                l2.transform.localPosition = new Vector3(-0.25f, -0.05f, -0.15f); l2.range = 2f; l2.intensity = 1.2f; l2.color = new Color(0.7f, 0.8f, 1f);
+                Vector3 c = stage.transform.position + new Vector3(0, 0.02f, 0);
+                Render(dir, "01_Cle_Face", c + new Vector3(0, 0, -0.42f), c, 34f);
+                Render(dir, "02_Cle_TroisQuarts", c + new Vector3(0.25f, 0.06f, -0.32f), c, 34f);
+                Render(dir, "03_Cle_Anneau", stage.transform.position + new Vector3(0.03f, 0.1f, -0.16f), stage.transform.position + new Vector3(0, 0.05f, 0), 32f);
+                Render(dir, "04_Cle_Panneton", stage.transform.position + new Vector3(0.1f, -0.1f, -0.12f), stage.transform.position + new Vector3(0, -0.11f, 0), 32f);
+            }
+            finally { Object.DestroyImmediate(stage); }
+            return "Clé capturée dans " + dir;
         }
 
         static void Render(string dir, string name, Vector3 pos, Vector3 look, float fov, int w = 1600, int h = 900)

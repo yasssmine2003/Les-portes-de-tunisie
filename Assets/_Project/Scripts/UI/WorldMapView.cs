@@ -404,7 +404,8 @@ namespace PortesDeTunisie
             if (!IsOpen)
             {
                 bool rewardBusy = RewardFX.Instance != null && RewardFX.Instance.Busy;
-                if (_pendingAuto && !GameState.GameplayLocked && !otherScreen && !rewardBusy && !GameState.ChangedThisFrame) { Open(); return; }
+                // la clé de Sidi Bou Saïd est présentée d'abord ; la carte révèle ensuite le chemin
+                if (_pendingAuto && !GameState.GameplayLocked && !otherScreen && !rewardBusy && !KeyRewardSequence.Blocking && !GameState.ChangedThisFrame) { Open(); return; }
                 if (input.MapPressed && !GameState.GameplayLocked && !otherScreen) Open();
                 return;
             }

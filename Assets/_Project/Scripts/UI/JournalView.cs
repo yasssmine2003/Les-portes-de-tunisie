@@ -17,7 +17,7 @@ namespace PortesDeTunisie
     {
         public bool IsOpen { get; private set; }
         public int Tab { get; private set; }
-        static readonly string[] TabNames = { "Découvertes", "Défis", "Cartes Patrimoine", "Fragments" };
+        static readonly string[] TabNames = { "Découvertes", "Défis", "Cartes Patrimoine", "Clé & fragments" };
 
         CanvasGroup _group;
         RectTransform _page, _list, _detail, _generic;
@@ -216,8 +216,10 @@ namespace PortesDeTunisie
                 }
                 default:
                 {
+                    // les objets précieux d'abord (la clé de Sidi Bou Saïd) : ils suivent le voyageur d'un chapitre à l'autre
+                    foreach (var it in KeyItemData.All.Where(i => i != null && i.Owned)) { var item = it; AddRow(item.category, item.nameFr, () => FillItem(item)); }
                     var frags = cm != null ? cm.RegionFragments.ToList() : new List<DoorPatternData>();
-                    _count.text = $"FRAGMENTS DE PORTE  {frags.Count(f => cm.HasFragment(f))} / {frags.Count}";
+                    _count.text = frags.Count > 0 ? $"FRAGMENTS DE PORTE  {frags.Count(f => cm.HasFragment(f))} / {frags.Count}" : "OBJETS PRÉCIEUX";
                     foreach (var f in frags)
                     {
                         var p = f; bool owned = cm.HasFragment(p);
@@ -304,6 +306,23 @@ namespace PortesDeTunisie
             }
             _gBody.text = owned ? c.history : "Réussissez un défi de la médina pour la découvrir.";
             _gFoot.text = owned && !string.IsNullOrWhiteSpace(c.secret) ? c.secret : "";
+        }
+
+        void FillItem(KeyItemData it)
+        {
+            ClearGeneric();
+            _gCategory.text = (it.category ?? "OBJET PRÉCIEUX").ToUpperInvariant();
+            _gTitle.text = it.nameFr;
+            _gTitleAr.text = ArabicText.Fix(it.nameAr ?? "");
+            if (it.illustration != null)
+            {
+                _gIllustration.gameObject.SetActive(true);
+                _gIllustration.sprite = it.illustration;
+                _gIllustration.color = Color.white;
+                _gIllustration.preserveAspect = true;
+            }
+            _gBody.text = it.description;
+            _gFoot.text = it.historyNote;
         }
 
         void FillFragment(DoorPatternData p, bool owned)

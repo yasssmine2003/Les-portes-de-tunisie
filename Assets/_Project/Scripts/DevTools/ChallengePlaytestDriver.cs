@@ -227,6 +227,17 @@ namespace PortesDeTunisie.DevTools
             yield return new WaitForSeconds(0.5f);
             if (DialogueView.Instance.IsOpen) yield return AdvanceDialogue();
             yield return new WaitForSeconds(1.5f);
+            // fin du chapitre : la clé de Sidi Bou Saïd est d'abord présentée ([E] pour continuer), puis la carte s'ouvre
+            for (float t = 0; t < 6f && KeyRewardSequence.Blocking && !KeyRewardSequence.Playing; t += Time.unscaledDeltaTime) yield return null;
+            if (KeyRewardSequence.Playing)
+            {
+                for (float t = 0; t < 4.5f; t += Time.unscaledDeltaTime) yield return null;
+                yield return Shot("37_cle_de_sidi_bou");
+                InputReader.Instance.PressVirtual(InputReader.VirtualButton.Interact);
+                for (float t = 0; t < 6f && KeyRewardSequence.Playing; t += Time.unscaledDeltaTime) yield return null;
+                Check(SaveSystem.HasItem("item.cle.sidibou"), $"{label} : la clé de Sidi Bou Saïd est remise");
+                for (float t = 0; t < 8f && (WorldMapView.Instance == null || !WorldMapView.Instance.IsOpen); t += Time.unscaledDeltaTime) yield return null;
+            }
             // Phase 2 : après le dernier fragment, la carte des Portes s'ouvre d'elle-même (ligne d'encre vers Sidi Bou Saïd)
             var world = WorldMapView.Instance;
             if (world != null && world.IsOpen)

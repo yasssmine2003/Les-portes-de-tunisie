@@ -139,7 +139,7 @@ namespace PortesDeTunisie
 
         static bool FullscreenOpen =>
             (WorldMapView.Instance != null && WorldMapView.Instance.IsOpen) || (MinimapView.Instance != null && MinimapView.Instance.IsOpen) ||
-            (PauseMenu.Instance != null && PauseMenu.Instance.IsOpen);
+            (PauseMenu.Instance != null && PauseMenu.Instance.IsOpen) || KeyRewardSequence.Playing;
 
         IEnumerator Bark((string speaker, string text, float seconds) b)
         {

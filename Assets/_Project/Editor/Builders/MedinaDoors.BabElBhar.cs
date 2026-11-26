@@ -250,6 +250,9 @@ namespace PortesDeTunisie.EditorTools
             if (left)
             {
                 PrefabFactory.Place(LockPlate("M_Iron_Aged"), go.transform, new Vector3(w / 2 - 0.13f, 1.12f, -LeafT));
+                // l'entrée de la serrure : +Z entre dans le vantail (la clé de Sidi Bou Saïd s'y engage)
+                var trou = new GameObject("TrouDeSerrure").transform; trou.SetParent(go.transform, false);
+                trou.localPosition = new Vector3(w / 2 - 0.13f, 1.14f, -LeafT - 0.018f);
                 PrefabFactory.Place(KnockerRing(d.Metal, 0.06f), go.transform, new Vector3(0.24f, 1.42f, zf));
             }
             else PrefabFactory.Place(DropHandle(), go.transform, new Vector3(-(w / 2 - 0.17f), 1.18f, zf));

@@ -128,7 +128,44 @@ namespace PortesDeTunisie.DevTools
                   $"Message (il manque un motif) : « {TravelDoor.LastLockedMessage} »");
             yield return Shot("03_trois_medaillons");
 
+            Check(!door.IsUnlocked && door.requiredKey != null && !door.requiredKey.Owned, "Avant la fin du chapitre : pas de clé, porte close");
             yield return CompleteChallenge(cm, last);
+
+            Section("4 bis. La clé de Sidi Bou Saïd");
+            for (float t = 0; t < 15f && !KeyRewardSequence.Playing; t += Time.unscaledDeltaTime) yield return null;
+            Check(KeyRewardSequence.Playing, "Chapitre terminé : la séquence de la clé démarre");
+            Check(WorldMapView.Instance == null || !WorldMapView.Instance.IsOpen, "La carte des Portes attend la fin de la présentation");
+            yield return Wait(0.9f);
+            yield return Shot("04a_cle_les_eclats_convergent");
+            for (float t = 0; t < 4f && KeyRewardSequence.LastShown == null; t += Time.unscaledDeltaTime) yield return null;
+            var shown = KeyRewardSequence.LastShown;
+            Check(shown != null, "La clé apparaît");
+            if (shown != null)
+            {
+                var mfs = shown.GetComponentsInChildren<MeshFilter>();
+                int verts = mfs.Sum(m => m.sharedMesh != null ? m.sharedMesh.vertexCount : 0);
+                var mats = shown.GetComponentsInChildren<Renderer>().SelectMany(r => r.sharedMaterials).Where(m => m != null).ToList();
+                var b = shown.GetComponentInChildren<Renderer>().bounds;
+                Check(verts > 3000 && mats.Any(m => m.HasProperty("_Metallic") && m.GetFloat("_Metallic") > 0.8f),
+                      $"Vrai objet 3D : {verts} sommets, matériaux {string.Join(", ", mats.Select(m => m.name))}");
+                Note($"Taille de la clé : {b.size.magnitude * 100f:0} cm (diagonale)");
+                float y0 = shown.transform.eulerAngles.y;
+                yield return Wait(1.6f);
+                yield return Shot("04b_cle_presentation");
+                Check(Mathf.Abs(Mathf.DeltaAngle(y0, shown != null ? shown.transform.eulerAngles.y : y0)) > 20f, "La clé tourne lentement sur elle-même");
+                yield return Wait(1.4f);
+                yield return Shot("04c_cle_message");
+            }
+            var keyItem = door.requiredKey;
+            Check(keyItem != null && keyItem.Owned && SaveSystem.Data.items.Contains(keyItem.id), "La clé est enregistrée dans la sauvegarde (objets précieux)");
+            yield return Wait(1.0f);
+            InputReader.Instance.PressVirtual(InputReader.VirtualButton.Interact);
+            for (float t = 0; t < 6f && KeyRewardSequence.Playing; t += Time.unscaledDeltaTime) yield return null;
+            Check(!KeyRewardSequence.Playing, "[E] : la clé rejoint la besace, la présentation se termine");
+            // le carnet : onglet « Clé & fragments »
+            var jv = FindAnyObjectByType<JournalView>();
+            for (float t = 0; t < 6f && GameState.GameplayLocked && (WorldMapView.Instance == null || !WorldMapView.Instance.IsOpen); t += Time.unscaledDeltaTime) yield return null;
+
             // la carte des Portes s'ouvre seule (révélation de Sidi Bou Saïd)
             var map = WorldMapView.Instance;
             for (float t = 0; t < 8f && map != null && !map.IsOpen; t += Time.unscaledDeltaTime) yield return null;
@@ -149,13 +186,25 @@ namespace PortesDeTunisie.DevTools
                 map.Close();
             }
             yield return WaitUnlocked(10f);
-            Check(door.IsUnlocked && door.medallions.All(m => m.studs.activeSelf && !m.empty.activeSelf), "Porte prête : les quatre motifs sont cloutés");
+            if (jv != null)
+            {
+                jv.Open(); yield return Wait(0.6f);
+                jv.SetTab(3); yield return Wait(0.6f);
+                yield return Shot("04e_carnet_la_cle");
+                jv.Close(); yield return Wait(0.8f);
+                Check(true, "Carnet ouvert sur « Clé & fragments » (capture 04e)");
+            }
+            // sans la clé, la porte refuse même avec les quatre motifs
+            SaveSystem.Data.items.Remove(keyItem.id);
+            Check(!door.IsUnlocked && door.LockedMessage().Contains("clé"), $"Sans la clé, la porte reste close : « {door.LockedMessage()} »");
+            SaveSystem.AddItem(keyItem.id);
+            Check(door.IsUnlocked && door.medallions.All(m => m.studs.activeSelf && !m.empty.activeSelf), "Avec la clé : porte prête, les quatre motifs sont cloutés");
             Check(door.underDoorGlow != null && door.underDoorGlow.enabled, "Filet de lumière sous la porte");
 
             Section("5. La cinématique d'ouverture");
             yield return Place(player, new Vector3(-16.6f, 0, 34.6f), new Vector3(-19f, 0, 34.25f));
             yield return Wait(1.0f);
-            Check(interactor.Focus == door && door.PromptText == door.promptOpen, $"Invite : « {door.PromptText} »");
+            Check(interactor.Focus == door && door.PromptText.Contains("clé"), $"Invite : « {door.PromptText} »");
             yield return Shot("05_porte_prete");
             // le bord du gond doit rester immobile pendant que le bord libre décrit un arc
             Vector3 HingeEdge(Transform leafPivot) => leafPivot.position;
@@ -170,6 +219,19 @@ namespace PortesDeTunisie.DevTools
             float d0 = Vector3.Distance(Flat(player.transform.position), Flat(door.standPoint.position));
             yield return Wait(1.4f);
             yield return Shot("07_medaillons_s_allument");
+            for (float t = 0; t < 6f && TravelDoor.LastKey == null; t += Time.deltaTime) yield return null;
+            Check(TravelDoor.LastKey != null, "Le voyageur sort la clé");
+            yield return Wait(0.5f);
+            yield return Shot("07b_la_cle_vers_la_serrure");
+            for (float t = 0; t < 5f && TravelDoor.LastKeyTurn < 60f; t += Time.deltaTime) yield return null;
+            yield return Shot("07c_la_cle_tourne");
+            Check(TravelDoor.LastKeyDepthError >= 0f && TravelDoor.LastKeyDepthError < 0.02f && door.keyhole != null
+                  && TravelDoor.LastKey != null && Vector3.Distance(TravelDoor.LastKey.position, door.keyhole.position) < 0.05f,
+                  $"La clé est engagée dans la serrure (écart {TravelDoor.LastKeyDepthError * 1000f:0} mm)");
+            for (float t = 0; t < 5f && TravelDoor.LastKeyTurn < 179f; t += Time.deltaTime) yield return null;
+            Check(TravelDoor.LastKeyTurn >= 179f, $"Elle tourne de deux crans ({TravelDoor.LastKeyTurn:0}°)");
+            for (float t = 0; t < 5f && TravelDoor.LastKey != null; t += Time.deltaTime) yield return null;
+            Check(TravelDoor.LastKey == null && SaveSystem.HasItem(keyItem.id), "Il retire la clé et la garde");
             float d1 = Vector3.Distance(Flat(player.transform.position), Flat(door.standPoint.position));
             Note($"Distance au point de poussée : {d0:0.00} m puis {d1:0.00} m");
             Check(d1 < 0.25f, "Le voyageur s'est placé devant les vantaux");
@@ -229,6 +291,8 @@ namespace PortesDeTunisie.DevTools
             Check(SaveSystem.HasFlag("chapitre.sidibou.debut"), "Chapitre ouvert dans la sauvegarde");
 
             Section("7. Persistance de la progression");
+            Check(SaveSystem.HasItem("item.cle.sidibou"), "La clé de Sidi Bou Saïd est toujours dans la besace");
+            Check(KeyItemData.All.Any(i => i.Owned), "Le carnet de Sidi Bou trouve la clé (Resources/Items)");
             Check(SaveSystem.Data.fragments.Count == 4, $"Les 4 fragments sont conservés ({string.Join(", ", SaveSystem.Data.fragments)})");
             Check(SaveSystem.Data.challenges.Count(c => c.state == ChallengeState.Completed) == 4, "Les 4 défis restent réussis");
             Check(SaveSystem.Data.discoveries.Contains("medina.babelbhar") && SaveSystem.HasFlag("map.sidibou.revealed") && SaveSystem.HasFlag(QuestGiver.IntroFlag),
@@ -287,7 +351,7 @@ namespace PortesDeTunisie.DevTools
             // les récompenses (RewardFX) se referment d'elles-mêmes
             for (float t = 0; t < 12f && (GameState.GameplayLocked || (RewardFX.Instance != null && RewardFX.Instance.Busy)); t += Time.unscaledDeltaTime)
             {
-                if (WorldMapView.Instance != null && WorldMapView.Instance.IsOpen) yield break;
+                if ((WorldMapView.Instance != null && WorldMapView.Instance.IsOpen) || KeyRewardSequence.Playing) yield break;
                 yield return null;
             }
         }

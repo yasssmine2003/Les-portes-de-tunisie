@@ -38,6 +38,14 @@ namespace PortesDeTunisie
         [Tooltip("Entrée du carnet écrite au franchissement.")]
         public DiscoveryData discovery;
 
+        [Header("La clé")]
+        [Tooltip("Objet précieux qui ouvre la porte (la clé de Sidi Bou Saïd). Sans lui, la porte reste close.")]
+        public KeyItemData requiredKey;
+        [Tooltip("Entrée de la serrure : +Z (avant) entre dans la porte. Enfant du vantail qui porte la serrure.")]
+        public Transform keyhole;
+        [Tooltip("Gros plan sur la serrure pendant que la clé tourne.")]
+        public CinemachineCamera camKey;
+
         [Header("Textes")]
         public string promptLocked = "Examiner la Porte de la Mer";
         public string promptOpen = "Ouvrir Bab el Bhar";
@@ -67,7 +75,7 @@ namespace PortesDeTunisie
 
         [Header("Sons")]
         public AudioSource source;
-        public AudioClip latch, creak, thud, rattle, swell, chime;
+        public AudioClip latch, creak, thud, rattle, swell, chime, keyTurn;
 
         public static bool Busy { get; private set; }
         /// <summary>Nombre d'ouvertures jouées depuis le lancement (tests automatiques).</summary>
@@ -83,9 +91,15 @@ namespace PortesDeTunisie
         // ---------------------------------------------------------------- état
         ChallengeManager CM => ChallengeManager.Instance;
         bool HasFragment(string id) => !string.IsNullOrEmpty(id) && SaveSystem.Data.fragments.Contains(id);
-        public bool IsUnlocked => medallions.Count > 0 ? medallions.All(m => HasFragment(m.fragmentId)) : CM != null && CM.AllFragmentsCollected;
+        bool AllMotifs => medallions.Count > 0 ? medallions.All(m => HasFragment(m.fragmentId)) : CM != null && CM.AllFragmentsCollected;
+        /// <summary>La porte s'ouvre avec la clé de Sidi Bou Saïd (gagnée en réunissant les quatre motifs).</summary>
+        public bool IsUnlocked => requiredKey != null ? requiredKey.Owned : AllMotifs;
+        /// <summary>La clé tenue par le voyageur pendant la dernière ouverture, et son angle dans la serrure (tests).</summary>
+        public static Transform LastKey { get; private set; }
+        public static float LastKeyTurn { get; private set; }
+        public static float LastKeyDepthError { get; private set; } = -1f;
 
-        public override string PromptText => IsUnlocked ? promptOpen : promptLocked;
+        public override string PromptText => IsUnlocked ? (requiredKey != null ? "Ouvrir Bab el Bhar avec la clé" : promptOpen) : promptLocked;
         public override bool CanInteract(PlayerInteractor interactor) => base.CanInteract(interactor) && !_busy && !Busy && !SceneLoader.Loading
                                                                           && (CM == null || CM.Active == null);
 
@@ -130,6 +144,8 @@ namespace PortesDeTunisie
         void Update()
         {
             // la porte prête à s'ouvrir respire doucement : les clous des médaillons s'allument et s'éteignent
+            // le filet de lumière suit l'état de la porte (la clé peut arriver sans nouveau fragment)
+            if (underDoorGlow != null && underDoorGlow.enabled != IsUnlocked) RefreshMedallions();
             if (_busy || medallionRenderers == null) return;
             float k = IsUnlocked ? 0.18f + 0.14f * Mathf.Sin(Time.time * 1.6f) : 0f;
             SetGlow(medallionRenderers, new Color(1f, 0.72f, 0.36f) * k);
@@ -160,11 +176,13 @@ namespace PortesDeTunisie
                     if (c.fragment != null && !HasFragment(c.fragment.id)) missing.Add($"{c.fragment.nameFr.ToLowerInvariant()} ({c.hostName})");
             int total = medallions.Count > 0 ? medallions.Count : (cm != null ? cm.RegionFragments.Count() : 4);
             int owned = medallions.Count > 0 ? medallions.Count(m => HasFragment(m.fragmentId)) : total - missing.Count;
+            if (requiredKey != null && owned == total && !requiredKey.Owned)
+                return "Les quatre médaillons sont garnis, mais la serrure de fer reste fermée : il faut la clé de Sidi Bou Saïd.";
             if (!SaveSystem.HasFlag(QuestGiver.IntroFlag) && owned == 0)
                 return "La Porte de la Mer est close. Quatre médaillons de clous, vides, attendent leurs motifs. Le Bey, à l'entrée de la médina, sait sans doute ce qu'ils attendent.";
             if (missing.Count == 0) return $"La Porte de la Mer est close : {total - owned} médaillon{(total - owned > 1 ? "s" : "")} encore vide{(total - owned > 1 ? "s" : "")}.";
             string list = missing.Count == 1 ? missing[0] : string.Join(", ", missing.Take(missing.Count - 1)) + " et " + missing[^1];
-            return $"La Porte de la Mer reste close : {owned} médaillon{(owned > 1 ? "s" : "")} sur {total}. Il manque encore {(missing.Count > 1 ? "les motifs" : "le motif")} : {list}.";
+            return $"La Porte de la Mer reste close : {owned} médaillon{(owned > 1 ? "s" : "")} sur {total}. Il manque encore {(missing.Count > 1 ? "les motifs" : "le motif")} : {list}. La clé de Sidi Bou Saïd ne viendra qu'avec les quatre.";
         }
 
         IEnumerator Refuse(PlayerInteractor interactor)
@@ -216,10 +234,13 @@ namespace PortesDeTunisie
                 for (float t = 0; t < 0.32f; t += Time.deltaTime) { SetGlow(medallionRenderers, new Color(1f, 0.72f, 0.36f) * Mathf.Lerp(0.2f, target, t / 0.32f)); yield return null; }
             }
 
-            // 3. il pose les mains sur les vantaux, le loquet claque, la porte résiste puis cède
+            // 3. la clé : il la sort, l'engage dans la serrure, la tourne (deux crans), la retire
+            if (requiredKey != null && requiredKey.prefab != null && keyhole != null) yield return UseKey(motor, anim);
+
+            // 4. il pose les mains sur les vantaux, la porte résiste puis cède
             if (anim != null) for (float t = 0; t < 0.45f; t += Time.deltaTime) { anim.pushPose = t / 0.45f; yield return null; }
             if (anim != null) anim.pushPose = 1f;
-            Play(latch, 1f);
+            if (requiredKey == null) Play(latch, 1f);
             for (float t = 0; t < 0.35f; t += Time.deltaTime) yield return null;
             Play(creak, 1f);
             Play(swell, 1f, 0.8f);
@@ -277,6 +298,104 @@ namespace PortesDeTunisie
             _busy = false; Busy = false;
         }
 
+        IEnumerator UseKey(PlayerMotor motor, PlayerProceduralAnimator anim)
+        {
+            // la main droite se lève vers la serrure ; la clé apparaît dans la main
+            Transform hand = null;
+            if (motor != null) hand = motor.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "ArmRight");
+            var key = Instantiate(requiredKey.prefab);
+            key.name = "Cle_SidiBou_EnMain";
+            var dir = CameraDirector.Instance;
+            if (dir != null && camKey != null) yield return CutTo(() => dir.PushOverride(camKey)); // plan d'insert : coupe franche
+            LastKey = key.transform; LastKeyTurn = 0f; LastKeyDepthError = -1f;
+            foreach (var r in key.GetComponentsInChildren<Renderer>()) r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            Vector3 HandPos() => hand != null ? hand.TransformPoint(new Vector3(0, -0.56f, 0.03f)) : keyhole.position - keyhole.forward * 0.4f;
+            // dans la serrure : la tige (+X du modèle) suit l'avant de la serrure, l'anneau reste vertical
+            Quaternion inLock = keyhole.rotation * Quaternion.Euler(0, -90f, 0);
+            Quaternion inHand = Quaternion.LookRotation(keyhole.forward, Vector3.up) * Quaternion.Euler(0, -90f, 0) * Quaternion.Euler(0, 0, -50f);
+            for (float t = 0; t < 0.5f; t += Time.deltaTime)
+            {
+                if (anim != null) anim.reachPose = t / 0.5f;
+                float u = Mathf.SmoothStep(0, 1, t / 0.5f);
+                key.transform.position = HandPos();
+                key.transform.rotation = Quaternion.Slerp(inHand, inLock, u * 0.5f);
+                key.transform.localScale = Vector3.one * Mathf.Lerp(0.3f, 1f, u);
+                yield return null;
+            }
+            if (anim != null) anim.reachPose = 1f;
+            // approche puis entrée dans la serrure
+            Vector3 front = keyhole.position - keyhole.forward * 0.15f, inside = keyhole.position - keyhole.forward * 0.012f;
+            Vector3 from = key.transform.position; Quaternion r0 = key.transform.rotation;
+            for (float t = 0; t < 0.45f; t += Time.deltaTime)
+            {
+                float u = Mathf.SmoothStep(0, 1, t / 0.45f);
+                key.transform.SetPositionAndRotation(Vector3.Lerp(from, front, u), Quaternion.Slerp(r0, inLock, u));
+                if (anim != null) anim.reachPose = Mathf.Lerp(1f, 0.72f, u); // la main tient l'anneau, un peu sous la serrure
+                yield return null;
+            }
+            Play(keyTurn, 1f, 0.9f);
+            for (float t = 0; t < 0.4f; t += Time.deltaTime)
+            {
+                key.transform.SetPositionAndRotation(Vector3.Lerp(front, inside, Mathf.SmoothStep(0, 1, t / 0.4f)), inLock);
+                yield return null;
+            }
+            key.transform.SetPositionAndRotation(inside, inLock);
+            LastKeyDepthError = Vector3.Distance(key.transform.position + key.transform.right * 0.012f, keyhole.position);
+            // deux crans : la serrure réagit, les vantaux tressaillent, les médaillons s'avivent
+            for (int cran = 0; cran < 2; cran++)
+            {
+                for (float t = 0; t < 0.32f; t += Time.deltaTime)
+                {
+                    LastKeyTurn = (cran + Mathf.SmoothStep(0, 1, t / 0.32f)) * 90f;
+                    key.transform.SetPositionAndRotation(inside, inLock * Quaternion.Euler(-LastKeyTurn, 0, 0));
+                    yield return null;
+                }
+                LastKeyTurn = (cran + 1) * 90f;
+                Play(latch, cran == 0 ? 1.08f : 0.92f);
+                SetGlow(medallionRenderers, new Color(1f, 0.72f, 0.36f) * (1.4f + cran));
+                for (float t = 0; t < 0.18f; t += Time.deltaTime)
+                {
+                    float j = Mathf.Sin(t / 0.18f * Mathf.PI) * 0.35f;
+                    if (leafLeft) leafLeft.localRotation = _restL * Quaternion.Euler(0, -j, 0);
+                    if (leafRight) leafRight.localRotation = _restR * Quaternion.Euler(0, j, 0);
+                    yield return null;
+                }
+            }
+            if (leafLeft) leafLeft.localRotation = _restL;
+            if (leafRight) leafRight.localRotation = _restR;
+            for (float t = 0; t < 0.25f; t += Time.deltaTime) yield return null;
+            // il retire la clé et la range dans sa besace
+            for (float t = 0; t < 0.35f; t += Time.deltaTime)
+            {
+                key.transform.position = Vector3.Lerp(inside, front, Mathf.SmoothStep(0, 1, t / 0.35f));
+                yield return null;
+            }
+            Vector3 p0 = key.transform.position;
+            for (float t = 0; t < 0.4f; t += Time.deltaTime)
+            {
+                float u = Mathf.SmoothStep(0, 1, t / 0.4f);
+                if (anim != null) anim.reachPose = 1f - u;
+                key.transform.position = Vector3.Lerp(p0, motor != null ? motor.transform.position + Vector3.up * 0.95f : p0, u);
+                key.transform.localScale = Vector3.one * Mathf.Lerp(1f, 0.2f, u);
+                yield return null;
+            }
+            if (anim != null) anim.reachPose = 0f;
+            Destroy(key);
+            if (dir != null && camKey != null) yield return CutTo(() => dir.PopOverride(camKey));
+        }
+
+        /// <summary>Change de caméra sans fondu (le temps d'un changement, le mélange par défaut du Brain passe en « Cut »).</summary>
+        static IEnumerator CutTo(System.Action change)
+        {
+            var brain = Camera.main != null ? Camera.main.GetComponent<CinemachineBrain>() : null;
+            if (brain == null) { change(); yield break; }
+            var old = brain.DefaultBlend;
+            brain.DefaultBlend = new CinemachineBlendDefinition(CinemachineBlendDefinition.Styles.Cut, 0f);
+            change();
+            yield return null; yield return null;
+            brain.DefaultBlend = old;
+        }
+
         static IEnumerator WalkTo(PlayerMotor motor, Vector3 target, float speed, float timeout)
         {
             for (float t = 0; t < timeout; t += Time.deltaTime)
@@ -318,6 +437,6 @@ namespace PortesDeTunisie
         }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void ResetStatics() { Busy = false; OpenCount = 0; LastLockedMessage = null; }
+        static void ResetStatics() { Busy = false; OpenCount = 0; LastLockedMessage = null; LastKey = null; LastKeyTurn = 0f; LastKeyDepthError = -1f; }
     }
 }

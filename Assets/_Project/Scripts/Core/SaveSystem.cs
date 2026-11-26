@@ -44,6 +44,7 @@ namespace PortesDeTunisie
         public List<string> flags = new();          // drapeaux narratifs
         public List<string> secrets = new();        // khamsas cachées et autres secrets
         public List<string> cinematicsSeen = new(); // cinématiques passables après un premier visionnage
+        public List<string> items = new();          // objets précieux (KeyItemData), ex. la clé de Sidi Bou Saïd
         public List<FogRecord> fog = new();
         public SettingsRecord settings = new();
     }
@@ -91,6 +92,7 @@ namespace PortesDeTunisie
             }
             _data ??= new SaveData();
             _data.settings ??= new SettingsRecord();
+            _data.items ??= new List<string>();
         }
 
         public static void Save()
@@ -119,6 +121,17 @@ namespace PortesDeTunisie
             var r = Data.challenges.Find(c => c.id == id);
             if (r == null) { r = new ChallengeRecord { id = id, state = ChallengeState.Locked }; Data.challenges.Add(r); }
             return r;
+        }
+
+        public static bool HasItem(string id) => !string.IsNullOrEmpty(id) && Data.items != null && Data.items.Contains(id);
+
+        /// <summary>Ajoute un objet précieux (sans doublon) et sauvegarde. Renvoie true s'il est nouveau.</summary>
+        public static bool AddItem(string id)
+        {
+            Data.items ??= new List<string>();
+            if (!AddUnique(Data.items, id)) return false;
+            Save();
+            return true;
         }
 
         public static bool HasFlag(string f) => !string.IsNullOrEmpty(f) && Data.flags.Contains(f);

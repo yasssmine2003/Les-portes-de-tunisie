@@ -73,6 +73,7 @@ namespace PortesDeTunisie.EditorTools
                     else if (part == "maps") ChallengeTestTools.StartMapPlaytest();
                     else if (part == "journey") ChallengeTestTools.StartJourneyPlaytest();
                     else if (part == "babcapture") log.AppendLine(BabElBharInstaller.CaptureQC());
+                    else if (part == "clecapture") log.AppendLine(BabElBharInstaller.CaptureKey());
                     else log.AppendLine($"Unknown command '{part}'");
                 }
                 log.Insert(0, $"OK '{cmd}' in {(DateTime.Now - t0).TotalSeconds:0.0}s\n");
