@@ -377,12 +377,14 @@ namespace PortesDeTunisie.SidiBou.EditorTools
             var fn = FacadeLibre("Ruelle_MaisonNord", new Vector3((XQ1 + XR1) / 2, YE, ZR1), Vector3.forward, XR1 - XQ1);
             float LN(float x) => x - (XQ1 + XR1) / 2;
             var pn = new PorteSB { Id = "Ruelle", Largeur = 0.92f, Naissance = 1.95f, Outre = 0.15f, Vantail = "M_SB_BleuVolet", Cadre = CadrePorte.Chaux, Motif = MotifClous.Maison, DeuxAnneaux = false, Tableau = 0.28f, RayonClou = 0.014f };
-            Batir(fn, "ruelle_n", new List<A.Ouverture> { pn.Ouverture(LN(23.0f)), A.OuvertureFenetre(A.TypeFenetre.Grille, LN(25.6f), 1.0f), A.OuvertureFenetre(A.TypeFenetre.Lucarne, LN(22.2f), 2.7f) },
+            // la petite boutique du marchand de bambalouni (comptoir sur la ruelle) remplace la fenêtre grillée
+            var baieBeignets = A.Ouverture.Arc(LN(25.05f), 0, 1.5f, 1.9f, 0.05f, 0.3f);
+            Batir(fn, "ruelle_n", new List<A.Ouverture> { pn.Ouverture(LN(23.0f)), baieBeignets, A.OuvertureFenetre(A.TypeFenetre.Lucarne, LN(22.2f), 2.7f) },
                 new OptionsMur { H = 4.2f, prof = ZT1 - ZR1, chaux = "M_SB_ChauxChaude", angleD = true, gargouilles = new[] { LN(24.4f) } });
             var pg = PortesSB.Construire(fn.t, pn); pg.transform.localPosition = new Vector3(LN(23.0f), 0, 0);
-            Fen(fn, A.TypeFenetre.Grille, LN(25.6f), 1.0f, "ruelle_n_g");
             Fen(fn, A.TypeFenetre.Lucarne, LN(22.2f), 2.7f, "ruelle_n_l");
-            P.Poser(ObjetsSB.LanterneMurale(), fn.t, new Vector3(LN(24.3f), 2.5f, 0), null, 1f, "Lanterne_Ruelle");
+            P.Poser(ObjetsSB.LanterneMurale(), fn.t, new Vector3(LN(23.85f), 2.5f, 0), null, 1f, "Lanterne_Ruelle");
+            BoutiqueBambalouni(fn, baieBeignets);
             // la poutre fleurie au débouché de la ruelle : elle cadre la première grande vue
             var poutre = new GeoSB(1);
             poutre.Barre(0, new Vector3(26.2f, YE + 2.75f, ZR0 - 0.1f), new Vector3(26.2f, YE + 2.75f, ZR1 + 0.05f), 0.07f, 7);
@@ -675,6 +677,8 @@ namespace PortesDeTunisie.SidiBou.EditorTools
             Interaction("Cote", dCote, "Observer la crique", new Vector3(32.6f, YE, ZT0 + 0.9f), new Vector3(32.6f, YE + 1.2f, ZT0 - 0.1f),
                 new Vector3(32.0f, YE + 1.8f, ZT0 + 1.6f), new Vector3(125f, -72f, -48f), 50f, 2.0f, 110f);
 
+            VendeursGameplay(cams, journal);
+
             // ---- zones de caméra
             var zones = cams.Find("Zones");
             Zone(zones, "Placette", new Vector3((XQ0 + XQ1) / 2, YD + 2f, (44.6f + ZQ1) / 2), new Vector3(XQ1 - XQ0, 5f, ZQ1 - 44.6f), 2, new Vector3(20.9f, YD + 3.3f, 51.0f), new Vector3(15.6f, YD + 1.4f, 50.5f), 58f);
@@ -703,12 +707,14 @@ namespace PortesDeTunisie.SidiBou.EditorTools
             {
                 ("Etape_20_SousLaMaisonDuManar", new Vector3(15.0f, YD, 46.0f)),
                 ("Etape_21_LaPlacette", new Vector3(16.9f, YD, 49.8f)),
+                ("Etape_21b_Interaction_Mechmoum", Reperes["Achat_Mechmoum"].position),
                 ("Etape_22_HautDesMarchesDuCafe", new Vector3(17.0f, YE, 53.9f)),
                 ("Etape_23_DansLeCafe", new Vector3(17.0f, YE, 59.6f)),
                 ("Etape_24_Interaction_Cafetier", new Vector3(18.75f, YE, 58.9f)),
                 ("Etape_25_Interaction_The", new Vector3(16.3f, YE, 61.35f)),
                 ("Etape_26_TerrasseDuCafe", new Vector3(18.4f, YE, 55.3f)),
                 ("Etape_27_LaRuellePanoramique", new Vector3(24.3f, YE, 55.1f)),
+                ("Etape_27b_Interaction_Bambalouni", Reperes["Achat_Bambalouni"].position),
                 ("Etape_28_LaTerrassePanoramique", new Vector3(31.2f, YE, 53.0f)),
                 ("Etape_29_Interaction_Pecheur", pe + new Vector3(-1.25f, 0, 0.5f)),
                 ("Etape_30_Interaction_Cote", new Vector3(32.6f, YE, ZT0 + 0.9f)),

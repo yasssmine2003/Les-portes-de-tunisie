@@ -19,6 +19,10 @@ namespace PortesDeTunisie
         [Range(0, 1)] public float pushPose;
         [Tooltip("Main posée sur un heurtoir ou une poignée (0..1) : bras droit levé seul.")]
         [Range(0, 1)] public float reachPose;
+        [Tooltip("Main droite portée à la bouche (goûter) (0..1).")]
+        [Range(0, 1)] public float mouthPose;
+        [Tooltip("Main droite portée derrière l'oreille droite (y glisser une fleur) (0..1).")]
+        [Range(0, 1)] public float earPose;
 
         float _phase, _speedSmoothed;
         Vector3 _bodyRest, _footLRest, _footRRest;
@@ -57,6 +61,10 @@ namespace PortesDeTunisie
             if (armLeft && push > 0.001f) armLeft.localRotation = Quaternion.Slerp(armLeft.localRotation, _armLRest * Quaternion.Euler(-78f, 0, -10f), push);
             if (armRight && reach > 0.001f) armRight.localRotation = Quaternion.Slerp(armRight.localRotation, _armRRest * Quaternion.Euler(-78f, 0, 10f), reach);
             if (body && push > 0.001f) body.localPosition += Vector3.forward * 0.035f * push;
+            float mouth = Mathf.SmoothStep(0, 1, mouthPose), ear = Mathf.SmoothStep(0, 1, earPose);
+            if (armRight && mouth > 0.001f) armRight.localRotation = Quaternion.Slerp(armRight.localRotation, _armRRest * Quaternion.Euler(-128f, 0, 32f), mouth);
+            if (armRight && ear > 0.001f) armRight.localRotation = Quaternion.Slerp(armRight.localRotation, _armRRest * Quaternion.Euler(-150f, 0, -8f), ear);
+            if (head && ear > 0.001f) head.localRotation = Quaternion.Slerp(head.localRotation, _headRest * Quaternion.Euler(0, 0, -10f), ear);
             float stride = 0.14f * moving;
             if (footLeft) footLeft.localPosition = _footLRest + new Vector3(0, Mathf.Max(0, Mathf.Cos(_phase)) * 0.03f * moving, -step * stride);
             if (footRight) footRight.localPosition = _footRRest + new Vector3(0, Mathf.Max(0, -Mathf.Cos(_phase)) * 0.03f * moving, step * stride);

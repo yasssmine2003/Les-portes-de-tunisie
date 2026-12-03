@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23da147239d46914eb0240501cf650c4, type: 3}
+  m_Name: DISC_SB_Mechmoum
+  m_EditorClassIdentifier: Assembly-CSharp::PortesDeTunisie.DiscoveryData
+  id: sidibou.mechmoum
+  title: Le mechmoum
+  category: Tradition
+  region: "Sidi Bou Sa\xEFd"
+  inscription: 
+  inscriptionIsFictional: 0
+  narrative: "Am H\xE9di choisit un bouquet sur son plateau et le fait tourner sous ton nez : \xAB Mechmoum, ya sidi ! Cueilli ce matin, avant le soleil. Le jasmin, on le cueille en boutons : il s'ouvrira ce soir et sentira toute la nuit. Mets-le derri\xE8re l'oreille, comme les hommes d'ici. Comme \xE7a, tout le village saura que tu es pass\xE9 par Sidi Bou Sa\xEFd. \xBB"
+  historicalNote: "Le mechmoum est un petit bouquet de jasmin : les boutons, cueillis au petit matin, sont piqu\xE9s un \xE0 un sur de fines tiges, puis serr\xE9s en un d\xF4me li\xE9 d'un fil. Ils s'ouvrent le soir et parfument la nuit. Les hommes le portent derri\xE8re l'oreille ; on l'offre, on le respire en marchant. D'apr\xE8s les historiens cit\xE9s par la presse tunisienne, le jasmin aurait \xE9t\xE9 apport\xE9 du Proche-Orient au XVIe si\xE8cle, et la tradition des marchands ambulants se transmet depuis des g\xE9n\xE9rations ; sa forme exacte au XVIIIe si\xE8cle n'est pas document\xE9e ici : ces vendeurs sont une reconstitution."

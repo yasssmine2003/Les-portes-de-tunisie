@@ -170,6 +170,24 @@ namespace PortesDeTunisie.SidiBou.EditorTools
             Opaque("M_SB_Robe_Causeur2", "T_Grain", Hex("#54684f"), 0.1f, 0, 3f, 0.5f);
             Opaque("M_SB_Robe_Visiteur", "T_Grain", Hex("#6a5a76"), 0.1f, 0, 3f, 0.5f);
             Opaque("M_SB_Enseigne_Cafe", "T_SB_Enseigne_Cafe", Color.white, 0.25f, 0, 1f, 1f, null);
+            // ---- marchands de rue : bambalouni et mechmoum
+            Opaque("M_SB_Pate", "T_Grain", Hex("#c98f45"), 0.45f, 0, 10f, 0.35f);                    // pâte frite (teinte de cuisson par bloc de propriétés)
+            Opaque("M_SB_PateCrue", "T_Grain", Hex("#eadbb5"), 0.3f, 0, 10f, 0.5f);                 // pâte levée dans la jatte
+            Opaque("M_SB_Sucre", "T_Grain", Hex("#f7f4ec"), 0.62f, 0, 14f, 1.2f);
+            Transparent("M_SB_Huile", new Color(0.62f, 0.41f, 0.09f, 0.48f), 0.98f);
+            Opaque("M_SB_FerPoele", "T_Hammered", Hex("#2b2826"), 0.42f, 0.75f, 2f, 0.6f);          // grande poêle de fer noirci
+            Opaque("M_SB_Farine", "T_Grain", Hex("#efe9dc"), 0.08f, 0, 6f, 0.4f);
+            Opaque("M_SB_ToileSac", "T_ReedMat", Hex("#b8a37f"), 0.1f, 0, 3f, 0.7f, null);         // sac de semoule en toile
+            Opaque("M_SB_PapierBleu", "T_Grain", Hex("#2c4f86"), 0.25f, 0, 4f, 0.3f);               // papier bleu du pain de sucre
+            Opaque("M_SB_Jasmin", "T_Grain", Hex("#fbfaf3"), 0.32f, 0, 12f, 0.3f);                  // fleurs ouvertes
+            Opaque("M_SB_BoutonJasmin", "T_Grain", Hex("#f2e4df"), 0.35f, 0, 12f, 0.3f);            // boutons encore fermés, rosés
+            Opaque("M_SB_TigeAlfa", "T_Grain", Hex("#9a9561"), 0.2f, 0, 8f, 0.4f);                   // tiges d'alfa séchées
+            Opaque("M_SB_Fil", null, Hex("#9b2a26"), 0.3f);                                          // fil qui serre le bouquet
+            Opaque("M_SB_Robe_Friturier", "T_Grain", Hex("#d8cfbd"), 0.12f, 0, 3f, 0.4f);           // chemise de coton écru
+            Opaque("M_SB_Tablier_Blanc", "T_Grain", Hex("#efe9dc"), 0.15f, 0, 3f, 0.4f);
+            Opaque("M_SB_Robe_Jasmin", "T_Grain", Hex("#6a5c4a"), 0.1f, 0, 3f, 0.5f);              // jebba brune du vendeur de jasmin
+            Opaque("M_SB_Robe_Jasmin2", "T_Grain", Hex("#4e5d6b"), 0.1f, 0, 3f, 0.5f);
+            Opaque("M_SB_Robe_Client", "T_Grain", Hex("#84553c"), 0.1f, 0, 3f, 0.5f);
             // ---- lointain : la mer et la côte du golfe
             var mer = Opaque("M_SB_Mer", "T_SB_Houle", Hex("#1d6189"), 0.94f, 0, 1f / 8f, 0.7f);
             Opaque("M_SB_CoteLointaine", null, Hex("#8d9aa6"), 0.05f);

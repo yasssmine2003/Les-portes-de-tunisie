@@ -478,6 +478,13 @@ namespace PortesDeTunisie.SidiBou.EditorTools
             float LE(float z) => zc - z;
             Batir(fe, "esc_est", new List<A.Ouverture> { A.OuvertureFenetre(A.TypeFenetre.Petite, LE(33.0f), 2.1f), A.OuvertureFenetre(A.TypeFenetre.Lucarne, LE(37.6f), 2.75f) },
                 new OptionsMur { H = 3.7f, prof = XM1 - XS1, chaux = "M_SB_ChauxChaude", soubassement = false, angleD = true, y0 = YFond - YC, dos = true, bandeau = 3.25f });
+            // Garde-corps invisible au-dessus du toit de la maison basse : son toit est presque au niveau du haut de l'escalier
+            // et de la terrasse du Manar (10 cm), l'acrotère n'est qu'un décor ; sans lui on montait sur le toit et l'on tombait
+            // dans le vide à son extrémité est (constaté par le banc d'essai du déplacement).
+            var garde = new GameObject("Garde_ToitEst_Invisible");
+            garde.transform.SetParent(t, false);
+            garde.transform.position = new Vector3((XS1 + XM1) / 2, YC + 3.7f + 0.6f, (ZS0 + ZS1) / 2);
+            garde.AddComponent<BoxCollider>().size = new Vector3(XM1 - XS1, 1.2f, ZS1 - ZS0);
             Fen(fe, A.TypeFenetre.Petite, LE(33.0f), 2.1f, "esc_e_p");
             Fen(fe, A.TypeFenetre.Lucarne, LE(37.6f), 2.75f, "esc_e_l");
             // pots sur l'acrotère, bougainvillier qui déborde : ils encadrent les premiers éclats de mer

@@ -12,6 +12,7 @@ namespace PortesDeTunisie.SidiBou
         public float vitesse = 0.85f, pause = 3f;
         public Transform corps, tete, brasGauche, brasDroit, piedGauche, piedDroit;
         public AudioClip[] pas;
+        [Tooltip("Arrêté sur place (un achat, une conversation) : il ne marche plus, ne regarde plus autour.")] public bool enPause;
         AudioSource _son;
         int _i, _sens = 1; float _attente; float _phase;
         Quaternion _bg, _bd; Vector3 _pg, _pd, _c;
@@ -27,6 +28,7 @@ namespace PortesDeTunisie.SidiBou
         void Update()
         {
             if (points == null || points.Length < 2) return;
+            if (enPause) { Poser(0f); return; }
             if (_attente > 0)
             {
                 _attente -= Time.deltaTime; Poser(0f);

@@ -42,6 +42,93 @@ namespace PortesDeTunisie.SidiBou.EditorTools
             for (int i = 0; i < 3; i++) Ecrire($"SB_Pas_{i}", Pas(rng));
         }
 
+        /// <summary>Sons des marchands de rue : la friture des bambalouni, l'anneau qui tombe dans l'huile, le sucre, les piécettes.</summary>
+        public static void GenererVendeurs()
+        {
+            var rng = new System.Random(123);
+            Ecrire("SB_Friture", Friture(rng, 9f));
+            for (int i = 0; i < 3; i++) Ecrire($"SB_Plouf_{i}", Plouf(rng));
+            for (int i = 0; i < 2; i++) Ecrire($"SB_Sucre_{i}", Sucre(rng));
+            for (int i = 0; i < 2; i++) Ecrire($"SB_Piecettes_{i}", Piecettes(rng));
+        }
+
+        /// <summary>Huile chaude : souffle aigu continu, semé de crépitements serrés (petites bulles qui éclatent).</summary>
+        static float[] Friture(System.Random rng, float duree)
+        {
+            int n = (int)(duree * F); var s = new float[n];
+            float hp = 0, prev = 0, lp = 0;
+            for (int i = 0; i < n; i++)
+            {
+                float b = (float)rng.NextDouble() * 2 - 1;
+                hp = 0.92f * (hp + b - prev); prev = b;                 // passe-haut : le chuintement
+                lp += (hp - lp) * 0.55f;
+                s[i] = lp * 0.18f;
+            }
+            // crépitements : clics brefs filtrés, en grappes
+            for (int k = 0; k < (int)(duree * 190); k++)
+            {
+                int a = rng.Next(n - 400); float g = 0.15f + (float)rng.NextDouble() * 0.6f;
+                int len = 40 + rng.Next(160); float f = 2500f + (float)rng.NextDouble() * 5000f;
+                for (int i = 0; i < len; i++) { float t = i / (float)F; s[a + i] += Mathf.Sin(2 * Mathf.PI * f * t) * Mathf.Exp(-i / (len * 0.25f)) * g * ((float)rng.NextDouble() * 0.6f + 0.4f); }
+            }
+            return Boucler(s, F / 2);
+        }
+
+        /// <summary>La pâte glisse dans l'huile : une bouffée de crépitements qui enfle d'un coup puis retombe.</summary>
+        static float[] Plouf(System.Random rng)
+        {
+            float duree = 1.4f; int n = (int)(duree * F); var s = new float[n];
+            float hp = 0, prev = 0;
+            for (int i = 0; i < n; i++)
+            {
+                float t = i / (float)F, env = Mathf.Min(1f, t * 40f) * Mathf.Exp(-t * 2.6f);
+                float b = (float)rng.NextDouble() * 2 - 1; hp = 0.9f * (hp + b - prev); prev = b;
+                s[i] = hp * env * 0.5f;
+            }
+            for (int k = 0; k < 320; k++)
+            {
+                float tt = (float)(rng.NextDouble() * rng.NextDouble()) * (duree - 0.05f);
+                int a = (int)(tt * F), len = 30 + rng.Next(120); float f = 2000f + (float)rng.NextDouble() * 6000f, g = Mathf.Exp(-tt * 2.2f) * 0.7f;
+                for (int i = 0; i < len && a + i < n; i++) s[a + i] += Mathf.Sin(2 * Mathf.PI * f * i / F) * Mathf.Exp(-i / (len * 0.25f)) * g;
+            }
+            return s;
+        }
+
+        /// <summary>Le beignet roulé dans le sucre : un froissement granuleux, court.</summary>
+        static float[] Sucre(System.Random rng)
+        {
+            float duree = 0.8f; int n = (int)(duree * F); var s = new float[n];
+            float bp = 0, bp2 = 0;
+            for (int i = 0; i < n; i++)
+            {
+                float t = i / (float)F;
+                float env = Mathf.Sin(Mathf.PI * t / duree) * (0.6f + 0.4f * Mathf.Abs(Mathf.Sin(t * 22f)));
+                float grain = rng.NextDouble() < 0.08 ? ((float)rng.NextDouble() * 2 - 1) : 0f;
+                bp += (grain - bp) * 0.5f; bp2 += (bp - bp2) * 0.3f;
+                s[i] = (bp - bp2) * env;
+            }
+            return s;
+        }
+
+        /// <summary>Trois ou quatre piécettes de cuivre posées dans une paume : petits tintements sourds.</summary>
+        static float[] Piecettes(System.Random rng)
+        {
+            float duree = 0.9f; int n = (int)(duree * F); var s = new float[n];
+            int coups = 3 + rng.Next(2); float t = 0.02f;
+            for (int c = 0; c < coups; c++)
+            {
+                float f = 2300f + (float)rng.NextDouble() * 1800f; int a = (int)(t * F);
+                for (int i = 0; a + i < n; i++)
+                {
+                    float u = i / (float)F;
+                    s[a + i] += (Mathf.Sin(2 * Mathf.PI * f * u) * 0.5f + Mathf.Sin(2 * Mathf.PI * f * 2.7f * u) * 0.25f) * Mathf.Exp(-u * 28f) * (1f - c * 0.15f)
+                              + ((float)rng.NextDouble() * 2 - 1) * Mathf.Exp(-u * 900f) * 0.3f;
+                }
+                t += 0.07f + (float)rng.NextDouble() * 0.12f;
+            }
+            return s;
+        }
+
         /// <summary>Conversations lointaines : syllabes (bruit filtré par des formants qui changent), trois voix, jamais intelligibles.</summary>
         static float[] Murmures(System.Random rng, float duree)
         {

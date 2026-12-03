@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23da147239d46914eb0240501cf650c4, type: 3}
+  m_Name: DISC_SB_Bambalouni
+  m_EditorClassIdentifier: Assembly-CSharp::PortesDeTunisie.DiscoveryData
+  id: sidibou.bambalouni
+  title: Le bambalouni
+  category: Tradition
+  region: "Sidi Bou Sa\xEFd"
+  inscription: 
+  inscriptionIsFictional: 0
+  narrative: "Am B\xE9chir sort l'anneau de l'huile au bout de sa baguette, le roule dans le sucre et te le tend dans un bout de papier : \xAB Sokhn, sokhn ! Fais attention, ya wlidi, il sort de la po\xEAle. \xC7a se mange comme \xE7a, en marchant, les doigts pleins de sucre. Bsahtek ! Celui qui repart de Sidi Bou Sa\xEFd sans sucre sur les doigts, c'est qu'il n'est jamais venu. \xBB"
+  historicalNote: "Le bambalouni est un beignet en anneau : une p\xE2te lev\xE9e, souple, que l'on \xE9tire \xE0 la main, que l'on frit dans l'huile puis que l'on roule dans le sucre, et qui se mange chaud, dans la rue. Ses marchands font aujourd'hui partie du paysage de Sidi Bou Sa\xEFd, qui en a fait l'une de ses sp\xE9cialit\xE9s. Les beignets frits sont anciens dans tout le Maghreb, mais l'origine et l'\xE2ge exacts du nom \xAB bambalouni \xBB ne sont pas \xE9tablis ici (on le rapproche souvent de l'italien bombolone) : cette boutique du XVIIIe si\xE8cle est une reconstitution plausible, non un fait document\xE9. Le sucre s'achetait alors en pains coniques envelopp\xE9s de papier bleu, comme ceux de l'\xE9tag\xE8re."

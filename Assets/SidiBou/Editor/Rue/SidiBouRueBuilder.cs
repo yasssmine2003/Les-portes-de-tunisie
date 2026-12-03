@@ -70,6 +70,7 @@ namespace PortesDeTunisie.SidiBou.EditorTools
                 }
                 if (regenererTextures || AudioSB.Charger("SB_Ambiance_Vent") == null) AudioSB.ToutGenerer();
                 else if (AudioSB.Charger("SB_Ambiance_Cafe") == null) { AudioSB.GenererCafeEtLarge(); AssetDatabase.Refresh(); }
+                if (regenererTextures || AudioSB.Charger("SB_Friture") == null) { AudioSB.GenererVendeurs(); AssetDatabase.Refresh(); }
                 if (TexturesSB.Charger("T_SB_Enseigne_Cafe") == null) TexturesSB.Enseigne("T_SB_Enseigne_Cafe", 2);
                 EditorUtility.DisplayProgressBar("Sidi Bou Saïd", "Matériaux…", 0.15f);
                 M.ToutCreer();
@@ -103,6 +104,7 @@ namespace PortesDeTunisie.SidiBou.EditorTools
                 LeCafe();
                 RuellePanoramique();
                 TerrassePanoramique();
+                VendeursDeJasmin();
                 Panorama();
                 EditorUtility.DisplayProgressBar("Sidi Bou Saïd", "Lointain : toits, golfe, cap Bon…", 0.6f);
                 Lointain();

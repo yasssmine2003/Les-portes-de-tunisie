@@ -130,6 +130,9 @@ namespace PortesDeTunisie.SidiBou.DevTools
         IEnumerator Interagir(Transform etape, Resultat r)
         {
             var d = FindObjectsByType<DiscoveryInteractable>().OrderBy(x => Vector3.Distance(x.InteractionPosition, _joueur.position)).FirstOrDefault();
+            var achat = FindObjectsByType<AchatAuVendeur>().OrderBy(x => Vector3.Distance(x.InteractionPosition, _joueur.position)).FirstOrDefault();
+            if (achat != null && (d == null || Vector3.Distance(achat.InteractionPosition, _joueur.position) < Vector3.Distance(d.InteractionPosition, _joueur.position)))
+            { yield return Acheter(etape, achat, r); yield break; }
             if (d == null) { r.ok = false; r.note += " aucune découverte"; yield break; }
             float t = 0;
             while (t < 1.2f) { _motor.FaceTowards(d.PromptPosition); t += Time.deltaTime; yield return null; }
@@ -142,6 +145,43 @@ namespace PortesDeTunisie.SidiBou.DevTools
             bool notee = DiscoveryJournal.Instance != null && DiscoveryJournal.Instance.Has(d.discovery);
             r.ok = r.ok && notee;
             r.note += $" interaction « {d.discovery?.title} » : invite {(proposee ? "affichée" : "NON affichée")}, journal {(notee ? "OK" : "ÉCHEC")}";
+        }
+
+        /// <summary>
+        /// Achat réel à un marchand : invite proposée, piécettes, service, geste du voyageur (goûter / oreille) capturé en cours,
+        /// carte du carnet capturée puis refermée ; on vérifie le journal et, pour le mechmoum, la fleur derrière l'oreille.
+        /// </summary>
+        IEnumerator Acheter(Transform etape, AchatAuVendeur a, Resultat r)
+        {
+            float t = 0;
+            while (t < 1.2f) { _motor.FaceTowards(a.PromptPosition); t += Time.deltaTime; yield return null; }
+            bool proposee = _interactor != null && _interactor.Focus == a;
+            a.Interact(_interactor);
+            string nom = "Jeu_" + etape.name.Replace("Etape_", "");
+            yield return new WaitForSecondsRealtime(a.sorte == AchatAuVendeur.Sorte.Bambalouni ? 3.2f : 2.2f);
+            yield return Capturer(nom + "_Service");
+            float att = 0;
+            bool gesteCapture = false;
+            while ((InscriptionView.Instance == null || !InscriptionView.Instance.IsOpen) && att < 16f)
+            {
+                if (!gesteCapture && att > (a.sorte == AchatAuVendeur.Sorte.Bambalouni ? 2.4f : 1.2f)) { gesteCapture = true; yield return Capturer(nom + "_Geste"); }
+                att += Time.unscaledDeltaTime; yield return null;
+            }
+            bool carte = InscriptionView.Instance != null && InscriptionView.Instance.IsOpen;
+            yield return new WaitForSecondsRealtime(1.2f);
+            yield return Capturer(nom + "_Carte");
+            if (InscriptionView.Instance != null) InscriptionView.Instance.Close();
+            yield return new WaitForSecondsRealtime(1.5f);
+            bool notee = DiscoveryJournal.Instance != null && DiscoveryJournal.Instance.Has(a.discovery);
+            bool oreille = true;
+            if (a.sorte == AchatAuVendeur.Sorte.Mechmoum)
+            {
+                var tete = AchatAuVendeur.Tete(_motor);
+                oreille = tete != null && tete.Find("Mechmoum_Oreille") != null && SaveSystem.HasFlag(AchatAuVendeur.DrapeauMechmoum);
+            }
+            r.ok = r.ok && notee && carte && oreille;
+            r.note += $" achat « {a.discovery?.title} » : invite {(proposee ? "affichée" : "NON affichée")}, carte {(carte ? "ouverte" : "ABSENTE")}, journal {(notee ? "OK" : "ÉCHEC")}"
+                    + (a.sorte == AchatAuVendeur.Sorte.Mechmoum ? $", mechmoum à l'oreille {(oreille ? "OK" : "ÉCHEC")}" : "");
         }
 
         IEnumerator Marcher(Vector3 cible, Resultat r)
