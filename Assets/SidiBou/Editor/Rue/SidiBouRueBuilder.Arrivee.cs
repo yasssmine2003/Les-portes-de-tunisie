@@ -92,7 +92,66 @@ namespace PortesDeTunisie.SidiBou.EditorTools
             l.type = LightType.Point; l.color = new Color(1f, 0.93f, 0.8f); l.range = 7f; l.intensity = 0f; l.shadows = LightShadows.None; l.enabled = false;
             // le fond du passage arrête le voyageur (les vantaux, eux, ont leurs propres collisions)
             Bloqueur("Fond_Passage_Collision", p, new Vector3(0, 1.5f, z1 + 0.1f), new Vector3(hw * 2, 3f, 0.3f));
+            // ---- le signe de Tunis : un panneau de carreaux de Qallaline (la faïence des ateliers de la médina) dans un cadre de pierre,
+            //      scellé à côté de la porte : la porte des gens qui montent de Tunis
+            var pq = new GeoSB(2);
+            // une bande verticale de deux carreaux (30 × 60 cm) : la place entre la baie et le mur de la ruelle est étroite
+            const float xq = LargeurBaieSud / 2f + 0.45f, yq = 1.75f, lq = 0.3f, hq = 0.6f;
+            pq.Bloc(0, new Vector3(xq, yq, -0.012f), new Vector3(lq, hq, 0.024f), 0f, Quaternion.identity);
+            foreach (var (cx, cy, lx, ly) in new[] { (0f, hq / 2 + 0.035f, lq + 0.14f, 0.07f), (0f, -hq / 2 - 0.035f, lq + 0.14f, 0.07f), (lq / 2 + 0.035f, 0f, 0.07f, hq), (-lq / 2 - 0.035f, 0f, 0.07f, hq) })
+                pq.Bloc(1, new Vector3(xq + cx, yq + cy, -0.025f), new Vector3(lx, ly, 0.05f), 0.01f, Quaternion.identity);
+            var panneau = pq.VersObjet("Panneau_Qallaline_VersTunis", t, "arrivee_qallaline", new[] { M.Get("M_Tile_Qallaline"), M.Get("M_SB_PierreTaille") });
+            Reperes["PanneauTunis"] = panneau.transform;
             Reperes["PorteArrivee"] = t;
+        }
+
+        /// <summary>Drapeau posé au premier retour vers la médina par la porte de Tunis.</summary>
+        public const string RetourMedinaFranchi = "porte.sidibou.retour.franchie";
+
+        /// <summary>
+        /// La porte par laquelle on est arrivé ramène à la médina : toujours ouverte au voyageur (pas de clé), même après la fin du
+        /// chapitre. Même cinématique que Bab el Bhar (il s'avance, pousse les vantaux, la lumière de la médina entre, il passe le seuil),
+        /// puis la médina est chargée sur le point d'arrivée « medina.retour », derrière Bab el Bhar.
+        /// </summary>
+        static void PorteDeRetourVersLaMedina(Transform porte, Transform cams, ArrivalPoint ap)
+        {
+            var journal = Object.FindAnyObjectByType<DiscoveryJournal>();
+            var dRetour = Decouverte("DISC_SB_PorteDeTunis", "sidibou.portedetunis", "La porte de Tunis", "Passage",
+                "", false,
+                "La petite porte bleue du bas de la rue, celle par laquelle tu es arrivé, reste entrouverte sur la lumière de la médina. À côté, quatre carreaux de Qallaline, la faïence des ateliers de Tunis, la désignent : c'est la porte des gens qui montent de la ville. Par elle, tu peux rentrer à Bab el Bhar quand tu le veux.",
+                "Les carreaux de Qallaline doivent leur nom au quartier des potiers de Tunis, près de Bab Souika, où on les fabriquait du XVIIe au XIXe siècle. Ils ornaient les maisons, les mosquées et les palais de toute la Régence.\n\nFiction de jeu : le passage direct entre cette porte et Bab el Bhar est imaginé pour l'aventure ; au XVIIIe siècle, on rejoignait Sidi Bou Saïd par la route de La Marsa ou par la mer.");
+            if (journal != null && !journal.catalogue.Contains(dRetour)) { journal.catalogue.Add(dRetour); EditorUtility.SetDirty(journal); }
+
+            Vector3 W(float x, float y, float z) => porte.TransformPoint(new Vector3(x, y, z));
+            var go = Groupe("PorteDeRetour_VersLaMedina", _jeu); go.position = W(0, 0, -0.9f);
+            var door = go.gameObject.AddComponent<TravelDoor>();
+            door.doorName = "la porte de Tunis";
+            door.alwaysOpen = true;
+            door.promptOpen = "Rentrer à la médina de Tunis";
+            door.destinationScene = "Medina_01_MainStreet";
+            door.arrivalId = "medina.retour";
+            door.crossedFlag = RetourMedinaFranchi;
+            door.phraseFr = "Retour à la médina de Tunis";
+            door.phraseAr = "العودة إلى مدينة تونس";
+            door.discovery = dRetour;
+            door.range = 2.0f; door.maxFacingAngle = 75f;
+            var anchor = Groupe("Invite", go); anchor.position = W(0, 2.05f, -0.3f);
+            door.promptAnchor = anchor;
+            door.leafLeft = ap.leafLeft; door.leafRight = ap.leafRight; door.openAngle = ap.openAngle;
+            door.medallions = new List<TravelDoor.Medallion>(); door.medallionRenderers = new Renderer[0];
+            var fwd = Quaternion.LookRotation(porte.forward); // vers le passage
+            door.standPoint = Groupe("PointDePoussee", go); door.standPoint.SetPositionAndRotation(W(0, 0, -0.35f), fwd);
+            door.crossPoint = Groupe("AuDelaDuSeuil", go); door.crossPoint.SetPositionAndRotation(W(0, 0, 2.3f), fwd);
+            door.camWide = CamFixe(cams, "CM_Retour_TroisQuarts", W(1.35f, 1.55f, -2.9f), W(-0.2f, 1.45f, 0.4f), 50f, 0);
+            door.camThreshold = CamFixe(cams, "CM_Retour_Seuil", W(-0.5f, 1.75f, -2.4f), W(0.1f, 1.3f, 3.0f), 46f, 0);
+            door.seaLight = ap.doorLight; door.seaLightIntensity = ap.doorLightIntensity;
+            door.seaGlow = ap.doorGlow; door.seaGlowColor = ap.doorGlowColor;
+            var src = go.gameObject.AddComponent<AudioSource>();
+            src.playOnAwake = false; src.spatialBlend = 0.8f; src.minDistance = 2.5f; src.maxDistance = 25f; src.rolloffMode = AudioRolloffMode.Linear;
+            door.source = src;
+            door.latch = AudioPortes.Load("DOOR_Loquet"); door.creak = AudioPortes.Load("DOOR_Grincement"); door.thud = AudioPortes.Load("DOOR_Choc");
+            door.swell = AudioPortes.Load("DOOR_Souffle");
+            Reperes["PorteDeRetour"] = go;
         }
 
         static void Anneau(GeoSB g, Vector3 p, float r)
@@ -145,6 +204,8 @@ namespace PortesDeTunisie.SidiBou.EditorTools
             ap.source = src;
             AudioPortes.Ensure();
             ap.creak = AudioPortes.Load("DOOR_Grincement_Court"); ap.thud = AudioPortes.Load("DOOR_Choc"); ap.ambienceSting = AudioSB.Charger("SB_Goeland_1");
+
+            PorteDeRetourVersLaMedina(porte, g, ap);
 
             // plans de contrôle qualité
             var qc = cams.Find("_QC");

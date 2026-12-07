@@ -104,6 +104,7 @@ namespace PortesDeTunisie.SidiBou.EditorTools
                 LeCafe();
                 RuellePanoramique();
                 TerrassePanoramique();
+                PorteDeLaCrique();
                 VendeursDeJasmin();
                 Panorama();
                 EditorUtility.DisplayProgressBar("Sidi Bou Saïd", "Lointain : toits, golfe, cap Bon…", 0.6f);
@@ -1045,6 +1046,7 @@ namespace PortesDeTunisie.SidiBou.EditorTools
             CourGameplay(cams, systemes);
             CafeGameplay(cams);
             ArriveeGameplay(cams);
+            PorteDeLaCriqueGameplay(cams);
         }
 
         static void Zone(Transform parent, string nom, Vector3 centre, Vector3 taille, int priorite, Vector3 posCam, Vector3 vise, float fov)

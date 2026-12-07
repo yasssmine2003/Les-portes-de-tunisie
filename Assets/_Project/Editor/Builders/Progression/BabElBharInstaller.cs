@@ -93,10 +93,45 @@ namespace PortesDeTunisie.EditorTools
             reward.transform.SetParent(runtime, false);
             reward.key = key;
             reward.appearClip = AudioPortes.Load("CLE_Apparition"); reward.chimeClip = AudioPortes.Load("DOOR_Tintement");
+            InstallReturnArrival(bab, runtime, gcams, door);
             Debug.Log($"[BabElBhar] Porte installée : {door.medallions.Count} médaillons, vers {DestinationScene}.");
         }
 
         // ---------------------------------------------------------------- captures de contrôle (vue Scène, sans mode Play)
+        /// <summary>Identifiant du point d'arrivée de la médina pour le voyageur qui revient de Sidi Bou Saïd.</summary>
+        public const string ReturnArrivalId = "medina.retour";
+
+        /// <summary>
+        /// Le retour de Sidi Bou Saïd : le voyageur ressort de Bab el Bhar, côté placette, tourné vers la médina ; les vantaux
+        /// se referment derrière lui. Pas de titre de chapitre (lieu déjà connu) : il garde la main aussitôt.
+        /// </summary>
+        static void InstallReturnArrival(Transform bab, Transform runtime, Transform gcams, TravelDoor door)
+        {
+            Vector3 W(float x, float y, float z) => bab.TransformPoint(new Vector3(x, y, z));
+            var face = Quaternion.LookRotation(-bab.forward); // vers la placette
+            var go = new GameObject("PointDArrivee_RetourDeSidiBou");
+            go.transform.SetParent(runtime, false);
+            go.transform.SetPositionAndRotation(W(0f, 0f, -0.5f), face);
+            var ap = go.AddComponent<ArrivalPoint>();
+            ap.arrivalId = ReturnArrivalId;
+            ap.chapterFlag = ""; ap.chapterEntry = null; ap.objectiveText = ""; ap.titleFr = "";
+            ap.leafLeft = door.leafLeft; ap.leafRight = door.leafRight; ap.openAngle = door.openAngle;
+            ap.threshold = new GameObject("SurLeSeuil").transform; ap.threshold.SetParent(go.transform, false);
+            ap.threshold.SetPositionAndRotation(W(0f, 0f, MedinaDoors.BabWallDepth + 0.6f), face);
+            ap.firstSteps = new GameObject("PremiersPas").transform; ap.firstSteps.SetParent(go.transform, false);
+            ap.firstSteps.SetPositionAndRotation(W(0.15f, 0f, -2.0f), face);
+            ap.doorLight = door.seaLight; ap.doorLightIntensity = door.seaLightIntensity;
+            ap.doorGlow = door.seaGlow; ap.doorGlowColor = door.seaGlowColor;
+            // un seul plan : depuis la placette (étroite : seul point dégagé, vérifié par OverlapSphere), la porte ouverte sur la
+            // lumière, le voyageur en sort et s'avance vers nous
+            ap.camDoor = MedinaGameplayInstaller.CloseUp(gcams, "BabElBhar_Retour", W(0.6f, 1.75f, -3.8f), W(-0.1f, 1.4f, 0.6f), 56f);
+            ap.camVillage = null;
+            var src = go.AddComponent<AudioSource>();
+            src.playOnAwake = false; src.spatialBlend = 0.8f; src.minDistance = 2.5f; src.maxDistance = 25f; src.rolloffMode = AudioRolloffMode.Linear;
+            ap.source = src;
+            ap.creak = AudioPortes.Load("DOOR_Grincement_Court"); ap.thud = AudioPortes.Load("DOOR_Choc");
+        }
+
         /// <summary>Rend la porte sous plusieurs angles, close puis ouverte (vantaux tournés provisoirement), dans Temp/BabElBharQC.</summary>
         public static string CaptureQC()
         {

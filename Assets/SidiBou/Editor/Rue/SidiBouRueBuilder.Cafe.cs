@@ -720,8 +720,7 @@ namespace PortesDeTunisie.SidiBou.EditorTools
                 ("Etape_30_Interaction_Cote", new Vector3(32.6f, YE, ZT0 + 0.9f)),
             };
             foreach (var (n, p) in etapes) Groupe(n, route, p);
-            var vieux = _jeu.Find("NextDoorSpot"); if (vieux) Object.DestroyImmediate(vieux.gameObject);
-            Groupe("NextDoorSpot", _jeu, new Vector3(XT1 - 1.2f, YE, ZT0 + 0.8f));   // la suite : la descente vers la crique
+            // NextDoorSpot : posé avec la porte de la crique (SidiBouRueBuilder.PorteSuivante.cs)
         }
     }
 }

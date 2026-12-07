@@ -56,6 +56,11 @@ namespace PortesDeTunisie
         public static string LastTitle { get; private set; }
 
         static readonly int EmissionId = Shader.PropertyToID("_EmissionColor");
+        /// <summary>Les vantaux sont revenus à leur position fermée (tests).</summary>
+        public bool LeavesClosed => (leafLeft == null || Quaternion.Angle(leafLeft.localRotation, _restL) < 1f) && (leafRight == null || Quaternion.Angle(leafRight.localRotation, _restR) < 1f);
+        /// <summary>Angle d'ouverture courant du vantail gauche (tests).</summary>
+        public float LeftLeafAngle => leafLeft == null ? 0f : Quaternion.Angle(leafLeft.localRotation, _restL);
+
         Material _glowMat; Renderer _glowOwner;
         Quaternion _restL, _restR;
 
@@ -70,7 +75,8 @@ namespace PortesDeTunisie
         void Start()
         {
             bool travelled = SceneLoader.ConsumeArrival(arrivalId);
-            bool firstTime = !SaveSystem.HasFlag(chapterFlag);
+            // sans drapeau de chapitre (retour vers un lieu déjà connu) : ni titre ni plan d'ouverture
+            bool firstTime = !string.IsNullOrEmpty(chapterFlag) && !SaveSystem.HasFlag(chapterFlag);
             if (travelled) StartCoroutine(Arrive(firstTime));
             else if (firstTime) StartCoroutine(OpenChapterOnly());
         }
@@ -90,6 +96,9 @@ namespace PortesDeTunisie
             if (dir != null && camDoor != null) dir.PushOverride(camDoor);
             // le voile du voyage se lève : on attend qu'il soit presque transparent
             while (SceneLoader.Loading) yield return null;
+            // une autre porte posée sur les mêmes vantaux (ex. Bab el Bhar) a pu les refermer à son Start : on rouvre
+            SetLeaves(1f); SetGlow(doorGlowColor);
+            if (doorLight) { doorLight.enabled = true; doorLight.intensity = doorLightIntensity; }
             if (motor != null && threshold != null)
             {
                 if (cc) cc.enabled = true;
@@ -162,7 +171,7 @@ namespace PortesDeTunisie
         /// <summary>Ouverture du chapitre (une seule fois) : titre, carnet, objectif. Ne bloque pas le joueur.</summary>
         void OpenChapter()
         {
-            if (SaveSystem.HasFlag(chapterFlag)) return;
+            if (string.IsNullOrEmpty(chapterFlag) || SaveSystem.HasFlag(chapterFlag)) return;
             SaveSystem.AddUnique(SaveSystem.Data.flags, chapterFlag);
             if (chapterEntry != null)
             {

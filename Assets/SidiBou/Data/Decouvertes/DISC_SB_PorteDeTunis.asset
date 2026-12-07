@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23da147239d46914eb0240501cf650c4, type: 3}
+  m_Name: DISC_SB_PorteDeTunis
+  m_EditorClassIdentifier: Assembly-CSharp::PortesDeTunisie.DiscoveryData
+  id: sidibou.portedetunis
+  title: La porte de Tunis
+  category: Passage
+  region: "Sidi Bou Sa\xEFd"
+  inscription: 
+  inscriptionIsFictional: 0
+  narrative: "La petite porte bleue du bas de la rue, celle par laquelle tu es arriv\xE9, reste entrouverte sur la lumi\xE8re de la m\xE9dina. \xC0 c\xF4t\xE9, quatre carreaux de Qallaline, la fa\xEFence des ateliers de Tunis, la d\xE9signent : c'est la porte des gens qui montent de la ville. Par elle, tu peux rentrer \xE0 Bab el Bhar quand tu le veux."
+  historicalNote: "Les carreaux de Qallaline doivent leur nom au quartier des potiers de Tunis, pr\xE8s de Bab Souika, o\xF9 on les fabriquait du XVIIe au XIXe si\xE8cle. Ils ornaient les maisons, les mosqu\xE9es et les palais de toute la R\xE9gence.\n\nFiction de jeu : le passage direct entre cette porte et Bab el Bhar est imagin\xE9 pour l'aventure ; au XVIIIe si\xE8cle, on rejoignait Sidi Bou Sa\xEFd par la route de La Marsa ou par la mer."

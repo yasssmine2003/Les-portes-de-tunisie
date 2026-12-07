@@ -49,6 +49,8 @@ namespace PortesDeTunisie
         [Header("Textes")]
         public string promptLocked = "Examiner la Porte de la Mer";
         public string promptOpen = "Ouvrir Bab el Bhar";
+        [Tooltip("Porte toujours ouverte au voyageur (ex. la porte de Sidi Bou Saïd qui ramène à la médina) : ni clé ni motifs.")]
+        public bool alwaysOpen;
 
         [Header("La porte")]
         [Tooltip("Pivots des gonds (rotation autour de Y). Le gauche s'ouvre en tournant négativement, le droit positivement.")]
@@ -93,13 +95,13 @@ namespace PortesDeTunisie
         bool HasFragment(string id) => !string.IsNullOrEmpty(id) && SaveSystem.Data.fragments.Contains(id);
         bool AllMotifs => medallions.Count > 0 ? medallions.All(m => HasFragment(m.fragmentId)) : CM != null && CM.AllFragmentsCollected;
         /// <summary>La porte s'ouvre avec la clé de Sidi Bou Saïd (gagnée en réunissant les quatre motifs).</summary>
-        public bool IsUnlocked => requiredKey != null ? requiredKey.Owned : AllMotifs;
+        public bool IsUnlocked => alwaysOpen || (requiredKey != null ? requiredKey.Owned : AllMotifs);
         /// <summary>La clé tenue par le voyageur pendant la dernière ouverture, et son angle dans la serrure (tests).</summary>
         public static Transform LastKey { get; private set; }
         public static float LastKeyTurn { get; private set; }
         public static float LastKeyDepthError { get; private set; } = -1f;
 
-        public override string PromptText => IsUnlocked ? (requiredKey != null ? "Ouvrir Bab el Bhar avec la clé" : promptOpen) : promptLocked;
+        public override string PromptText => IsUnlocked ? (requiredKey != null && !alwaysOpen ? "Ouvrir Bab el Bhar avec la clé" : promptOpen) : promptLocked;
         public override bool CanInteract(PlayerInteractor interactor) => base.CanInteract(interactor) && !_busy && !Busy && !SceneLoader.Loading
                                                                           && (CM == null || CM.Active == null);
 
@@ -226,8 +228,8 @@ namespace PortesDeTunisie
                 for (float t = 0; t < 0.45f && motor.IsTurning; t += Time.deltaTime) yield return null;
             }
 
-            // 2. la porte reconnaît les motifs : les médaillons s'allument un à un
-            for (int i = 0; i < 4; i++)
+            // 2. la porte reconnaît les motifs : les médaillons s'allument un à un (seulement sur une porte à médaillons)
+            for (int i = 0; i < 4 && medallionRenderers != null && medallionRenderers.Length > 0; i++)
             {
                 Play(chime, 0.9f + i * 0.08f, 0.5f);
                 float target = 0.6f + i * 0.35f;
@@ -235,12 +237,12 @@ namespace PortesDeTunisie
             }
 
             // 3. la clé : il la sort, l'engage dans la serrure, la tourne (deux crans), la retire
-            if (requiredKey != null && requiredKey.prefab != null && keyhole != null) yield return UseKey(motor, anim);
+            if (!alwaysOpen && requiredKey != null && requiredKey.prefab != null && keyhole != null) yield return UseKey(motor, anim);
 
             // 4. il pose les mains sur les vantaux, la porte résiste puis cède
             if (anim != null) for (float t = 0; t < 0.45f; t += Time.deltaTime) { anim.pushPose = t / 0.45f; yield return null; }
             if (anim != null) anim.pushPose = 1f;
-            if (requiredKey == null) Play(latch, 1f);
+            if (requiredKey == null || alwaysOpen) Play(latch, 1f);
             for (float t = 0; t < 0.35f; t += Time.deltaTime) yield return null;
             Play(creak, 1f);
             Play(swell, 1f, 0.8f);

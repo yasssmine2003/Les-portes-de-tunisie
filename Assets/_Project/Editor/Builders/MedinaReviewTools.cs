@@ -72,6 +72,7 @@ namespace PortesDeTunisie.EditorTools
                     else if (part == "challenges") ChallengeTestTools.StartChallengePlaytest();
                     else if (part == "maps") ChallengeTestTools.StartMapPlaytest();
                     else if (part == "journey") ChallengeTestTools.StartJourneyPlaytest();
+                    else if (part == "allerretour" || part == "allerretourvideo") StartRoundTripPlaytest(part == "allerretourvideo");
                     else if (part == "movement" || part == "movementvideo") StartMovementPlaytest(part == "movementvideo");
                     else if (part == "movementlook") { SessionState.SetString(PortesDeTunisie.DevTools.MovementPlaytestDriver.OnlyFlag, "look"); StartMovementPlaytest(true); }
                     else if (part == "movementdoor") { SessionState.SetString(PortesDeTunisie.DevTools.MovementPlaytestDriver.OnlyFlag, "door"); StartMovementPlaytest(true); }
@@ -114,6 +115,17 @@ namespace PortesDeTunisie.EditorTools
                 EditorSceneManager.OpenScene(MedinaStreetBuilder.ScenePath);
             ChallengeTestTools.UseEphemeralSave(); // Phase 1: tests start from a fresh in-memory save
             SessionState.SetBool(PortesDeTunisie.DevTools.MedinaPlaytestDriver.Flag, true);
+            EditorApplication.EnterPlaymode();
+        }
+
+        /// <summary>Aller-retour Médina ⇄ Sidi Bou Saïd (portes, arrivées, progression). Rapport : Screenshots/AllerRetour/report.txt.</summary>
+        public static void StartRoundTripPlaytest(bool video)
+        {
+            if (EditorSceneManager.GetActiveScene().path != MedinaStreetBuilder.ScenePath)
+                EditorSceneManager.OpenScene(MedinaStreetBuilder.ScenePath);
+            ChallengeTestTools.UseEphemeralSave();
+            SessionState.SetBool(PortesDeTunisie.DevTools.RoundTripPlaytestDriver.VideoFlag, video);
+            SessionState.SetBool(PortesDeTunisie.DevTools.RoundTripPlaytestDriver.Flag, true);
             EditorApplication.EnterPlaymode();
         }
 
