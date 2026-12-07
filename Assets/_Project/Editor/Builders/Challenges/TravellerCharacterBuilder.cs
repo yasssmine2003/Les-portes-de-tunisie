@@ -1,3 +1,4 @@
+using UnityEditor;
 using UnityEngine;
 
 namespace PortesDeTunisie.EditorTools
@@ -27,7 +28,16 @@ namespace PortesDeTunisie.EditorTools
             MedinaMaterials.Opaque("M_Char_Eye", null, MedinaMaterials.Hex("#1a120e"), 0.7f, 0f);
         }
 
-        public static GameObject Prefab() => PrefabFactory.Get("Characters", "P_Player_Voyageur", Build);
+        /// <summary>
+        /// Le préfab existant est TOUJOURS réutilisé : il porte le travail fait à la main ou par d'autres outils (modèle réaliste,
+        /// animations, réglages du contrôleur). PrefabFactory.Get le reconstruisait à chaque session de l'éditeur et l'écrasait.
+        /// Pour le régénérer volontairement : <see cref="Rebuild"/>.
+        /// </summary>
+        public static GameObject Prefab() =>
+            AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Prefabs/Characters/P_Player_Voyageur.prefab") ?? PrefabFactory.Get("Characters", "P_Player_Voyageur", Build);
+
+        /// <summary>Reconstruction volontaire (écrase le préfab).</summary>
+        public static GameObject Rebuild() => PrefabFactory.Get("Characters", "P_Player_Voyageur", Build);
 
         static GameObject Build()
         {
