@@ -143,7 +143,17 @@ namespace PortesDeTunisie.SidiBou
 
         void LateUpdate()
         {
-            if (_enMain != null) _enMain.t.position = Main(brasDroit) + Vector3.up * 0.02f;
+            if (_enMain != null)
+            {
+                if (_enMain == _servi && brasDroit)
+                {
+                    // tenu debout entre le pouce et les doigts, le trou face au voyageur
+                    _enMain.t.position = Main(brasDroit) + Vector3.up * 0.055f;
+                    _enMain.t.rotation = Quaternion.FromToRotation(Vector3.up, transform.forward);
+                }
+                else _enMain.t.position = Main(brasDroit) + Vector3.up * 0.02f;
+            }
+            if (_pieces != null && brasGauche) _pieces.position = PaumeGauche;
             if (baguette)
             {
                 baguette.gameObject.SetActive(_baguetteEnMain);
@@ -293,10 +303,20 @@ namespace PortesDeTunisie.SidiBou
             yield return new WaitForSeconds(0.6f);
         }
 
-        /// <summary>Achat du joueur : le marchand termine son geste, sort un bambalouni du plateau et le tend vers <paramref name="vers"/>.</summary>
-        public IEnumerator ServirLeVoyageur(Vector3 vers, System.Action<Transform> remis)
+        // ================================================================== l'achat du voyageur, geste par geste
+        // AchatAuVendeur orchestre : Accueillir → TendreLaMainGauche (le voyageur y dépose ses pièces) → RecevoirLesPieces
+        // → PrendreAuPlateau → TendreLeBeignet (le voyageur le prend dans la main du marchand) → Lacher → Reprendre.
+
+        [Header("Service au voyageur")]
+        [Tooltip("Position (locale au parent) où le marchand se tient pour servir, devant le plateau.")] public Vector3 posteService = new Vector3(0.22f, 0, 0.58f);
+        Vector3 _posteRepos; bool _posteConnu;
+        Transform _pieces;
+        Anneau _servi;
+
+        /// <summary>Le marchand s'interrompt aussitôt (ce qu'il tenait retourne dans l'huile ou sur le plateau),
+        /// pose la baguette et vient au comptoir, devant le plateau, face au voyageur.</summary>
+        public IEnumerator Accueillir(Vector3 voyageur)
         {
-            // le marchand s'interrompt aussitôt : ce qu'il tenait retourne dans l'huile (pâte) ou sur le plateau (beignet cuit)
             _pause = true;
             if (_boucle != null) StopCoroutine(_boucle);
             _boucle = null; Occupe = false;
@@ -315,25 +335,89 @@ namespace PortesDeTunisie.SidiBou
                 }
             }
             _enMain = null; _baguetteEnMain = false;
+            Pose(new Vector3(-20, 0, -4), new Vector3(-20, 0, 4), Regard(voyageur + Vector3.up * 1.55f));
+            yield return Deplacer(posteService, 0.7f);
+            Pose(new Vector3(-15, 0, -4), new Vector3(-15, 0, 4), Regard(voyageur + Vector3.up * 1.55f));
+            yield return new WaitForSeconds(0.2f);
+        }
+
+        IEnumerator Deplacer(Vector3 vers, float duree)
+        {
+            if (!_posteConnu) { _posteRepos = transform.localPosition; _posteConnu = true; }
+            Vector3 de = transform.localPosition; float t0 = Time.time;
+            while (Time.time - t0 < duree)
+            {
+                float u = Mathf.SmoothStep(0, 1, (Time.time - t0) / duree);
+                transform.localPosition = Vector3.Lerp(de, vers, u) + Vector3.up * Mathf.Abs(Mathf.Sin(u * Mathf.PI * 2f)) * 0.015f;
+                yield return null;
+            }
+            transform.localPosition = vers;
+        }
+
+        /// <summary>Paume gauche ouverte au-dessus du comptoir, vers le voyageur : il y dépose ses pièces.</summary>
+        public IEnumerator TendreLaMainGauche(Vector3 vers)
+        {
+            Pose(new Vector3(-15, 0, -4), BrasVers(brasGauche, vers, 60f), Regard(vers));
+            yield return new WaitForSeconds(0.6f);
+        }
+
+        /// <summary>Où se trouve la paume gauche du marchand (le voyageur y vise).</summary>
+        public Vector3 PaumeGauche => Main(brasGauche) + Vector3.up * 0.03f;
+        /// <summary>Où se trouve le beignet que le marchand tend (le voyageur le prend là).</summary>
+        public Vector3 BeignetTendu => _servi != null ? _servi.t.position : Main(brasDroit);
+
+        /// <summary>Les pièces sont dans sa main : il les regarde, ferme la main et les glisse dans la poche de son tablier.</summary>
+        public IEnumerator RecevoirLesPieces(Transform pieces)
+        {
+            _pieces = pieces;
+            yield return new WaitForSeconds(0.35f);
+            Pose(new Vector3(-15, 0, -4), new Vector3(-8, 0, -14), Regard(transform.position + transform.forward * 0.6f + Vector3.up * 0.9f), new Vector3(0, -0.01f, 0));
+            yield return new WaitForSeconds(0.6f);
+            if (_pieces) Destroy(_pieces.gameObject);
+            _pieces = null;
+        }
+
+        /// <summary>Il prend un bambalouni sur le plateau (le plus récent) ou en sucre un tout chaud s'il n'y en a plus.</summary>
+        public IEnumerator PrendreAuPlateau()
+        {
             int place = System.Array.FindLastIndex(_plateau, x => x != null);
-            Transform objet;
             if (place >= 0)
             {
                 var a = _plateau[place]; _plateau[place] = null;
-                Pose(BrasVers(brasDroit, a.t.position + Vector3.up * 0.05f), new Vector3(-40, 0, 10), Regard(a.t.position));
+                Pose(BrasVers(brasDroit, a.t.position + Vector3.up * 0.05f), new Vector3(-15, 0, 4), Regard(a.t.position));
                 yield return new WaitForSeconds(0.6f);
-                a.t.SetParent(null, true); objet = a.t;
-                _enMain = a;
+                a.t.SetParent(null, true); _servi = a; _enMain = a;
             }
-            else { objet = PrendreUnPourLeClient(); _enMain = new Anneau { t = objet }; }
-            Pose(BrasVers(brasDroit, vers, 70f), new Vector3(-30, 0, 8), Regard(vers + Vector3.up * 0.5f), new Vector3(0, 0, 0.05f));
-            yield return new WaitForSeconds(1.0f);
-            _enMain = null;
-            remis?.Invoke(objet);
-            yield return new WaitForSeconds(0.4f);
-            Pose(new Vector3(-30, 0, -5), new Vector3(-40, 0, 10), Regard(vers + Vector3.up * 0.5f));
+            else { var t = PrendreUnPourLeClient(); _servi = new Anneau { t = t }; _enMain = _servi; }
         }
 
-        public void Reprendre() { _pause = false; if (_boucle == null) _boucle = StartCoroutine(Boucle()); }
+        /// <summary>Il tend le beignet au-dessus du comptoir, debout, droit dans ses doigts, vers la main du voyageur.</summary>
+        public IEnumerator TendreLeBeignet(Vector3 vers, Vector3 voyageur)
+        {
+            Pose(BrasVers(brasDroit, vers, 70f), new Vector3(-15, 0, 4), Regard(voyageur + Vector3.up * 1.55f), new Vector3(0, 0, 0.04f));
+            yield return new WaitForSeconds(0.7f);
+        }
+
+        /// <summary>Le voyageur a le beignet en main : le marchand le lâche.</summary>
+        public Transform Lacher()
+        {
+            var t = _servi != null ? _servi.t : null;
+            _enMain = null; _servi = null;
+            Pose(new Vector3(-15, 0, -4), new Vector3(-15, 0, 4), _teCible.eulerAngles);
+            return t;
+        }
+
+        /// <summary>Il retourne à sa poêle et reprend son travail.</summary>
+        public void Reprendre()
+        {
+            _pause = false;
+            if (_boucle == null) _boucle = StartCoroutine(RetourAuTravail());
+        }
+
+        IEnumerator RetourAuTravail()
+        {
+            if (_posteConnu) { Pose(new Vector3(-20, 0, -4), new Vector3(-20, 0, 4), Vector3.zero); yield return Deplacer(_posteRepos, 0.8f); }
+            yield return Boucle();
+        }
     }
 }

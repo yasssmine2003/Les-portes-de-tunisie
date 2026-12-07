@@ -24,7 +24,16 @@ namespace PortesDeTunisie.SidiBou
         public AudioClip[] piecettes;
         public string promptEncore = "Reprendre un bambalouni";
         public string promptPorte = "Saluer le marchand de jasmin";
+        [Header("Bambalouni : au comptoir")]
+        [Tooltip("Où le voyageur se tient pour acheter (devant le plateau, contre le comptoir) ; il s'y avance avant d'acheter.")] public Transform poste;
+        [Tooltip("Quelques piécettes (modèle inactif), tenues puis déposées dans la main du marchand.")] public GameObject modelePiecettes;
+        public AudioClip[] croque;
+        public string nomMarchand = "Am Béchir";
+        public string parolePrix = "Bambalouni tout chaud ! Tout juste préparé, venez goûter !";
+        public string paroleBsaha = "Bsaha ! À ta santé.";
 
+        /// <summary>Instants clés de l'achat (pièces données, beignet pris, bouchées) : pour les captures du test de parcours.</summary>
+        public static System.Action<string> Moment;
         public const string DrapeauMechmoum = "sidibou.mechmoum.porte";
         bool _busy;
 
@@ -53,6 +62,16 @@ namespace PortesDeTunisie.SidiBou
                 motor.FaceTowards(vendeur.position);
             }
             bool dejaPorte = sorte == Sorte.Mechmoum && SaveSystem.HasFlag(DrapeauMechmoum);
+            if (sorte == Sorte.Bambalouni && friturier != null && motor != null && Humain(motor) != null && poses != null)
+            {
+                yield return AuComptoir(motor, poses);
+                yield return Carte(false);
+                if (closeUpCamera != null && CameraDirector.Instance != null) CameraDirector.Instance.PopOverride(closeUpCamera);
+                GameState.Unlock();
+                yield return new WaitForSeconds(0.3f);
+                _busy = false;
+                yield break;
+            }
             yield return new WaitForSeconds(0.7f);
 
             if (!dejaPorte && motor != null)
@@ -68,8 +87,10 @@ namespace PortesDeTunisie.SidiBou
                 if (sorte == Sorte.Bambalouni && friturier != null)
                 {
                     bool recu = false;
-                    StartCoroutine(friturier.ServirLeVoyageur(motor.transform.position + motor.transform.forward * 0.45f + Vector3.up * 1.15f, o => { objet = o; recu = true; }));
-                    float att = 0; while (!recu && att < 12f) { att += Time.deltaTime; yield return null; }
+                    yield return friturier.Accueillir(motor.transform.position);
+                    yield return friturier.PrendreAuPlateau();
+                    yield return friturier.TendreLeBeignet(motor.transform.position + motor.transform.forward * 0.5f + Vector3.up * 1.12f, motor.transform.position);
+                    objet = friturier.Lacher(); recu = objet != null;
                 }
                 else if (sorte == Sorte.Mechmoum && modeleMechmoum != null)
                 {
@@ -99,21 +120,179 @@ namespace PortesDeTunisie.SidiBou
                 if (vendeurJasmin) vendeurJasmin.Commerce(false);
             }
 
-            // la carte du carnet : la parole du marchand, la note historique
-            bool nouveau = DiscoveryJournal.Instance != null && discovery != null && DiscoveryJournal.Instance.Add(discovery);
-            if (discovery != null && (nouveau || (sorte == Sorte.Mechmoum && dejaPorte)))
-            {
-                UIAudio.Play(UIAudio.Cue.Discover);
-                bool ferme = false;
-                if (InscriptionView.Instance != null) InscriptionView.Instance.Show(discovery, nouveau, () => ferme = true); else ferme = true;
-                while (!ferme) yield return null;
-            }
+            yield return Carte(sorte == Sorte.Mechmoum && dejaPorte);
             if (closeUpCamera != null && CameraDirector.Instance != null) CameraDirector.Instance.PopOverride(closeUpCamera);
             GameState.Unlock();
             if (promeneur != null) promeneur.enPause = false;
             yield return new WaitForSeconds(0.3f);
             _busy = false;
         }
+
+        /// <summary>La carte du carnet : la parole du marchand, la note historique (nouvelle, ou relue).</summary>
+        IEnumerator Carte(bool relire)
+        {
+            bool nouveau = DiscoveryJournal.Instance != null && discovery != null && DiscoveryJournal.Instance.Add(discovery);
+            if (discovery != null && (nouveau || relire))
+            {
+                UIAudio.Play(UIAudio.Cue.Discover);
+                bool ferme = false;
+                if (InscriptionView.Instance != null) InscriptionView.Instance.Show(discovery, nouveau, () => ferme = true); else ferme = true;
+                while (!ferme) yield return null;
+            }
+        }
+
+        /// <summary>
+        /// L'achat au comptoir du marchand de bambalouni, de main à main :
+        /// le voyageur s'avance contre le comptoir, devant le plateau ; le marchand quitte sa poêle et vient à lui ;
+        /// le voyageur dépose ses piécettes dans la paume tendue ; le marchand les empoche, prend un beignet sur le plateau
+        /// et le tend debout entre ses doigts ; le voyageur le prend, le regarde, et le mange en trois bouchées.
+        /// Rien ne vole d'une main à l'autre : chaque objet est toujours tenu par quelqu'un ou posé quelque part.
+        /// </summary>
+        IEnumerator AuComptoir(PlayerMotor motor, PlayerProceduralAnimator poses)
+        {
+            var f = friturier;
+            // 1. il s'avance au comptoir (le marchand, lui, quitte sa poêle en même temps)
+            StartCoroutine(f.Accueillir(poste != null ? poste.position : motor.transform.position));
+            if (poste != null) yield return SAvancer(motor, poste.position, f.transform.position);
+            motor.FaceTowards(f.transform.position);
+            yield return new WaitForSeconds(0.45f);
+            if (DialogueView.Instance != null) DialogueView.Instance.Say(nomMarchand, parolePrix, 4f);
+
+            // 2. les piécettes : sorties de la ceinture, posées dans la paume du marchand
+            Transform main = MainDroite(motor);
+            Transform pieces = null;
+            if (modelePiecettes != null && main != null)
+            {
+                pieces = Instantiate(modelePiecettes).transform; pieces.gameObject.SetActive(true); pieces.name = "Piecettes";
+                pieces.SetParent(main, false); pieces.position = Paume(motor); pieces.rotation = Quaternion.identity;
+            }
+            poses.gripPose = 1f;
+            StartCoroutine(f.TendreLaMainGauche(motor.transform.position + motor.transform.forward * 0.55f + Vector3.up * 1.05f));
+            yield return new WaitForSeconds(0.25f);
+            yield return Guider(poses, () => Decaler(f.PaumeGauche + Vector3.up * 0.035f, pieces, main), 0.8f, pieces, main);
+            Moment?.Invoke("Pieces");
+            if (pieces != null) { pieces.SetParent(null, true); }
+            poses.gripPose = 0f;
+            if (son && piecettes != null && piecettes.Length > 0) son.PlayOneShot(piecettes[Random.Range(0, piecettes.Length)], 0.8f);
+            StartCoroutine(f.RecevoirLesPieces(pieces));
+            yield return Relacher(poses, 0.45f);
+
+            // 3. le beignet : pris sur le plateau, tendu debout au-dessus du comptoir
+            yield return f.PrendreAuPlateau();
+            Vector3 remise = motor.transform.position + motor.transform.forward * 0.5f + Vector3.up * 1.12f;
+            yield return f.TendreLeBeignet(remise, motor.transform.position);
+            // le voyageur avance la main jusque dans les doigts du marchand, la referme, le marchand lâche
+            yield return Guider(poses, () => f.BeignetTendu - Vector3.up * 0.04f - (Paume(motor) - main.position), 0.75f, null, null);
+            poses.gripPose = 1f;
+            yield return new WaitForSeconds(0.25f);
+            Moment?.Invoke("Remise");
+            Transform beignet = f.Lacher();
+            if (beignet == null) { poses.handTargetWeight = 0; poses.gripPose = 0; f.Reprendre(); yield break; }
+            beignet.SetParent(main, true);
+            // tenu de profil (le trou vers le côté), comme on tient un beignet pour mordre dans son bord
+            StartCoroutine(Pivoter(beignet, Quaternion.FromToRotation(Vector3.up, motor.transform.right), 0.6f));
+
+            // 4. il le rapproche, le regarde (le sucre, la pâte dorée)
+            Vector3 Devant() => Tete(motor).position + motor.transform.forward * 0.32f - Vector3.up * 0.22f;
+            yield return Guider(poses, () => Decaler(Devant(), beignet, main), 0.7f, null, null, false);
+            yield return Tenir(poses, () => Decaler(Devant(), beignet, main), 0.6f);
+
+            // 5. trois bouchées : le bord du beignet aux lèvres, il croque, mâche, le beignet diminue
+            for (int b = 0; b < 3; b++)
+            {
+                Vector3 Levres() => Bouche(motor) + motor.transform.forward * 0.015f;
+                // le bord haut du beignet aux lèvres : on vise avec le point du beignet le plus proche de la bouche
+                yield return Guider(poses, () => Decaler(Levres(), beignet, main, true), 0.55f, null, null, false);
+                yield return new WaitForSeconds(0.15f);
+                Moment?.Invoke("Bouchee" + b);
+                if (son && croque != null && croque.Length > 0) son.PlayOneShot(croque[Random.Range(0, croque.Length)], 0.55f);
+                beignet.localScale *= b < 2 ? 0.8f : 0.5f;
+                yield return Tenir(poses, () => Decaler(Devant(), beignet, main), 0.9f, 0.5f);
+                if (b == 0) StartCoroutine(Apres(0.3f, () => { if (DialogueView.Instance != null) DialogueView.Instance.Say(nomMarchand, paroleBsaha, 3f); }));
+            }
+            Destroy(beignet.gameObject);
+            poses.gripPose = 0f;
+            yield return Relacher(poses, 0.5f);
+            f.Reprendre();
+        }
+
+        static IEnumerator Pivoter(Transform t, Quaternion vers, float duree)
+        {
+            Quaternion de = t.rotation; float t0 = Time.time;
+            while (t != null && Time.time - t0 < duree) { t.rotation = Quaternion.Slerp(de, vers, Mathf.SmoothStep(0, 1, (Time.time - t0) / duree)); yield return null; }
+        }
+
+        static IEnumerator Apres(float s, System.Action a) { yield return new WaitForSeconds(s); a(); }
+
+        /// <summary>Le voyageur fait quelques pas jusqu'au comptoir (pilotage du PlayerMotor, comme au clavier), puis se tourne.</summary>
+        IEnumerator SAvancer(PlayerMotor motor, Vector3 point, Vector3 regard)
+        {
+            bool avant = motor.ExternalControl;
+            motor.SetExternalControl(true, true);
+            float t0 = Time.time;
+            while (Time.time - t0 < 3f)
+            {
+                Vector3 d = point - motor.transform.position; d.y = 0;
+                if (d.magnitude < 0.06f) break;
+                motor.SetExternalVelocity(d.normalized * Mathf.Clamp(d.magnitude * 2.5f, 0.35f, 1.1f));
+                yield return null;
+            }
+            motor.SetExternalVelocity(Vector3.zero);
+            t0 = Time.time;
+            while (Time.time - t0 < 0.5f) { motor.FaceTowards(new Vector3(regard.x, motor.transform.position.y, regard.z), 400f); yield return null; }
+            motor.SetExternalControl(avant);
+        }
+
+        /// <summary>Le poignet à placer pour que l'objet tenu arrive en <paramref name="cible"/> (ou son point le plus proche, s'il croque).</summary>
+        static Vector3 Decaler(Vector3 cible, Transform objet, Transform main, bool bord = false)
+        {
+            if (objet == null || main == null) return cible;
+            Vector3 o = objet.position;
+            if (bord) o -= main.root.forward * 0.05f * objet.localScale.x;   // le bord de l'anneau tourné vers le visage
+            return cible - (o - main.position);
+        }
+
+        static IEnumerator Guider(PlayerProceduralAnimator p, System.Func<Vector3> cible, float duree, Transform tenu, Transform main, bool depuisRepos = true)
+        {
+            float w0 = p.handTargetWeight; float t0 = Time.time;
+            Vector3 de = p.handTargetWeight > 0.01f ? p.handTarget : cible();
+            while (Time.time - t0 < duree)
+            {
+                float u = Mathf.SmoothStep(0, 1, (Time.time - t0) / duree);
+                p.handTarget = depuisRepos && w0 < 0.01f ? cible() : Vector3.Lerp(de, cible(), u);
+                p.handTargetWeight = Mathf.Lerp(w0, 1f, u);
+                yield return null;
+            }
+            p.handTarget = cible(); p.handTargetWeight = 1f;
+        }
+
+        static IEnumerator Tenir(PlayerProceduralAnimator p, System.Func<Vector3> cible, float duree, float lissage = 0f)
+        {
+            float t0 = Time.time; Vector3 de = p.handTarget;
+            while (Time.time - t0 < duree)
+            {
+                float u = lissage > 0 ? Mathf.SmoothStep(0, 1, Mathf.Clamp01((Time.time - t0) / lissage)) : 1f;
+                p.handTarget = Vector3.Lerp(de, cible(), u);
+                yield return null;
+            }
+        }
+
+        static IEnumerator Relacher(PlayerProceduralAnimator p, float duree)
+        {
+            float w0 = p.handTargetWeight, t0 = Time.time;
+            while (Time.time - t0 < duree) { p.handTargetWeight = Mathf.Lerp(w0, 0f, Mathf.SmoothStep(0, 1, (Time.time - t0) / duree)); yield return null; }
+            p.handTargetWeight = 0f;
+        }
+
+        /// <summary>Le creux de la main droite (entre le poignet et la base des doigts).</summary>
+        static Vector3 Paume(PlayerMotor m)
+        {
+            var a = Humain(m); if (a == null) return MainDuVoyageur(m);
+            var h = a.GetBoneTransform(HumanBodyBones.RightHand); var d = a.GetBoneTransform(HumanBodyBones.RightMiddleProximal);
+            return d != null ? Vector3.Lerp(h.position, d.position, 0.75f) : h.position + m.transform.forward * 0.06f;
+        }
+
+        static Transform MainDroite(PlayerMotor m) { var a = Humain(m); return a != null ? a.GetBoneTransform(HumanBodyBones.RightHand) : null; }
 
         IEnumerator Gouter(PlayerMotor motor, PlayerProceduralAnimator poses, Transform objet)
         {
@@ -181,8 +360,15 @@ namespace PortesDeTunisie.SidiBou
 
         static Vector3 Bouche(PlayerMotor m)
         {
+            // squelette réaliste : les lèvres sont ~7 cm sous le milieu des yeux, à peine en retrait de leur surface
+            var an = Humain(m);
+            if (an != null)
+            {
+                var g = an.GetBoneTransform(HumanBodyBones.LeftEye); var d = an.GetBoneTransform(HumanBodyBones.RightEye);
+                if (g != null && d != null) return (g.position + d.position) * 0.5f - Vector3.up * 0.072f - m.transform.forward * 0.005f;
+            }
             var t = Tete(m); var f = m.transform.forward;
-            return t != null ? t.position + f * 0.12f + Vector3.up * 0.02f : m.transform.position + Vector3.up * 1.6f + f * 0.15f;
+            return t != null ? t.position + f * 0.12f - Vector3.up * 0.06f : m.transform.position + Vector3.up * 1.52f + f * 0.15f;
         }
 
         public static Vector3 PointOreille(PlayerMotor m)

@@ -156,10 +156,28 @@ namespace PortesDeTunisie.SidiBou.DevTools
             float t = 0;
             while (t < 1.2f) { _motor.FaceTowards(a.PromptPosition); t += Time.deltaTime; yield return null; }
             bool proposee = _interactor != null && _interactor.Focus == a;
+            if (!proposee) r.note += $" [focus={(_interactor != null && _interactor.Focus != null ? _interactor.Focus.name : "aucun")}, d={Vector3.Distance(a.InteractionPosition, _joueur.position):0.00}]";
             a.Interact(_interactor);
             string nom = "Jeu_" + etape.name.Replace("Etape_", "");
-            yield return new WaitForSecondsRealtime(a.sorte == AchatAuVendeur.Sorte.Bambalouni ? 3.2f : 2.2f);
-            yield return Capturer(nom + "_Service");
+            System.Action<string> surMoment = null;
+            if (a.sorte == AchatAuVendeur.Sorte.Bambalouni && a.vendeur != null)
+            {
+                Vector3 m0 = (a.vendeur.position + _joueur.position) * 0.5f, ax0 = a.vendeur.position - _joueur.position; ax0.y = 0;
+                Vector3 cote0 = Vector3.Cross(Vector3.up, ax0.normalized);
+                surMoment = k =>
+                {
+                    StartCoroutine(Capturer($"{nom}_{k}"));
+                    Vector3 tete = _joueur.position + Vector3.up * 1.5f;
+                    StartCoroutine(CapturerDepuis($"{nom}_{k}_Pres", tete - cote0 * 0.75f + ax0.normalized * 0.35f + Vector3.up * 0.05f, tete + ax0.normalized * 0.25f - Vector3.up * 0.2f));
+                };
+                AchatAuVendeur.Moment += surMoment;
+                // les instants clés (pièces, remise, bouchées) sont capturés par AchatAuVendeur.Moment
+            }
+            else
+            {
+                yield return new WaitForSecondsRealtime(a.sorte == AchatAuVendeur.Sorte.Bambalouni ? 3.2f : 2.2f);
+                yield return Capturer(nom + "_Service");
+            }
             float att = 0;
             bool gesteCapture = false;
             while ((InscriptionView.Instance == null || !InscriptionView.Instance.IsOpen) && att < 16f)
@@ -167,6 +185,7 @@ namespace PortesDeTunisie.SidiBou.DevTools
                 if (!gesteCapture && att > (a.sorte == AchatAuVendeur.Sorte.Bambalouni ? 2.4f : 1.2f)) { gesteCapture = true; yield return Capturer(nom + "_Geste"); }
                 att += Time.unscaledDeltaTime; yield return null;
             }
+            if (surMoment != null) AchatAuVendeur.Moment -= surMoment;
             bool carte = InscriptionView.Instance != null && InscriptionView.Instance.IsOpen;
             yield return new WaitForSecondsRealtime(1.2f);
             yield return Capturer(nom + "_Carte");
@@ -179,7 +198,25 @@ namespace PortesDeTunisie.SidiBou.DevTools
                 var tete = AchatAuVendeur.Tete(_motor);
                 oreille = tete != null && tete.Find("Mechmoum_Oreille") != null && SaveSystem.HasFlag(AchatAuVendeur.DrapeauMechmoum);
             }
-            r.ok = r.ok && notee && carte && oreille;
+            // la boutique du marchand de bambalouni : regarder dans les coins (poêle, plateau, étagères, fond)
+            bool regardOk = true;
+            if (a.sorte == AchatAuVendeur.Sorte.Bambalouni)
+            {
+                var ra = FindObjectsByType<RegarderAutour>().OrderBy(x => Vector3.Distance(x.InteractionPosition, _joueur.position)).FirstOrDefault();
+                regardOk = ra != null;
+                if (ra != null)
+                {
+                    ra.Interact(_interactor);
+                    yield return new WaitForSecondsRealtime(1.6f);
+                    regardOk = ra.Actif;
+                    var vues = new (string n, float l, float t)[] { ("Centre", 0, -5), ("Poele", -26, -30), ("Plateau", 24, -26), ("Etageres", -30, 10), ("Fond", 32, 6) };
+                    foreach (var v in vues) { ra.Viser(v.l, v.t); yield return new WaitForSecondsRealtime(1.1f); yield return Capturer($"{nom}_Regard_{v.n}"); }
+                    ra.Fermer();
+                    yield return new WaitForSecondsRealtime(1.2f);
+                }
+            }
+            r.ok = r.ok && notee && carte && oreille && regardOk;
+            if (a.sorte == AchatAuVendeur.Sorte.Bambalouni) r.note += $", regard dans la boutique {(regardOk ? "OK" : "ÉCHEC")}";
             r.note += $" achat « {a.discovery?.title} » : invite {(proposee ? "affichée" : "NON affichée")}, carte {(carte ? "ouverte" : "ABSENTE")}, journal {(notee ? "OK" : "ÉCHEC")}"
                     + (a.sorte == AchatAuVendeur.Sorte.Mechmoum ? $", mechmoum à l'oreille {(oreille ? "OK" : "ÉCHEC")}" : "");
         }
@@ -242,6 +279,21 @@ namespace PortesDeTunisie.SidiBou.DevTools
                 degage = hit.transform == _joueur || hit.transform.IsChildOf(_joueur);
             _visibilite.TryGetValue(zone, out var v);
             _visibilite[zone] = (v.vus + (dansCadre && degage ? 1 : 0), v.total + 1);
+        }
+
+        IEnumerator CapturerDepuis(string nom, Vector3 pos, Vector3 vise)
+        {
+            yield return new WaitForEndOfFrame();
+            var go = new GameObject("TemoinCapture"); var cam = go.AddComponent<Camera>();
+            cam.fieldOfView = 50f; cam.nearClipPlane = 0.05f; cam.enabled = false;
+            go.transform.SetPositionAndRotation(pos, Quaternion.LookRotation(vise - pos));
+            var rt = new RenderTexture(1600, 900, 24, RenderTextureFormat.ARGB32) { antiAliasing = 4 };
+            cam.targetTexture = rt; cam.Render(); cam.targetTexture = null;
+            var act = RenderTexture.active; RenderTexture.active = rt;
+            var tex = new Texture2D(1600, 900, TextureFormat.RGB24, false); tex.ReadPixels(new Rect(0, 0, 1600, 900), 0, 0); tex.Apply();
+            RenderTexture.active = act;
+            File.WriteAllBytes(Path.Combine(_dossier, nom + ".png"), tex.EncodeToPNG());
+            Destroy(tex); rt.Release(); Destroy(rt); Destroy(go);
         }
 
         IEnumerator Capturer(string nom)

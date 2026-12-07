@@ -23,6 +23,11 @@ namespace PortesDeTunisie
         [Range(0, 1)] public float mouthPose;
         [Tooltip("Main droite portée derrière l'oreille droite (y glisser une fleur) (0..1).")]
         [Range(0, 1)] public float earPose;
+        [Tooltip("Main droite guidée vers un point précis du monde (prendre, donner, porter à la bouche) : poids 0..1.")]
+        [Range(0, 1)] public float handTargetWeight;
+        [Tooltip("Point visé par le poignet droit quand handTargetWeight > 0.")] public Vector3 handTarget;
+        [Tooltip("Doigts de la main droite refermés (tenir un petit objet) (0..1).")]
+        [Range(0, 1)] public float gripPose;
 
         float _phase, _speedSmoothed;
         Vector3 _bodyRest, _footLRest, _footRRest;

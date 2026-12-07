@@ -50,6 +50,24 @@ namespace PortesDeTunisie.SidiBou.EditorTools
             for (int i = 0; i < 3; i++) Ecrire($"SB_Plouf_{i}", Plouf(rng));
             for (int i = 0; i < 2; i++) Ecrire($"SB_Sucre_{i}", Sucre(rng));
             for (int i = 0; i < 2; i++) Ecrire($"SB_Piecettes_{i}", Piecettes(rng));
+            for (int i = 0; i < 2; i++) Ecrire($"SB_Croque_{i}", Croque(rng));
+        }
+
+        /// <summary>Une bouchée de beignet : croûte fine qui craque (bruit court et sec), puis la mie, plus sourde.</summary>
+        static float[] Croque(System.Random rng)
+        {
+            float duree = 0.35f; int n = (int)(duree * F); var s = new float[n];
+            float lp = 0, lp2 = 0;
+            for (int i = 0; i < n; i++)
+            {
+                float t = i / (float)F;
+                float env = Mathf.Exp(-t * 18f) * (t < 0.004f ? t / 0.004f : 1f);
+                float crac = rng.NextDouble() < 0.25 * Mathf.Exp(-t * 25f) ? ((float)rng.NextDouble() * 2 - 1) : 0f;
+                float b = (float)rng.NextDouble() * 2 - 1;
+                lp += (b - lp) * 0.25f; lp2 += (lp - lp2) * 0.25f;
+                s[i] = (crac * 0.9f + (lp - lp2) * 1.6f) * env * 0.8f;
+            }
+            return s;
         }
 
         /// <summary>Huile chaude : souffle aigu continu, semé de crépitements serrés (petites bulles qui éclatent).</summary>

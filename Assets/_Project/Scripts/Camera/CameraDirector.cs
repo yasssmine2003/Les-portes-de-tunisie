@@ -27,6 +27,11 @@ namespace PortesDeTunisie
         readonly List<CinemachineCamera> _overrides = new();
         public CameraZone CurrentZone { get; private set; }
 
+        /// <summary>The camera that films the player now (latest override, else the current zone's camera) — its own
+        /// final orientation, independent of the brain's blend. Movement input is read relative to it.</summary>
+        public CinemachineCamera ActiveCamera =>
+            _overrides.Count > 0 ? _overrides[_overrides.Count - 1] : (CurrentZone != null ? CurrentZone.zoneCamera : null);
+
         void Awake()
         {
             if (Instance != null && Instance != this) { Destroy(this); return; }
@@ -45,14 +50,35 @@ namespace PortesDeTunisie
         void Start() => Evaluate(true);
         void LateUpdate() => Evaluate(false);
 
+        [Tooltip("Durée (s) pendant laquelle une autre zone doit l'emporter avant de couper : évite les allers-retours de caméra " +
+                 "quand on marche le long de la frontière de deux zones qui se chevauchent.")]
+        public float switchDelay = 0.3f;
+        [Tooltip("Profondeur (m) à laquelle il faut entrer dans une zone qui chevauche la zone actuelle pour changer de caméra.")]
+        public float switchMargin = 0.4f;
+        CameraZone _candidate;
+        float _candidateTime;
+
         void Evaluate(bool force)
         {
             if (player == null || _overrides.Count > 0) return;
             Vector3 p = player.position + Vector3.up * 0.9f;
-            CameraZone best = (CurrentZone != null && CurrentZone.Contains(p)) ? CurrentZone : null;
+            // hystérésis symétrique : on ne quitte la zone actuelle qu'à 40 cm au-delà de son bord (sinon un pas en arrière
+            // à la frontière recoupait aussitôt vers l'ancienne caméra : deux coupes en 0,2 s mesurées au piétinement)
+            bool inCurrent = CurrentZone != null && CurrentZone.Contains(p, force ? 0f : -switchMargin);
+            CameraZone best = inCurrent ? CurrentZone : null;
+            // encore dans la zone actuelle : une autre zone ne prend la main que si l'on y est entré franchement
+            float margin = inCurrent && !force ? switchMargin : 0f;
             foreach (var z in _zones)
-                if (z.zoneCamera != null && z.Contains(p) && (best == null || z.priority > best.priority)) best = z;
-            if (best == null || (best == CurrentZone && !force)) return;
+                if (z.zoneCamera != null && z != CurrentZone && z.Contains(p, margin) && (best == null || z.priority > best.priority)) best = z;
+            if (best == null || (best == CurrentZone && !force)) { _candidate = null; return; }
+            // tant que le joueur est encore dans la zone actuelle, la nouvelle zone doit s'imposer un moment
+            if (!force && inCurrent)
+            {
+                if (best != _candidate) { _candidate = best; _candidateTime = 0f; return; }
+                _candidateTime += Time.deltaTime;
+                if (_candidateTime < switchDelay) return;
+            }
+            _candidate = null;
             if (CurrentZone != null && CurrentZone.zoneCamera != null) CurrentZone.zoneCamera.Priority = inactivePriority;
             CurrentZone = best;
             CurrentZone.zoneCamera.Priority = activePriority;

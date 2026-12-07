@@ -103,6 +103,19 @@ namespace PortesDeTunisie.SidiBou.EditorTools
             return root;
         });
 
+        /// <summary>Trois piécettes en petite pile (deux kharroubas de cuivre, un nasri d'argent), frappées, le bord ourlé. Pivot = centre.</summary>
+        public static GameObject Piecettes() => PrefabSB.Get("P_SB_Piecettes", () =>
+        {
+            var root = new GameObject();
+            var g = new GeoSB(2);
+            Vector2[] profil(float r) => new[] { new Vector2(0f, 0.0013f), new Vector2(r * 0.8f, 0.0011f), new Vector2(r * 0.86f, 0.0015f), new Vector2(r, 0.0013f), new Vector2(r, 0.0003f), new Vector2(r * 0.86f, 0f), new Vector2(0f, 0f) };
+            g.Tour(0, profil(0.0105f), Matrix4x4.TRS(new Vector3(0, -0.002f, 0), Quaternion.Euler(4, 0, 2), Vector3.one), 20, false, false);
+            g.Tour(0, profil(0.0098f), Matrix4x4.TRS(new Vector3(0.006f, -0.0005f, 0.003f), Quaternion.Euler(-6, 0, 5), Vector3.one), 20, false, false);
+            g.Tour(1, profil(0.0085f), Matrix4x4.TRS(new Vector3(-0.004f, 0.001f, 0.004f), Quaternion.Euler(3, 0, -7), Vector3.one), 20, false, false);
+            g.VersObjet("Piecettes", root.transform, "vendeur_piecettes", new[] { M.Get("M_Copper"), M.Get("M_SB_Argent") });
+            return root;
+        });
+
         /// <summary>Pain de sucre conique dans son papier bleu (le sucre s'achète ainsi aux XVIIIe et XIXe siècles), la pointe entamée.</summary>
         public static GameObject PainDeSucre() => PrefabSB.Get("P_SB_PainDeSucre", () =>
         {

@@ -173,6 +173,7 @@ namespace PortesDeTunisie.SidiBou.EditorTools
             // ---- marchands de rue : bambalouni et mechmoum
             Opaque("M_SB_Pate", "T_Grain", Hex("#c98f45"), 0.45f, 0, 10f, 0.35f);                    // pâte frite (teinte de cuisson par bloc de propriétés)
             Opaque("M_SB_PateCrue", "T_Grain", Hex("#eadbb5"), 0.3f, 0, 10f, 0.5f);                 // pâte levée dans la jatte
+            Opaque("M_SB_Argent", null, Hex("#c9c4b8"), 0.7f, 1f);
             Opaque("M_SB_Sucre", "T_Grain", Hex("#f7f4ec"), 0.62f, 0, 14f, 1.2f);
             Transparent("M_SB_Huile", new Color(0.62f, 0.41f, 0.09f, 0.48f), 0.98f);
             Opaque("M_SB_FerPoele", "T_Hammered", Hex("#2b2826"), 0.42f, 0.75f, 2f, 0.6f);          // grande poêle de fer noirci

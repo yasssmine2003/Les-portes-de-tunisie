@@ -215,9 +215,31 @@ namespace PortesDeTunisie.SidiBou.EditorTools
             // ---- le bambalouni : le voyageur se tient dans la ruelle, face au comptoir
             var bt = Reperes["Bambalouni"];
             var aB = Achat("Bambalouni", AchatAuVendeur.Sorte.Bambalouni, dBeignet, "Acheter un bambalouni", null,
-                bt.TransformPoint(new Vector3(-0.05f, 0, -0.95f)), bt.TransformPoint(new Vector3(0.1f, 1.95f, -0.1f)), _friturier.transform,
-                bt.TransformPoint(new Vector3(-1.3f, 1.5f, -1.05f)), bt.TransformPoint(new Vector3(0.15f, 1.15f, -0.2f)), 55f);
+                bt.TransformPoint(new Vector3(0.4f, 0, -0.95f)), bt.TransformPoint(new Vector3(0.35f, 1.95f, -0.1f)), _friturier.transform,
+                // gros plan par-dessus l'épaule du marchand, depuis le fond de la boutique : le visage du voyageur, sa main droite,
+                // les pièces, le beignet qui passe de main à main
+                bt.TransformPoint(new Vector3(0.58f, 1.9f, 1.2f)), bt.TransformPoint(new Vector3(0.12f, 1.28f, -0.4f)), 46f);
             aB.friturier = _friturier;
+            // il s'avance contre le comptoir, devant le plateau (le marchand vient l'y servir), face à la boutique
+            var poste = Groupe("Poste", aB.transform); poste.position = bt.TransformPoint(new Vector3(0.22f, 0, -0.47f)); poste.rotation = bt.rotation;
+            aB.poste = poste;
+            var pc = P.Poser(VendeursSB.Piecettes(), aB.transform, Vector3.zero, null, 1f, "Piecettes_Modele");
+            NonStatique(pc); pc.SetActive(false);
+            aB.modelePiecettes = pc;
+            aB.croque = Clips("SB_Croque", 2);
+            // regarder la boutique : accoudé au comptoir côté poêle, le regard promené librement dans la boutique
+            {
+                var gr = Groupe("Regarder_Bambalouni", rt); gr.position = bt.TransformPoint(new Vector3(-0.6f, 0, -0.85f));
+                var an = Groupe("Invite", gr); an.position = bt.TransformPoint(new Vector3(-0.45f, 1.75f, -0.15f));
+                var ra = gr.gameObject.AddComponent<RegarderAutour>();
+                ra.promptText = "Regarder la boutique"; ra.promptAnchor = an; ra.range = 1.9f; ra.maxFacingAngle = 85f;
+                ra.regard = CamFixe(gcams, "CM_Regard_Bambalouni", bt.TransformPoint(new Vector3(-0.05f, 1.64f, -0.5f)), bt.TransformPoint(new Vector3(0f, 1.15f, 1.6f)), 62f, 0);
+                ra.lacetMax = 38f; ra.tangageBas = 40f; ra.tangageHaut = 18f; ra.champ = 60f;
+                Reperes["Regarder_Bambalouni"] = gr;
+            }
+            // zone de caméra devant la boutique : depuis l'autre côté de la ruelle, la boutique entière, sa poêle, son plateau
+            Zone(cams.Find("Zones"), "Bambalouni", bt.TransformPoint(new Vector3(0, 2f, -0.95f)), new Vector3(2.8f, 5f, 1.9f), 4,
+                bt.TransformPoint(new Vector3(-1.55f, 1.8f, -1.62f)), bt.TransformPoint(new Vector3(0.15f, 1.1f, 0.7f)), 62f);
             // ---- le mechmoum, au pied des marches du café
             var v1 = _jasmin1.transform;
             var aJ = Achat("Mechmoum", AchatAuVendeur.Sorte.Mechmoum, dJasmin, "Acheter un mechmoum", null,

@@ -72,6 +72,22 @@ namespace PortesDeTunisie.EditorTools
                     else if (part == "challenges") ChallengeTestTools.StartChallengePlaytest();
                     else if (part == "maps") ChallengeTestTools.StartMapPlaytest();
                     else if (part == "journey") ChallengeTestTools.StartJourneyPlaytest();
+                    else if (part == "movement" || part == "movementvideo") StartMovementPlaytest(part == "movementvideo");
+                    else if (part == "movementlook") { SessionState.SetString(PortesDeTunisie.DevTools.MovementPlaytestDriver.OnlyFlag, "look"); StartMovementPlaytest(true); }
+                    else if (part == "movementdoor") { SessionState.SetString(PortesDeTunisie.DevTools.MovementPlaytestDriver.OnlyFlag, "door"); StartMovementPlaytest(true); }
+                    else if (part == "movementlegs") { SessionState.SetString(PortesDeTunisie.DevTools.MovementPlaytestDriver.OnlyFlag, "legs"); StartMovementPlaytest(false); }
+                    else if (part.StartsWith("charimport ")) log.AppendLine(RealisticCharacterImporter.Import(part.Substring(11).Trim()));
+                    else if (part.StartsWith("charcapture "))
+                    {
+                        // charcapture <nom> : dans la cour des artisans de Sidi Bou, face à la caméra de la cour
+                        string n = part.Substring(12).Trim();
+                        var route = "Assets/SidiBou/Scenes/SidiBou_RueDesArtisans.unity";
+                        log.AppendLine(RealisticCharacterImporter.Capture(n, route, new Vector3(11.6f, 1.7f, 24.6f), 215f));
+                    }
+                    else if (part == "animimport") log.AppendLine(CharacterAnimationSetup.ImportClips());
+                    else if (part == "animinstall") log.AppendLine(CharacterAnimationSetup.InstallOnPlayer());
+                    else if (part == "animdiag") log.AppendLine(LocomotionDiagnostics.Run());
+                    else if (part.StartsWith("tpose ")) log.AppendLine(AvatarTPose.Enforce(part.Substring(6).Trim(), fromFile: true));
                     else if (part == "babcapture") log.AppendLine(BabElBharInstaller.CaptureQC());
                     else if (part == "clecapture") log.AppendLine(BabElBharInstaller.CaptureKey());
                     else log.AppendLine($"Unknown command '{part}'");
@@ -98,6 +114,21 @@ namespace PortesDeTunisie.EditorTools
                 EditorSceneManager.OpenScene(MedinaStreetBuilder.ScenePath);
             ChallengeTestTools.UseEphemeralSave(); // Phase 1: tests start from a fresh in-memory save
             SessionState.SetBool(PortesDeTunisie.DevTools.MedinaPlaytestDriver.Flag, true);
+            EditorApplication.EnterPlaymode();
+        }
+
+        /// <summary>Banc d'essai du déplacement (rue de Sidi Bou). Rapport : Screenshots/Deplacement/report.md ; avec vidéo :
+        /// images dans Screenshots/Deplacement/frames_*.</summary>
+        [MenuItem("Tools/Portes de Tunisie/Tester le déplacement du personnage", priority = 23)]
+        public static void StartMovementPlaytestMenu() => StartMovementPlaytest(false);
+
+        public static void StartMovementPlaytest(bool video)
+        {
+            const string scene = "Assets/SidiBou/Scenes/SidiBou_RueDesArtisans.unity";
+            if (EditorSceneManager.GetActiveScene().path != scene) EditorSceneManager.OpenScene(scene);
+            ChallengeTestTools.UseEphemeralSave();
+            SessionState.SetBool(PortesDeTunisie.DevTools.MovementPlaytestDriver.VideoFlag, video);
+            SessionState.SetBool(PortesDeTunisie.DevTools.MovementPlaytestDriver.Flag, true);
             EditorApplication.EnterPlaymode();
         }
 

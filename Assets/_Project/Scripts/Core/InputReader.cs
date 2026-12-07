@@ -60,6 +60,7 @@ namespace PortesDeTunisie
 
             _sprint = new InputAction("Sprint", InputActionType.Button, "<Keyboard>/shift");
             _sprint.AddBinding("<Gamepad>/leftStickPress");
+            _sprint.AddBinding("<Gamepad>/rightTrigger"); // plus confortable que cliquer le stick en le poussant
             _interact = new InputAction("Interact", InputActionType.Button, "<Keyboard>/e");
             _interact.AddBinding("<Keyboard>/enter");
             _interact.AddBinding("<Gamepad>/buttonSouth");

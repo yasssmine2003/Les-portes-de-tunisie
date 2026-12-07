@@ -70,7 +70,7 @@ namespace PortesDeTunisie.SidiBou.EditorTools
                 }
                 if (regenererTextures || AudioSB.Charger("SB_Ambiance_Vent") == null) AudioSB.ToutGenerer();
                 else if (AudioSB.Charger("SB_Ambiance_Cafe") == null) { AudioSB.GenererCafeEtLarge(); AssetDatabase.Refresh(); }
-                if (regenererTextures || AudioSB.Charger("SB_Friture") == null) { AudioSB.GenererVendeurs(); AssetDatabase.Refresh(); }
+                if (regenererTextures || AudioSB.Charger("SB_Croque_0") == null) { AudioSB.GenererVendeurs(); AssetDatabase.Refresh(); }
                 if (TexturesSB.Charger("T_SB_Enseigne_Cafe") == null) TexturesSB.Enseigne("T_SB_Enseigne_Cafe", 2);
                 EditorUtility.DisplayProgressBar("Sidi Bou Saïd", "Matériaux…", 0.15f);
                 M.ToutCreer();
@@ -467,7 +467,12 @@ namespace PortesDeTunisie.SidiBou.EditorTools
             foreach (var sx in new[] { -1f, 1f })
                 g.Poly(1, new[] { new Vector3(sx * w / 2, 0, z0), new Vector3(sx * w / 2, 0, z0 + prof), new Vector3(sx * w / 2, h, z0 + prof), new Vector3(sx * w / 2, h, z0) }, new Vector3(-sx, 0, 0));
             // face arrière du mur de façade (vue depuis l'intérieur) pour fermer l'espace autour de la baie
-            g.Poly(1, new[] { new Vector3(-w / 2, 0, z0), new Vector3(w / 2, 0, z0), new Vector3(w / 2, h, z0), new Vector3(-w / 2, h, z0) }, Vector3.forward);
+            // (percée à l'endroit de la baie : vu de l'intérieur, on voit la rue par l'ouverture)
+            {
+                float a0 = baie.X0 - baie.cx, a1 = baie.X1 - baie.cx, ht = Mathf.Min(h, baie.Haut - baie.bas);
+                void Pan(float x0, float x1, float y0, float y1) { if (x1 > x0 + 0.001f && y1 > y0 + 0.001f) g.Poly(1, new[] { new Vector3(x0, y0, z0), new Vector3(x1, y0, z0), new Vector3(x1, y1, z0), new Vector3(x0, y1, z0) }, Vector3.forward); }
+                Pan(-w / 2, a0, 0, h); Pan(a1, w / 2, 0, h); Pan(a0, a1, ht, h);
+            }
             g.Poly(2, new[] { new Vector3(-w / 2, h, z0), new Vector3(w / 2, h, z0), new Vector3(w / 2, h, z0 + prof), new Vector3(-w / 2, h, z0 + prof) }, Vector3.down);
             for (int i = 0; i < 6; i++)
             {

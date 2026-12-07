@@ -29,13 +29,18 @@ namespace PortesDeTunisie
             gameObject.layer = 2; // Ignore Raycast
         }
 
-        public bool Contains(Vector3 worldPoint)
+        public bool Contains(Vector3 worldPoint) => Contains(worldPoint, 0f);
+
+        /// <summary>Le point est-il dans la zone, à au moins <paramref name="margin"/> mètres des bords horizontaux ?</summary>
+        public bool Contains(Vector3 worldPoint, float margin)
         {
             var b = Box;
             if (b == null) return false;
             Vector3 local = transform.InverseTransformPoint(worldPoint) - b.center;
             Vector3 h = b.size * 0.5f;
-            return Mathf.Abs(local.x) <= h.x && Mathf.Abs(local.y) <= h.y && Mathf.Abs(local.z) <= h.z;
+            Vector3 s = transform.lossyScale;
+            float mx = margin / Mathf.Max(Mathf.Abs(s.x), 1e-4f), mz = margin / Mathf.Max(Mathf.Abs(s.z), 1e-4f);
+            return Mathf.Abs(local.x) <= Mathf.Max(0.05f, h.x - mx) && Mathf.Abs(local.y) <= h.y && Mathf.Abs(local.z) <= Mathf.Max(0.05f, h.z - mz);
         }
 
         void OnDrawGizmos()
