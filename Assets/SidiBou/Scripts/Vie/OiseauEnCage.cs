@@ -28,6 +28,13 @@ namespace PortesDeTunisie.SidiBou
             _cap = _capCible = Random.Range(0f, 360f);
         }
 
+        /// <summary>Fait chanter l'oiseau tout de suite (événement de jeu).</summary>
+        public void Chanter()
+        {
+            if (_son == null) _son = GetComponent<AudioSource>();
+            if (_son != null && chants != null && chants.Length > 0) _son.PlayOneShot(chants[Random.Range(0, chants.Length)], 1f);
+        }
+
         void Update()
         {
             float t = Time.time;

@@ -7,6 +7,7 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
+using PortesDeTunisie.EditorTools;
 
 namespace PortesDeTunisie.SidiBou.EditorTools
 {
@@ -68,6 +69,15 @@ namespace PortesDeTunisie.SidiBou.EditorTools
                     else if (part == "ruecapture") log.AppendLine(SidiBouRueBuilder.CapturerQC(Phase));
                     else if (part == "ruenav") log.AppendLine(SidiBouRueBuilder.VerifierNavMesh());
                     else if (part == "ruestats") log.AppendLine(SidiBouRueBuilder.Statistiques());
+                    else if (part == "lanterne" || part == "lanternevideo")
+                    {
+                        if (EditorSceneManager.GetActiveScene().path != SidiBouRueBuilder.ScenePath) EditorSceneManager.OpenScene(SidiBouRueBuilder.ScenePath);
+                        ChallengeTestTools.UseEphemeralSave();
+                        SessionState.SetBool(PortesDeTunisie.SidiBou.DevTools.LanternePlaytest.VideoFlag, part == "lanternevideo");
+                        SessionState.SetBool(PortesDeTunisie.SidiBou.DevTools.LanternePlaytest.Flag, true);
+                        EditorApplication.EnterPlaymode();
+                        log.AppendLine("Test de la lanterne lancé : rapport dans Screenshots/Lanterne/report.txt");
+                    }
                     else if (part == "ruetest") { SidiBouRueBuilder.LancerTest(Phase); log.AppendLine("Test lancé : rapport dans Temp/SidiBouParcours/report.txt"); }
                     else log.AppendLine($"Commande inconnue '{part}'");
                 }

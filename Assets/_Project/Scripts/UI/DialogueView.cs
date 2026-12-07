@@ -17,6 +17,8 @@ namespace PortesDeTunisie
     {
         public static DialogueView Instance { get; private set; }
         public bool IsOpen => _conversation != null;
+        /// <summary>Dernière réplique courte affichée par Say (tests).</summary>
+        public static string LastSaid { get; private set; }
         /// <summary>Vitesse d'apparition du texte (caractères par seconde).</summary>
         public float charsPerSecond = 52f;
 
@@ -78,6 +80,7 @@ namespace PortesDeTunisie
         public void Say(string speaker, string text, float seconds = 4.5f, bool interrupt = true)
         {
             if (string.IsNullOrWhiteSpace(text)) return;
+            LastSaid = text;
             // option « sous-titres » : masque les paroles d'ambiance des personnages ; la narration (indices) reste toujours affichée
             var settings = SaveSystem.Data.settings;
             if (settings != null && !settings.subtitles && !string.IsNullOrEmpty(speaker)) return;

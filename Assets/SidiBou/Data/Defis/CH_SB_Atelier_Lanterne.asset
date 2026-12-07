@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b63e32acff8d3c84680de6258dd595dd, type: 3}
+  m_Name: CH_SB_Atelier_Lanterne
+  m_EditorClassIdentifier: Assembly-CSharp::PortesDeTunisie.ChallengeData
+  id: sidibou.atelier
+  titleFr: "La lanterne inachev\xE9e"
+  titleAr: "\u0627\u0644\u0641\u0627\u0646\u0648\u0633 \u0627\u0644\u0646\u0627\u0642\u0635"
+  location: Atelier d'Am Salah, le cagier
+  region: sidibou
+  order: 1
+  description: "Monter les quatre plaques de laiton de la lanterne du guetteur : \xE0 chaque angle, deux moiti\xE9s de figure doivent se rejoindre, et le poisson doit regarder la mer."
+  hostName: Am Salah
+  intro:
+  - speaker: Am Salah
+    text: "Tu vois cette lanterne ? Mon p\xE8re l'a commenc\xE9e pour le guetteur du Manar, l'homme qui veillait la nuit en haut du cap."
+    textAr: 
+  - speaker: Am Salah
+    text: "L'armature est faite. Il reste les quatre plaques de laiton\u2026 et j'ai oubli\xE9 leur ordre. Mon p\xE8re disait qu'une lanterne mal mont\xE9e \xE9gare le guetteur au lieu de le guider."
+    textAr: 
+  - speaker: Am Salah
+    text: "Moi, je fais des cages. Toi, tu as l'\u0153il d'un voyageur. Les plaques sont pendues au r\xE2telier, le plateau tourne. Quand tu seras s\xFBr de toi, on allume la m\xE8che."
+    textAr: 
+  outro:
+  - speaker: Am Salah
+    text: "Le guetteur l'aurait vue depuis la mer, celle-l\xE0. Elle est \xE0 toi, ya weldi : c'est toi qui l'as finie."
+    textAr: 
+  - speaker: Am Salah
+    text: "Mais sans verres, le vent du large l'\xE9teindra au premier souffle. Je te la garde ici. Cherche dans le village qui pourrait encore en avoir."
+    textAr: 
+  - speaker: 
+    text: 'Nouvel objectif : trouver des verres pour la lanterne du guetteur.'
+    textAr: 
+  beyCongrats: 
+  fragment: {fileID: 0}
+  heritageCard: {fileID: 0}
+  requiredFlag: 
+  requiredChallenges: []
+  referenceTime: 240
+  showTimer: 0
+  autoHintAfterFailures: 3
+  hints:
+  - stage: 0
+    level: 1
+    text: "Regarde les bords des plaques : \xE0 chaque angle, deux moiti\xE9s doivent faire un dessin entier."
+    target: 
+  - stage: 0
+    level: 2
+    text: "Tiens, la vague, sur le bord gauche du poisson\u2026 Quelle autre plaque porte l'autre moiti\xE9 de cette vague ?"
+    target: 
+  - stage: 0
+    level: 3
+    text: "Celle-ci, mets-la dans la fen\xEAtre qui brille. Fais-moi confiance."
+    target: 
+  - stage: 1
+    level: 1
+    text: "Les angles sont justes. Mais une lanterne de guetteur a un c\xF4t\xE9 qui compte plus que les autres. Mon p\xE8re l'a \xE9crit quelque part."
+    target: 
+  - stage: 1
+    level: 2
+    text: "Lis la note de mon p\xE8re, \xE9pingl\xE9e au r\xE2telier. Et regarde le mot grav\xE9 devant toi, sur le rebord : Bahri, le vent de la mer."
+    target: 
+  - stage: 1
+    level: 3
+    text: "Le poisson doit regarder Bahri. Tourne le plateau jusqu'\xE0 ce qu'il soit devant toi, puis allume."
+    target: 

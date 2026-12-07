@@ -20,12 +20,28 @@ namespace PortesDeTunisie
         public Transform hintTargets;
         [Tooltip("Où jaillissent les étincelles dorées à la réussite.")]
         public Transform burstPoint;
+        [Header("Voix des indices (par défaut : le chat de la médina)")]
+        [Tooltip("Nom affiché avec le texte des indices (vide = narration).")]
+        public string hintSpeaker = "";
+        [TextArea(1, 3)] public string helpOfferLine = "Le chat de la médina vous observe en clignant des yeux. Il a peut-être une idée… [H]";
+        [TextArea(1, 2)] public string noMoreHintLine = "Le chat bâille. Il n'a rien de plus à vous montrer ici.";
+        public string hudHintOffer = "Le chat a une idée   ·   appuyez sur [H]";
 
         public bool IsRunning { get; private set; }
         /// <summary>true : le joueur se déplace librement pendant le défi (poursuite du messager) ; la station rend la main.</summary>
         public virtual bool PlayerMovesDuringChallenge => false;
         public int Stage { get; private set; }
-        int _stageHintLevel;
+        int _stageHintLevel, _hintStageSeen = -1;
+        /// <summary>Étape dont on donne les indices (par défaut l'étape en cours). Un défi peut la calculer d'après son état.</summary>
+        protected virtual int HintStage => Stage;
+
+        /// <summary>Les indices repartent du niveau 1 quand l'étape dont on parle change (ex. on défait un anneau juste).</summary>
+        int SyncHintStage()
+        {
+            int stage = HintStage;
+            if (stage != _hintStageSeen) { if (_hintStageSeen >= 0) _stageHintLevel = 0; _hintStageSeen = stage; }
+            return stage;
+        }
         Action<bool> _onEnd;
         protected ChallengeHud Hud;
 
@@ -33,8 +49,8 @@ namespace PortesDeTunisie
         public void Run(Action<bool> onEnd)
         {
             _onEnd = onEnd;
-            IsRunning = true; Stage = 0; _stageHintLevel = 0;
-            if (GameUI.CanvasRoot != null) Hud = ChallengeHud.Build(GameUI.CanvasRoot, data);
+            IsRunning = true; Stage = 0; _stageHintLevel = 0; _hintStageSeen = -1;
+            if (GameUI.CanvasRoot != null) Hud = ChallengeHud.Build(GameUI.CanvasRoot, data, hudHintOffer);
             OnBegin();
         }
 
@@ -50,12 +66,13 @@ namespace PortesDeTunisie
         protected void ReportFailure()
         {
             UIAudio.Play(UIAudio.Cue.SoftError);
+            SyncHintStage();
             var cm = ChallengeManager.Instance;
             if (cm != null && cm.Fail() && _stageHintLevel < 3)
             {
                 if (Hud != null) Hud.SetHintOffer(true);
                 if (HintGuideCat.Instance != null) HintGuideCat.Instance.Meow();
-                if (DialogueView.Instance != null) DialogueView.Instance.Say("", "Le chat de la médina vous observe en clignant des yeux. Il a peut-être une idée… [H]", 4f);
+                if (DialogueView.Instance != null) DialogueView.Instance.Say("", helpOfferLine, 4f);
             }
         }
 
@@ -63,15 +80,16 @@ namespace PortesDeTunisie
         public void RequestHint()
         {
             if (!IsRunning || data == null) return;
+            int stage = SyncHintStage();
             int level = Mathf.Min(3, _stageHintLevel + 1);
-            var hint = data.Hint(Stage, level);
-            if (hint == null) { if (DialogueView.Instance != null) DialogueView.Instance.Say("", "Le chat bâille. Il n'a rien de plus à vous montrer ici.", 3f); return; }
+            var hint = data.Hint(stage, level);
+            if (hint == null) { if (DialogueView.Instance != null) DialogueView.Instance.Say(hintSpeaker, noMoreHintLine, 3f); return; }
             _stageHintLevel = level;
             if (ChallengeManager.Instance != null) ChallengeManager.Instance.UseHint(level);
             if (Hud != null) { Hud.SetHintOffer(false); Hud.SetHintLevel(level); }
             var target = !string.IsNullOrEmpty(hint.target) && hintTargets != null ? hintTargets.Find(hint.target) : null;
             if (HintGuideCat.Instance != null) HintGuideCat.Instance.ShowHint(target);
-            if (DialogueView.Instance != null) DialogueView.Instance.Say("", hint.text, 7f);
+            if (DialogueView.Instance != null) DialogueView.Instance.Say(hintSpeaker, hint.text, 7f);
             OnHint(level, hint);
         }
 
@@ -113,7 +131,7 @@ namespace PortesDeTunisie
         CanvasGroup _offer;
         float _pulse;
 
-        public static ChallengeHud Build(RectTransform canvas, ChallengeData data)
+        public static ChallengeHud Build(RectTransform canvas, ChallengeData data, string offerText = null)
         {
             var root = UIFactory.Place(UIFactory.Rect("ChallengeHud", canvas), new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -24), new Vector2(980, 96));
             var hud = root.gameObject.AddComponent<ChallengeHud>();
@@ -132,7 +150,7 @@ namespace PortesDeTunisie
             hud._offer = offer.gameObject.AddComponent<CanvasGroup>(); hud._offer.alpha = 0;
             var obg = UIFactory.Image(offer, "Bg", null, new Color(0.45f, 0.16f, 0.08f, 0.9f));
             UIFactory.Stretch(obg.rectTransform);
-            var ol = UIFactory.Label(offer, "Text", "Le chat a une idée   ·   appuyez sur [H]", 22, new Color(1f, 0.93f, 0.8f), TextAnchor.MiddleCenter, false, FontStyle.Bold);
+            var ol = UIFactory.Label(offer, "Text", string.IsNullOrEmpty(offerText) ? "Le chat a une idée   ·   appuyez sur [H]" : offerText, 22, new Color(1f, 0.93f, 0.8f), TextAnchor.MiddleCenter, false, FontStyle.Bold);
             UIFactory.Stretch(ol.rectTransform);
             return hud;
         }

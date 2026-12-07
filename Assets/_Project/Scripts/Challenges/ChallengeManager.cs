@@ -17,6 +17,8 @@ namespace PortesDeTunisie
 
         [Tooltip("Nom affiché de la région (jauge, carnet).")]
         public string regionName = "Médina";
+        [Tooltip("Titre de la jauge de mémoire en haut de l'écran.")]
+        public string gaugeLabel = "MÉMOIRE DE LA MÉDINA";
         public List<ChallengeData> challenges = new();
         [Tooltip("Tous les motifs et cartes existants (pour retrouver ceux de la sauvegarde par leur id).")]
         public List<DoorPatternData> fragmentCatalogue = new();

@@ -42,6 +42,97 @@ namespace PortesDeTunisie.SidiBou.EditorTools
             for (int i = 0; i < 3; i++) Ecrire($"SB_Pas_{i}", Pas(rng));
         }
 
+        /// <summary>Sons de la lanterne du guetteur (atelier d'Am Salah) : laiton, glissement dans les rainures, allumette, flamme, grésillement.</summary>
+        public static void GenererLanterne()
+        {
+            var rng = new System.Random(311);
+            Ecrire("SB_Lanterne_Laiton", Laiton(rng));
+            Ecrire("SB_Lanterne_Glisse", Glisse(rng));
+            Ecrire("SB_Lanterne_Allumette", Allumette(rng));
+            Ecrire("SB_Lanterne_Flamme", Flamme(rng));
+            Ecrire("SB_Lanterne_Gresille", Gresille(rng));
+        }
+
+        /// <summary>Plaque de laiton qu'on décroche : partiels inharmoniques qui s'éteignent vite, petit choc au début.</summary>
+        static float[] Laiton(System.Random rng)
+        {
+            int n = (int)(0.9f * F); var s = new float[n];
+            float[] fr = { 1870f, 4930f, 7210f, 2650f }, am = { 0.5f, 0.28f, 0.14f, 0.2f }, de = { 7f, 11f, 16f, 9f };
+            for (int i = 0; i < n; i++)
+            {
+                float u = i / (float)F, v = 0f;
+                for (int k = 0; k < fr.Length; k++) v += Mathf.Sin(2 * Mathf.PI * fr[k] * u) * am[k] * Mathf.Exp(-u * de[k]);
+                s[i] = v + ((float)rng.NextDouble() * 2 - 1) * Mathf.Exp(-u * 600f) * 0.4f;
+            }
+            return s;
+        }
+
+        /// <summary>La plaque glisse dans les rainures : frottement métallique (bruit filtré) puis le petit choc de butée.</summary>
+        static float[] Glisse(System.Random rng)
+        {
+            int n = (int)(0.5f * F); var s = new float[n];
+            float lp = 0f, hp = 0f, prev = 0f;
+            for (int i = 0; i < n; i++)
+            {
+                float u = i / (float)F;
+                float w = (float)rng.NextDouble() * 2 - 1;
+                lp += (w - lp) * 0.35f; hp = lp - prev; prev = lp;
+                float env = u < 0.34f ? Mathf.Sin(Mathf.PI * u / 0.34f) * 0.5f : 0f;
+                float chatter = 0.7f + 0.3f * Mathf.Sin(2 * Mathf.PI * 38f * u);
+                s[i] = hp * env * chatter * 1.6f;
+                if (u >= 0.34f) { float d = u - 0.34f; s[i] += (Mathf.Sin(2 * Mathf.PI * 2300f * d) * 0.45f + Mathf.Sin(2 * Mathf.PI * 5100f * d) * 0.2f) * Mathf.Exp(-d * 30f); }
+            }
+            return s;
+        }
+
+        /// <summary>L'allumette qu'on craque : frottement sec, éclat, puis le souffle de la flamme qui prend.</summary>
+        static float[] Allumette(System.Random rng)
+        {
+            int n = (int)(0.9f * F); var s = new float[n];
+            float lp = 0f, prev = 0f;
+            for (int i = 0; i < n; i++)
+            {
+                float u = i / (float)F, w = (float)rng.NextDouble() * 2 - 1;
+                lp += (w - lp) * 0.12f;
+                float scratch = u < 0.14f ? (w - prev) * 0.9f * Mathf.Sin(Mathf.PI * u / 0.14f) : 0f; prev = w;
+                float flare = u > 0.12f ? w * Mathf.Exp(-(u - 0.12f) * 18f) * 0.7f : 0f;
+                float body = u > 0.15f ? lp * Mathf.Min(1f, (u - 0.15f) * 8f) * Mathf.Exp(-(u - 0.15f) * 3.5f) * 1.3f : 0f;
+                float crack = rng.NextDouble() < 0.0016 && u > 0.15f ? ((float)rng.NextDouble() * 2 - 1) * 0.8f : 0f;
+                s[i] = scratch + flare + body + crack;
+            }
+            return s;
+        }
+
+        /// <summary>La flamme monte : souffle grave qui enfle puis se calme.</summary>
+        static float[] Flamme(System.Random rng)
+        {
+            int n = (int)(1.6f * F); var s = new float[n];
+            float lp = 0f, lp2 = 0f;
+            for (int i = 0; i < n; i++)
+            {
+                float u = i / (float)F, w = (float)rng.NextDouble() * 2 - 1;
+                lp += (w - lp) * 0.05f; lp2 += (lp - lp2) * 0.2f;
+                float env = Mathf.Min(1f, u * 3f) * Mathf.Exp(-u * 1.6f);
+                s[i] = lp2 * env * 4f;
+            }
+            return s;
+        }
+
+        /// <summary>La mèche grésille et s'étouffe : petits claquements irréguliers sur un souffle qui retombe.</summary>
+        static float[] Gresille(System.Random rng)
+        {
+            int n = (int)(1.1f * F); var s = new float[n];
+            float lp = 0f;
+            for (int i = 0; i < n; i++)
+            {
+                float u = i / (float)F, w = (float)rng.NextDouble() * 2 - 1;
+                lp += (w - lp) * 0.08f;
+                s[i] += lp * Mathf.Exp(-u * 2.5f) * 1.8f;
+                if (rng.NextDouble() < 0.004 * Mathf.Exp(-u * 1.5f)) for (int k = 0; k < 120 && i + k < n; k++) s[i + k] += ((float)rng.NextDouble() * 2 - 1) * Mathf.Exp(-k / 25f) * 0.7f;
+            }
+            return s;
+        }
+
         /// <summary>Sons des marchands de rue : la friture des bambalouni, l'anneau qui tombe dans l'huile, le sucre, les piécettes.</summary>
         public static void GenererVendeurs()
         {

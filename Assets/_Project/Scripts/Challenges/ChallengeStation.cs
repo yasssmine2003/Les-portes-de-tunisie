@@ -25,6 +25,9 @@ namespace PortesDeTunisie
         [TextArea(1, 3)] public string replayLine = "Tu reviens ? Yaatik saha ! Allez, montre-moi encore une fois.";
         [TextArea(1, 3)] public string abortLine = "Pas de souci, reviens quand tu veux. La laine ne s'envole pas.";
 
+        [Tooltip("Faux : une fois réussi, le défi ne se relance plus (l'objet reste dans son état final).")]
+        public bool replayable = true;
+
         bool _busy;
         public ChallengeData Data => runner != null ? runner.data : null;
 
@@ -49,7 +52,8 @@ namespace PortesDeTunisie
         }
 
         public override bool CanInteract(PlayerInteractor interactor) =>
-            base.CanInteract(interactor) && !_busy && runner != null && ChallengeManager.Instance != null && ChallengeManager.Instance.Active == null;
+            base.CanInteract(interactor) && !_busy && runner != null && ChallengeManager.Instance != null && ChallengeManager.Instance.Active == null
+            && (replayable || ChallengeManager.Instance.State(Data) != ChallengeState.Completed);
 
         public override void Interact(PlayerInteractor interactor)
         {

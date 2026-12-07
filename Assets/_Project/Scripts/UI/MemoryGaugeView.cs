@@ -102,6 +102,8 @@ namespace PortesDeTunisie
             _shown = Mathf.MoveTowards(_shown, _target, Time.unscaledDeltaTime * 0.35f);
             _fill.anchorMax = new Vector2(_shown, 1);
             _percent.text = $"{Mathf.RoundToInt(_shown * 100)} %";
+            var cm = ChallengeManager.Instance; // chaque région nomme sa jauge (Médina, Sidi Bou Saïd…)
+            if (cm != null && !string.IsNullOrEmpty(cm.gaugeLabel) && _label.text != cm.gaugeLabel) _label.text = cm.gaugeLabel;
             _wake -= Time.unscaledDeltaTime;
             float a = _wake > 0 ? 1f : RestAlpha;
             _group.alpha = Mathf.MoveTowards(_group.alpha, a, Time.unscaledDeltaTime / 0.6f);

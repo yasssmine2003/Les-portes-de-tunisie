@@ -694,7 +694,7 @@ namespace PortesDeTunisie.SidiBou.EditorTools
             Interaction("CagePalais", dCage, "Examiner la cage", new Vector3(palais.x + 0.15f, YC, palais.z - 1.05f), palais + Vector3.up * 0.85f,
                 palais + new Vector3(0.95f, 0.75f, -1.2f), palais + Vector3.up * 0.38f, 40f, 1.9f);
             Vector3 art = Reperes.TryGetValue("Artisan", out var ta) && ta != null ? ta.position : new Vector3(10.05f, YC, 34f);
-            Interaction("Artisan", dArtisan, "Observer le travail du cagier", new Vector3(art.x, YC, ZC1 - 0.35f), art + Vector3.up * 1.95f,
+            Interaction("Artisan", dArtisan, "Observer le travail du cagier", new Vector3(art.x, YC, ZC1 - 1.1f), art + Vector3.up * 1.95f,
                 new Vector3(art.x - 0.85f, YC + 1.55f, ZC1 + 0.75f), new Vector3(art.x + 0.05f, YC + 1.0f, art.z - 0.65f), 46f, 2.2f);
             Vector3 assiette = Reperes.TryGetValue("AssietteMaitresse", out var tas) && tas != null ? tas.position : new Vector3(9.6f, YC + 2.45f, ZC0 + 0.04f);
             Interaction("Assiette", dAssiette, "Regarder l'assiette", new Vector3(assiette.x, YC, ZC0 + 1.25f), assiette + Vector3.up * 0.35f,

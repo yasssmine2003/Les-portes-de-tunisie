@@ -1044,6 +1044,7 @@ namespace PortesDeTunisie.SidiBou.EditorTools
             };
             foreach (var (n, p) in etapes) Groupe(n, route, p);
             CourGameplay(cams, systemes);
+            LanterneDuGuetteur(cams, systemes);
             CafeGameplay(cams);
             ArriveeGameplay(cams);
             PorteDeLaCriqueGameplay(cams);
