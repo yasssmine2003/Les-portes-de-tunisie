@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23da147239d46914eb0240501cf650c4, type: 3}
+  m_Name: DISC_SB_CarnetBrahim
+  m_EditorClassIdentifier: Assembly-CSharp::PortesDeTunisie.DiscoveryData
+  id: sidibou.carnet.brahim
+  title: "Une page du carnet du ma\xE2lem"
+  category: Indice
+  region: "Sidi Bou Sa\xEFd"
+  inscription: "\xAB Le premier est celui qui ne poss\xE8de qu'une seule marque. Le croissant vient avant la vague. L'\xE9toile ferme la marche. \xBB"
+  inscriptionIsFictional: 1
+  narrative: "Une page arrach\xE9e, pli\xE9e en quatre, coinc\xE9e derri\xE8re un clou du passage. L'\xE9criture pench\xE9e est celle du ma\xE2lem Brahim. Sous les trois phrases, il a dessin\xE9 une planche \xE0 quatre cases, num\xE9rot\xE9es de un \xE0 quatre."
+  historicalNote: "Fiction du jeu : le ma\xE2lem Brahim, ses planchettes et Bab Essahraa sont invent\xE9s. Les rosaces de gros clous et les figures clout\xE9es, elles, ornent r\xE9ellement beaucoup de portes tunisiennes."

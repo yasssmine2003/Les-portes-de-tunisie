@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23da147239d46914eb0240501cf650c4, type: 3}
+  m_Name: DISC_SB_OrdreLumieres
+  m_EditorClassIdentifier: Assembly-CSharp::PortesDeTunisie.DiscoveryData
+  id: sidibou.lumieres.ordre
+  title: "L'ordre des quatre lumi\xE8res"
+  category: "\xC9nigme"
+  region: "Sidi Bou Sa\xEFd"
+  inscription: "Feuille \xB7 Croissant \xB7 Vague \xB7 \xC9toile"
+  inscriptionIsFictional: 1
+  narrative: "La planche du cloutier a gard\xE9 les poin\xE7ons : la feuille, le croissant, la vague, l'\xE9toile. Derri\xE8re le volet, le ma\xE2lem Brahim avait grav\xE9 le m\xEAme ordre. Il manque encore les couleurs des quatre lumi\xE8res : Am Salah disait que son p\xE8re achetait ses pigments au caf\xE9."
+  historicalNote: "Fiction du jeu : le ma\xE2lem Brahim, ses planchettes et Bab Essahraa sont invent\xE9s. Les rosaces de gros clous et les figures clout\xE9es, elles, ornent r\xE9ellement beaucoup de portes tunisiennes."

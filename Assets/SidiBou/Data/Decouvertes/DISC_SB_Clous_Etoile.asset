@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23da147239d46914eb0240501cf650c4, type: 3}
+  m_Name: DISC_SB_Clous_Etoile
+  m_EditorClassIdentifier: Assembly-CSharp::PortesDeTunisie.DiscoveryData
+  id: sidibou.clous.etoile
+  title: Les marques de la porte du palier de l'escalier fleuri
+  category: Indice
+  region: "Sidi Bou Sa\xEFd"
+  inscription: "Une \xE9toile \xB7 4 marques"
+  inscriptionIsFictional: 1
+  narrative: "Sur la porte du palier de l'escalier fleuri, au milieu du vantail, une planchette de bois sombre que personne n'a jamais peinte. Ses clous de fer dessinent une \xE9toile ; dessous, quatre rosaces de gros clous, bien align\xE9es. C'est la m\xEAme main que sur la lanterne du guetteur."
+  historicalNote: "Fiction du jeu : le ma\xE2lem Brahim, ses planchettes et Bab Essahraa sont invent\xE9s. Les rosaces de gros clous et les figures clout\xE9es, elles, ornent r\xE9ellement beaucoup de portes tunisiennes."
