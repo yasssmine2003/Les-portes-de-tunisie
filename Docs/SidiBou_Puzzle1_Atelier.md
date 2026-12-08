@@ -11,7 +11,7 @@ Am Salah, le cagier de la cour des artisans, garde sur son établi un objet qu'i
 
 Ce puzzle ouvre le fil du chapitre : la lanterne terminée est l'objet que les séquences suivantes compléteront (verres, huile) jusqu'à la terrasse. Le détail de ces séquences sera spécifié aux phases 6 à 8.
 
-Les motifs des plaques sont les quatre motifs de clous de Bab el Bhar (croissant, soleil, goutte, poisson). Le joueur les reconnaît, ce qui fait le lien avec la médina.
+Motifs centraux des plaques : poisson, cyprès, soleil, goutte. Depuis le grand puzzle « Le Secret des Quatre Lumières » (voir Docs/SidiBou_QuatreLumieres.md), les quatre figures d'angle sont les quatre symboles de Bab Essahraa : feuille, croissant, vague, étoile.
 
 ## 2. L'objet et ses éléments (tout est en 3D, dans l'atelier existant)
 
@@ -19,10 +19,10 @@ Les motifs des plaques sont les quatre motifs de clous de Bab el Bhar (croissant
 |---|---|---|
 | **La lanterne inachevée** | Sur l'établi d'Am Salah, posée sur un **plateau tournant** de bois | Armature carrée, 4 fenêtres vides, une mèche au centre |
 | **Le rebord du plateau** | Sous chaque fenêtre | Un vent gravé en arabe : بحري *Bahri*, شرقي *Chergui*, قبلي *Guebli*, غربي *Gharbi*. Examiné : « *Bahri* : le vent qui vient de la mer » (et ainsi de suite) |
-| **Les 4 plaques de laiton** | Pendues au râtelier, au-dessus de l'établi | Au centre, un motif ajouré (Poisson, Croissant, Soleil, Goutte). Sur chaque bord vertical, la **moitié** d'une figure de clous ajourée |
+| **Les 4 plaques de laiton** | Pendues au râtelier, au-dessus de l'établi | Au centre, un motif ajouré (Poisson, Cyprès, Soleil, Goutte). Sur chaque bord vertical, la **moitié** d'une figure de clous ajourée |
 | **La note du maître** | Épinglée à l'étagère au-dessus de l'établi | « Que le poisson regarde toujours la mer, et le guetteur ne se perdra jamais. » (dicton inventé, signalé au carnet) |
 
-Les figures des bords sont quatre motifs de clous des portes du village : **Vague, Losange, Arc, Feuille**.
+Les figures des bords sont les quatre lumières : **Vague, Étoile, Croissant, Feuille** (ex-Losange et ex-Arc, renommés et redessinés le 2026-12-08 ; mêmes indices, même solution).
 
 ## 3. Règles exactes
 
@@ -36,9 +36,9 @@ Les bords des plaques :
 | Plaque | Bord gauche | Bord droit |
 |---|---|---|
 | Poisson | Vague | Feuille |
-| Croissant | Losange | Vague |
-| Soleil | Arc | Losange |
-| Goutte | Feuille | Arc |
+| Cyprès | Étoile | Vague |
+| Soleil | Croissant | Étoile |
+| Goutte | Feuille | Croissant |
 
 > Correction à l'implémentation (phase 5) : vue de l'extérieur, c'est le bord **gauche** d'une plaque qui touche la fenêtre suivante dans le sens horaire. Les colonnes « gauche » et « droit » ont donc été inversées par rapport à la version validée. Les figures de chaque angle, le raisonnement et la solution sont inchangés.
 
@@ -48,13 +48,13 @@ Chaque figure apparaît une seule fois sur un bord gauche et une seule fois sur 
 
 | Fenêtre | Bahri (N) | Chergui (E) | Guebli (S) | Gharbi (O) |
 |---|---|---|---|---|
-| Plaque | **Poisson** | **Croissant** | **Soleil** | **Goutte** |
+| Plaque | **Poisson** | **Cyprès** | **Soleil** | **Goutte** |
 
 Résultats de l'énumération :
 - 4 ordres ont les 4 angles justes : ce sont les 4 rotations du même anneau. La règle du guetteur n'en garde qu'un.
 - Aucun ordre n'a exactement 2 ou 3 angles justes : on en a 0, 1 ou 4. Chaque angle juste compte donc comme un vrai progrès.
 - Raisonnement attendu :
-  1. Lire les bords. La Vague est au bord gauche du Poisson, donc la plaque à bord droit Vague (le Croissant) le suit, et ainsi de suite. On obtient l'anneau.
+  1. Lire les bords. La Vague est au bord gauche du Poisson, donc la plaque à bord droit Vague (le Cyprès) le suit, et ainsi de suite. On obtient l'anneau.
   2. Lire le rebord du plateau et la note. On fait tourner l'anneau pour que le Poisson soit devant *Bahri*.
 
 ## 5. Interaction (physique, pas d'interface plate)
@@ -134,3 +134,10 @@ Après 3 échecs d'allumage, l'aide est proposée d'elle-même (réglage `autoHi
 - Clavier : [Z][S] choisir (plaques du râtelier, fenêtre de face, note, mèche ; en main : poser, reposer au râtelier, échanger), [E] valider, [Q][D] tourner, [H] indice, [Échap] quitter. Souris : clic sur une plaque, une fenêtre visible, la note ou la mèche. La rotation à la souris par glissement n'est pas faite.
 - Ajout au système commun : la voix des indices est réglable par défi (Am Salah au lieu du chat de la médina), la jauge prend le nom de la région (« Mémoire de Sidi Bou Saïd »), une station peut refuser de relancer un défi réussi.
 - Test : commande `lanterne` / `lanternevideo` (déclencheur Sidi Bou), rapport `Screenshots/Lanterne/report.txt`.
+
+## Raccord « Le Secret des Quatre Lumières » (2026-12-08)
+
+- À la réussite, après le tour du plateau, Am Salah nomme les figures des angles dans l'ordre du tour (vague, étoile, croissant, feuille) et chaque angle s'éclaire à son tour. Cet ordre n'est ni la solution finale ni son inverse.
+- Fin dialoguée : le maâlem Brahim (père d'Am Salah, personnage inventé) a gravé les quatre lumières sur la serrure de Bab Essahraa ; leur ordre est « cloué » sur les portes des passages. Objectif : `sidibou.objectif.clous`.
+- Sauvegarde : drapeau `sidibou.symboles` et entrée de carnet `sidibou.lumieres` (« Les quatre lumières », catégorie Énigme). Une sauvegarde où le défi était déjà réussi les reçoit au chargement de Sidi Bou, une seule fois.
+- Indice de niveau 3 (ordre) : il donne maintenant la méthode (partir du poisson, suivre les moitiés) en plus de la fenêtre éclairée.

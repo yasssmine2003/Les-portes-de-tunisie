@@ -16,7 +16,7 @@ MonoBehaviour:
   nameFr: La lanterne du guetteur
   nameAr: "\u0641\u0627\u0646\u0648\u0633 \u0627\u0644\u0645\u0646\u0627\u0631"
   category: "Objet pr\xE9cieux"
-  description: "Le fanous que le p\xE8re d'Am Salah avait commenc\xE9 pour le guetteur du Manar. Ses quatre plaques de laiton sont mont\xE9es : le poisson regarde la mer. Il lui manque encore ses verres et son huile ; Am Salah la garde sur son \xE9tabli en attendant."
+  description: "Le fanous que le p\xE8re d'Am Salah avait commenc\xE9 pour le guetteur du Manar. Ses quatre plaques de laiton sont mont\xE9es : le poisson regarde la mer, et ses angles dessinent les quatre lumi\xE8res (vague, \xE9toile, croissant, feuille). Il lui manque encore ses verres ; Am Salah la garde sur son \xE9tabli en attendant."
   historyNote: "Le fanous, lanterne d'armature et de parois ajour\xE9es, est commun \xE0 tout le monde arabe. Le cap de Sidi Bou Sa\xEFd s'appelait Jebel el-Manar, \xAB la montagne du phare \xBB. La lanterne du guetteur et son histoire sont des inventions du jeu."
   obtainedMessage: "La lanterne du guetteur est \xE0 vous."
   illustration: {fileID: -3263387056288363470, guid: 9bcf89029c777584fbf7daba001f4bd4, type: 3}

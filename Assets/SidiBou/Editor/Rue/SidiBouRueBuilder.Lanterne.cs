@@ -24,8 +24,11 @@ namespace PortesDeTunisie.SidiBou.EditorTools
         const string CheminObjetLanterne = "Assets/SidiBou/Resources/Items/ITEM_FanousManar.asset";
         const string DossierUI = "Assets/SidiBou/Art/UI";
         const float PlaqueL = 0.17f, PlaqueH = 0.225f, DemiCadre = 0.092f, YPlaque = 0.15f, DistPlaque = 0.088f;
-        // bords des plaques, vus de l'extérieur (0 Vague, 1 Losange, 2 Arc, 3 Feuille) : gauche, droite
-        static readonly string[] NomsPlaques = { "Poisson", "Croissant", "Soleil", "Goutte" };
+        // bords des plaques, vus de l'extérieur (0 Vague, 1 Étoile, 2 Croissant, 3 Feuille) : gauche, droite.
+        // Les figures d'angle sont les « quatre lumières » de Bab Essahraa ; le motif central de la 2e plaque est un cyprès
+        // (ex-croissant, pour ne pas avoir deux croissants sur la lanterne).
+        static readonly string[] NomsPlaques = { "Poisson", "Cypres", "Soleil", "Goutte" };
+        static readonly string[] NomsPlaquesFr = { "Poisson", "Cyprès", "Soleil", "Goutte" };
         static readonly int[,] BordsPlaques = { { 0, 3 }, { 1, 0 }, { 2, 1 }, { 3, 2 } };
         static readonly string[] VentsAr = { "بحري", "شرقي", "قبلي", "غربي" };
 
@@ -132,7 +135,7 @@ namespace PortesDeTunisie.SidiBou.EditorTools
             g.Bloc(0, new Vector3(-0.52f, yBarre, zBarre), new Vector3(1.0f, 0.032f, 0.032f), 0.004f, Quaternion.identity);
             foreach (var x in new[] { -0.96f, -0.1f }) g.Barre(1, new Vector3(x, yBarre + 0.016f, zBarre), new Vector3(x, 2.3f, zBarre), 0.0035f, 5);
             g.VersObjet("Ratelier_DesPlaques", inter, "lanterne_ratelier", new[] { mBoisF, mFil });
-            int[] ordreRatelier = { 2, 0, 3, 1 }; // Soleil, Poisson, Goutte, Croissant : pas l'ordre de la solution
+            int[] ordreRatelier = { 2, 0, 3, 1 }; // Soleil, Poisson, Goutte, Cyprès : pas l'ordre de la solution
             var plaques = new List<LanternChallenge.Plate>();
             var crochets = new GeoSB(1);
             for (int i = 0; i < 4; i++)
@@ -145,7 +148,7 @@ namespace PortesDeTunisie.SidiBou.EditorTools
                 var plaque = PlaqueObjet(i, slot);
                 plaques.Add(new LanternChallenge.Plate
                 {
-                    name = NomsPlaques[i], t = plaque.transform, rackSlot = slot,
+                    name = NomsPlaquesFr[i], t = plaque.transform, rackSlot = slot,
                     left = (LanternChallenge.Figure)BordsPlaques[i, 0], right = (LanternChallenge.Figure)BordsPlaques[i, 1],
                     cookie = TexturesSB.Charger($"T_SB_Cookie_{NomsPlaques[i]}")
                 });
@@ -177,9 +180,14 @@ namespace PortesDeTunisie.SidiBou.EditorTools
             var journal = Object.FindAnyObjectByType<DiscoveryJournal>();
             var dLanterne = Decouverte("DISC_SB_Lanterne", "sidibou.lanterne", "La lanterne du guetteur", "Objet",
                 "« Que le poisson regarde toujours la mer, et le guetteur ne se perdra jamais. »", true,
-                "Les quatre plaques de laiton sont montées : le poisson regarde la mer. Quand la mèche brûle, les motifs des portes de la médina dansent sur les murs chaulés de l'atelier. Am Salah la garde sur son établi en attendant ses verres et son huile.",
+                "Les quatre plaques de laiton sont montées : le poisson regarde la mer. Quand la mèche brûle, leurs motifs dansent sur les murs chaulés de l'atelier, et à chaque angle deux moitiés de laiton forment une figure entière : les quatre lumières. Am Salah la garde sur son établi en attendant ses verres.",
                 "Le fanous est la lanterne traditionnelle du Maghreb et du Machrek : armature de métal ou de bois, parois de verre ou de laiton ajouré qui projettent leur décor en lumière. Sidi Bou Saïd occupe le cap que l'on appelait Jebel el-Manar, « la montagne du phare » : des feux y ont guidé les marins.\n\nReconstitution : le guetteur du Manar, la lanterne du père d'Am Salah et le dicton sont des inventions du jeu. Les noms des vents (bahri, chergui, guebli, gharbi) sont ceux qu'on emploie en Tunisie.");
             if (journal != null && !journal.catalogue.Contains(dLanterne)) { journal.catalogue.Add(dLanterne); EditorUtility.SetDirty(journal); }
+            var dLumieres = Decouverte("DISC_SB_QuatreLumieres", "sidibou.lumieres", "Les quatre lumières", "Énigme",
+                "Une vague · une étoile · un croissant · une feuille", true,
+                "Aux angles de la lanterne du guetteur, deux moitiés de laiton se rejoignent en quatre figures entières : une vague, une étoile, un croissant, une feuille. Am Salah les appelle les quatre lumières.\n\nSon père, le maâlem Brahim, les a gravées sur la serrure de Bab Essahraa, la grande porte au bout de la terrasse panoramique : elle ne s'ouvre pas avec une clé, mais avec ce qu'on a compris du village. Le tour de la lanterne ne dit pas leur ordre. Le maâlem ne l'a confié à personne : il l'a « cloué » sur les portes des passages.",
+                "Fiction du jeu : le maâlem Brahim, Bab Essahraa et son mécanisme sont inventés, inspirés de l'artisanat tunisien (laiton ajouré des lanternes, clous des portes). Ce ne sont pas des faits historiques.");
+            if (journal != null && !journal.catalogue.Contains(dLumieres)) { journal.catalogue.Add(dLumieres); EditorUtility.SetDirty(journal); }
 
             var objet = ObjetLanterne(racine, plateau, plaques, fenetres);
             var data = DefiLanterne();
@@ -195,9 +203,15 @@ namespace PortesDeTunisie.SidiBou.EditorTools
             if (gcams == null) gcams = Groupe("Defis", cams);
             var cam = CamFixe(gcams, "CM_Defi_Lanterne", L(-0.52f, 1.6f, 0.6f), L(-0.22f, 1.17f, 1.9f), 58f, 0);
             var lens = cam.Lens; lens.NearClipPlane = 0.03f; cam.Lens = lens;
+            // caméra des quatre lumières : tout près de la lanterne, du côté du gros plan, un peu au-dessus des plaques
+            // visée : la hauteur des figures d'angle (bas des plaques), la lanterne entière dans le cadre
+            Vector3 centreL = racine.TransformPoint(new Vector3(0, 0.03f + YPlaque - 0.04f, 0));
+            Vector3 versCam = cam.transform.position - centreL; versCam.y = 0f; versCam.Normalize();
+            var camAngles = CamFixe(gcams, "CM_Defi_Lanterne_Angles", centreL + versCam * 0.62f + Vector3.up * 0.16f, centreL + Vector3.up * 0.03f, 34f, 0);
+            var lensA = camAngles.Lens; lensA.NearClipPlane = 0.02f; camAngles.Lens = lensA;
 
             var runner = racine.gameObject.AddComponent<LanternChallenge>();
-            runner.data = data; runner.closeUp = cam;
+            runner.data = data; runner.closeUp = cam; runner.symbolsCam = camAngles;
             runner.burstPoint = racine; runner.hintTargets = null;
             runner.hintSpeaker = "Am Salah";
             runner.helpOfferLine = "Am Salah se gratte la barbe : « Tu veux un coup de main, ya weldi ? »  [H]";
@@ -216,7 +230,8 @@ namespace PortesDeTunisie.SidiBou.EditorTools
             runner.clipMatch = AudioSB.Charger("SB_Lanterne_Allumette"); runner.clipFlame = AudioSB.Charger("SB_Lanterne_Flamme");
             runner.clipFail = AudioSB.Charger("SB_Lanterne_Gresille"); runner.clipRotate = AudioPortes.Load("DOOR_Grincement_Court");
             runner.clipSuccess = AudioPortes.Load("DOOR_Tintement");
-            runner.reward = objet; runner.lanternDiscovery = dLanterne;
+            runner.reward = objet; runner.lanternDiscovery = dLanterne; runner.symbolsDiscovery = dLumieres;
+            runner.objectiveFlag = "sidibou.objectif.clous"; runner.symbolsFlag = "sidibou.symboles";
 
             var station = racine.gameObject.AddComponent<ChallengeStation>();
             station.runner = runner; station.host = artisan;
@@ -284,7 +299,7 @@ namespace PortesDeTunisie.SidiBou.EditorTools
         static List<(Vector2 p, float r)> TrousPlaque(int i)
         {
             var pts = new List<(Vector2, float)>();
-            const float rm = 0.03f, rb = 0.026f;
+            const float rm = 0.03f, rb = 0.022f;
             var c = new Vector2(0.5f, 0.93f);
             void Ligne(Vector2 a, Vector2 b, int n, float r) { for (int k = 0; k <= n; k++) pts.Add((Vector2.Lerp(a, b, k / (float)n), r)); }
             void ArcPts(Vector2 o, float R, float a0, float a1, int n, float r, float sy = 1f)
@@ -298,9 +313,13 @@ namespace PortesDeTunisie.SidiBou.EditorTools
                     Ligne(c + new Vector2(0.3f, 0.14f), c + new Vector2(0.3f, -0.14f), 3, rm);
                     pts.Add((c + new Vector2(-0.12f, 0.03f), rm * 0.9f));
                     break;
-                case 1: // croissant
-                    ArcPts(c, 0.22f, 40f, 320f, 15, rm);
-                    ArcPts(c + new Vector2(0.09f, 0), 0.16f, 62f, 298f, 10, rm * 0.85f);
+                case 1: // cyprès : fuseau élancé sur un court tronc (distinct de la goutte, ronde en bas)
+                    for (int k = 0; k <= 10; k++)
+                    {
+                        float t = k / 10f, y = Mathf.Lerp(-0.2f, 0.3f, t), half = Mathf.Sin(Mathf.Pow(t, 0.8f) * Mathf.PI) * 0.1f;
+                        pts.Add((c + new Vector2(-half, y), rm)); if (half > 0.02f) pts.Add((c + new Vector2(half, y), rm));
+                    }
+                    Ligne(c + new Vector2(0, -0.22f), c + new Vector2(0, -0.32f), 2, rm * 0.85f);
                     break;
                 case 2: // soleil
                     ArcPts(c, 0.1f, 0f, 315f, 7, rm);
@@ -324,12 +343,20 @@ namespace PortesDeTunisie.SidiBou.EditorTools
                     case 0: // vague : deux ondes horizontales
                         for (int row = 0; row < 2; row++) for (int k = 1; k <= 5; k++) { float dx = k * 0.04f; demi.Add(new Vector2(dx, (row == 0 ? 0.1f : -0.06f) + Mathf.Cos(dx * 30f) * 0.045f)); }
                         break;
-                    case 1: // losange
-                        for (int k = 0; k <= 5; k++) { float t = k / 5f; demi.Add(new Vector2(t * 0.17f, (1 - t) * 0.26f)); demi.Add(new Vector2(t * 0.17f, -(1 - t) * 0.26f)); }
+                    case 1: // étoile à huit branches : la moitié du contour (pointes à 0,2, creux à 0,115), centre sur le bord
+                        for (int k = 0; k < 8; k++)
+                        {
+                            float a0 = Mathf.Lerp(-90f, 90f, k / 8f), a1 = Mathf.Lerp(-90f, 90f, (k + 1) / 8f);
+                            float r0 = k % 2 == 0 ? 0.2f : 0.115f, r1 = k % 2 == 0 ? 0.115f : 0.2f;
+                            var p0 = new Vector2(Mathf.Cos(a0 * Mathf.Deg2Rad) * r0, Mathf.Sin(a0 * Mathf.Deg2Rad) * r0);
+                            var p1 = new Vector2(Mathf.Cos(a1 * Mathf.Deg2Rad) * r1, Mathf.Sin(a1 * Mathf.Deg2Rad) * r1);
+                            for (int m = 0; m < 2; m++) demi.Add(Vector2.Lerp(p0, p1, m / 2f));
+                        }
+                        demi.Add(new Vector2(0.02f, 0.2f)); demi.Add(new Vector2(0.02f, -0.2f)); // pointes haute et basse, sur la couture
                         break;
-                    case 2: // arc outrepassé : un pied et la moitié du cintre
-                        for (int k = 0; k <= 4; k++) demi.Add(new Vector2(0.15f, -0.24f + k * 0.07f));
-                        for (int k = 1; k <= 5; k++) { float a = Mathf.Lerp(0f, 90f, k / 5f) * Mathf.Deg2Rad; demi.Add(new Vector2(Mathf.Cos(a) * 0.15f, 0.06f + Mathf.Sin(a) * 0.17f)); }
+                    case 2: // croissant ouvert vers le haut : arc extérieur et arc intérieur, fermés sur la couture et aux cornes
+                        for (int k = 0; k <= 9; k++) { float a = Mathf.Lerp(-86f, 45f, k / 9f) * Mathf.Deg2Rad; demi.Add(new Vector2(Mathf.Cos(a) * 0.22f, Mathf.Sin(a) * 0.22f)); }
+                        for (int k = 0; k <= 6; k++) { float a = Mathf.Lerp(-84f, 14f, k / 6f) * Mathf.Deg2Rad; demi.Add(new Vector2(Mathf.Cos(a) * 0.16f, 0.12f + Mathf.Sin(a) * 0.16f)); }
                         break;
                     case 3: // feuille : un côté de la feuille et ses nervures
                         for (int k = 0; k <= 8; k++) { float t = k / 8f; float y = Mathf.Lerp(-0.26f, 0.26f, t); demi.Add(new Vector2(Mathf.Sin(t * Mathf.PI) * 0.13f, y)); }
@@ -409,8 +436,12 @@ namespace PortesDeTunisie.SidiBou.EditorTools
             d.outro = new List<DialogueLine>
             {
                 new("Am Salah", "Le guetteur l'aurait vue depuis la mer, celle-là. Elle est à toi, ya weldi : c'est toi qui l'as finie."),
-                new("Am Salah", "Mais sans verres, le vent du large l'éteindra au premier souffle. Je te la garde ici. Cherche dans le village qui pourrait encore en avoir."),
-                new("", "Nouvel objectif : trouver des verres pour la lanterne du guetteur."),
+                new("Am Salah", "Une vague, une étoile, un croissant, une feuille… Les quatre lumières. Mon père, le maâlem Brahim, les a gravées sur la serrure de Bab Essahraa, la grande porte au bout de la terrasse.",
+                    "موجة، نجمة، هلال، ورقة… الأنوار الأربعة. بابا، المعلّم إبراهيم، نقشها على قفل باب الصحراء."),
+                new("Am Salah", "Il disait que cette porte ne s'ouvre pas avec une clé, mais avec ce qu'on a compris du village. Leur ordre, il ne l'a dit à personne… il l'a cloué sur les portes des passages.",
+                    "كان يقول إنّ الباب هذا ما يتحلّش بمفتاح. الترتيب ما قالو لحدّ… سمّرو على أبواب الزناقي."),
+                new("Am Salah", "Et sans verres, le vent du large l'éteindra au premier souffle. Je te la garde ici en attendant."),
+                new("", "Nouvel objectif : trouver l'ordre des quatre lumières sur les portes du village.", "هدف جديد: لقى ترتيب الأنوار الأربعة على أبواب البلاد."),
             };
             d.beyCongrats = "";
             d.fragment = null; d.heritageCard = null;
@@ -420,7 +451,7 @@ namespace PortesDeTunisie.SidiBou.EditorTools
             {
                 new() { stage = 0, level = 1, text = "Regarde les bords des plaques : à chaque angle, deux moitiés doivent faire un dessin entier." },
                 new() { stage = 0, level = 2, text = "Tiens, la vague, sur le bord gauche du poisson… Quelle autre plaque porte l'autre moitié de cette vague ?" },
-                new() { stage = 0, level = 3, text = "Celle-ci, mets-la dans la fenêtre qui brille. Fais-moi confiance." },
+                new() { stage = 0, level = 3, text = "Pars du poisson : la plaque qui porte l'autre moitié de sa vague va juste à côté, et ainsi de suite. Celle qui brille, c'est sa fenêtre." },
                 new() { stage = 1, level = 1, text = "Les angles sont justes. Mais une lanterne de guetteur a un côté qui compte plus que les autres. Mon père l'a écrit quelque part." },
                 new() { stage = 1, level = 2, text = "Lis la note de mon père, épinglée au râtelier. Et regarde le mot gravé devant toi, sur le rebord : Bahri, le vent de la mer." },
                 new() { stage = 1, level = 3, text = "Le poisson doit regarder Bahri. Tourne le plateau jusqu'à ce qu'il soit devant toi, puis allume." },
@@ -437,7 +468,7 @@ namespace PortesDeTunisie.SidiBou.EditorTools
             item.id = "item.fanous.manar";
             item.nameFr = "La lanterne du guetteur"; item.nameAr = "فانوس المنار";
             item.category = "Objet précieux";
-            item.description = "Le fanous que le père d'Am Salah avait commencé pour le guetteur du Manar. Ses quatre plaques de laiton sont montées : le poisson regarde la mer. Il lui manque encore ses verres et son huile ; Am Salah la garde sur son établi en attendant.";
+            item.description = "Le fanous que le père d'Am Salah avait commencé pour le guetteur du Manar. Ses quatre plaques de laiton sont montées : le poisson regarde la mer, et ses angles dessinent les quatre lumières (vague, étoile, croissant, feuille). Il lui manque encore ses verres ; Am Salah la garde sur son établi en attendant.";
             item.historyNote = "Le fanous, lanterne d'armature et de parois ajourées, est commun à tout le monde arabe. Le cap de Sidi Bou Saïd s'appelait Jebel el-Manar, « la montagne du phare ». La lanterne du guetteur et son histoire sont des inventions du jeu.";
             item.obtainedMessage = "La lanterne du guetteur est à vous.";
             item.prefab = null;

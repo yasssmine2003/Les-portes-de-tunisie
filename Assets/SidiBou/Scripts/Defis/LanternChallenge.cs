@@ -8,10 +8,12 @@ namespace PortesDeTunisie.SidiBou
 {
     /// <summary>
     /// Sidi Bou Saïd, séquence 1 : « La lanterne inachevée » (atelier d'Am Salah le cagier). Spécification : Docs/SidiBou_Puzzle1_Atelier.md.
-    /// Quatre plaques de laiton ajouré (Poisson, Croissant, Soleil, Goutte) à monter dans les quatre fenêtres d'une lanterne posée
+    /// Quatre plaques de laiton ajouré (Poisson, Cyprès, Soleil, Goutte) à monter dans les quatre fenêtres d'une lanterne posée
     /// sur un plateau tournant. Sur chaque bord vertical d'une plaque, la moitié d'une figure de clous : à chaque angle de l'armature,
     /// les deux moitiés doivent former une figure entière. Le rebord fixe de l'établi porte les quatre vents ; le Poisson doit
     /// regarder Bahri, le vent de la mer. On allume la mèche pour vérifier : la lumière projette les motifs sur les murs.
+    /// Les quatre figures d'angle (Feuille, Croissant, Vague, Étoile) sont les « quatre lumières » du grand puzzle du chapitre
+    /// (Bab Essahraa) : la réussite les nomme, sans en donner l'ordre (drapeau sidibou.symboles, entrée de carnet).
     /// Fenêtres : indice j dans le repère du plateau ; la fenêtre j regarde le vent (j + rotation) mod 4 (0 Bahri, 1 Chergui,
     /// 2 Guebli, 3 Gharbi, dans le sens horaire vu de dessus). Vu de l'extérieur, le bord gauche de la plaque de la fenêtre j
     /// touche le bord droit de celle de la fenêtre j+1.
@@ -20,7 +22,7 @@ namespace PortesDeTunisie.SidiBou
     /// </summary>
     public class LanternChallenge : ChallengeRunner
     {
-        public enum Figure { Vague, Losange, Arc, Feuille }
+        public enum Figure { Vague, Etoile, Croissant, Feuille } // valeurs sérialisées inchangées (ex-Losange = Étoile, ex-Arc = Croissant)
 
         [Serializable]
         public class Plate
@@ -59,7 +61,13 @@ namespace PortesDeTunisie.SidiBou
         [Header("Récompense")]
         public KeyItemData reward;
         public DiscoveryData lanternDiscovery;
-        public string objectiveFlag = "sidibou.objectif.verres";
+        public string objectiveFlag = "sidibou.objectif.clous";
+        [Tooltip("Les quatre symboles sont connus (grand puzzle des quatre lumières).")]
+        public string symbolsFlag = "sidibou.symboles";
+        [Tooltip("Entrée de carnet « Les quatre lumières » : les symboles, sans leur ordre.")]
+        public DiscoveryData symbolsDiscovery;
+        [Tooltip("Caméra rapprochée des angles, le temps de nommer les quatre lumières.")]
+        public Unity.Cinemachine.CinemachineCamera symbolsCam;
 
         [Header("Textes")]
         public string hostName = "Am Salah";
@@ -67,11 +75,12 @@ namespace PortesDeTunisie.SidiBou
         [TextArea(1, 3)] public string lineCorners = "La lumière se casse aux angles… Les plaques ne se répondent pas.";
         [TextArea(1, 3)] public string lineOrientation = "Elle est belle… mais elle regarde la terre. Relis la note de mon père.";
         [TextArea(1, 3)] public string lineSuccess = "Yaatik saha ! Regarde-la… Mon père aurait pleuré.";
+        [TextArea(1, 3)] public string lineSymbols = "Regarde les angles, là où les plaques se touchent : une vague, une étoile, un croissant, une feuille.";
 
         public static readonly string[] WindFr = { "Bahri", "Chergui", "Guebli", "Gharbi" };
         public static readonly string[] WindMeaning = { "le vent qui vient de la mer", "le vent du levant", "le vent du sud, celui du désert", "le vent du couchant" };
-        public static readonly string[] FigureFr = { "Vague", "Losange", "Arc", "Feuille" };
-        /// <summary>Plaque attendue face à chaque vent (0 Poisson, 1 Croissant, 2 Soleil, 3 Goutte).</summary>
+        public static readonly string[] FigureFr = { "Vague", "Étoile", "Croissant", "Feuille" };
+        /// <summary>Plaque attendue face à chaque vent (0 Poisson, 1 Cyprès, 2 Soleil, 3 Goutte).</summary>
         public static readonly int[] Solution = { 0, 1, 2, 3 };
         const int Fish = 0;
         public const int CurNote = 10, CurFront = 11, CurWick = 12, CurRack = 13;
@@ -88,6 +97,11 @@ namespace PortesDeTunisie.SidiBou
         RectTransform _panel;
 
         public static string LastOutcome { get; private set; }
+        /// <summary>Les quatre angles ont été nommés et éclairés à la réussite (tests).</summary>
+        public static bool SymbolsShown { get; private set; }
+        /// <summary>Nombre d'angles déjà présentés au gros plan pendant la révélation, et la figure du dernier (tests).</summary>
+        public static int CornersRevealed { get; private set; }
+        public static Figure CornerShown { get; private set; }
         public int Held => _held;
         public int Rotation => ((_rot % 4) + 4) % 4;
         public bool Busy => _busy;
@@ -125,7 +139,12 @@ namespace PortesDeTunisie.SidiBou
             if (flame) flame.SetActive(false);
             if (selector) selector.gameObject.SetActive(false);
             var cm = ChallengeManager.Instance;
-            if (cm != null && data != null && cm.State(data) == ChallengeState.Completed) ApplySolved(true);
+            if (cm != null && data != null && cm.State(data) == ChallengeState.Completed)
+            {
+                ApplySolved(true);
+                // sauvegardes d'avant les « quatre lumières » : le défi est réussi mais les symboles n'étaient pas encore notés
+                if (GrantSymbols()) SaveSystem.Save();
+            }
         }
 
         /// <summary>État final : plaques montées, mèche allumée doucement (la lanterne finie reste sur l'établi).</summary>
@@ -408,8 +427,36 @@ namespace PortesDeTunisie.SidiBou
                 }
                 _spinning = false; _yaw = _rot * 90f;
                 Say(lineSuccess);
+                yield return Wait(2.4f);
+                // les quatre lumières : gros plan, le plateau présente chaque angle à son tour, dans l'ordre où Am Salah les nomme
+                // (vague, étoile, croissant, feuille : l'ordre du tour, pas celui de la solution)
+                if (symbolsCam != null && CameraDirector.Instance != null) CameraDirector.Instance.PushOverride(symbolsCam);
+                Say(lineSymbols);
+                int j0 = 0; for (int j = 0; j < 4; j++) if (plates[_inWindow[j]].left == Figure.Vague) j0 = j;
+                _spinning = true;
+                float yaw0 = turntable ? turntable.localEulerAngles.y : 0f;
+                for (int i = 0; i < 4; i++)
+                {
+                    int j = (j0 + i) % 4;
+                    float target = CornerFacingYaw(j);
+                    float from = yaw0, to = from + Mathf.DeltaAngle(from, target);
+                    for (float t = 0; t < 0.7f && turntable; t += Time.deltaTime) { turntable.localRotation = Quaternion.Euler(0, Mathf.LerpAngle(from, to, Mathf.SmoothStep(0, 1, t / 0.7f)), 0); yield return null; }
+                    if (turntable) turntable.localRotation = Quaternion.Euler(0, to, 0);
+                    yaw0 = to;
+                    // pas d'éclat à l'angle (il brûlait l'image) : la flamme seule, à travers les trous du laiton, dessine la figure
+                    CornersRevealed = i + 1; CornerShown = plates[_inWindow[j]].left;
+                    Play(clipPick, 0.45f, 1.15f + 0.08f * i);
+                    yield return Wait(1.3f);
+                }
+                // retour du plateau à sa position (le poisson face à Bahri)
+                float back = _rot * 90f, fromB = yaw0, toB = fromB + Mathf.DeltaAngle(fromB, back);
+                for (float t = 0; t < 0.8f && turntable; t += Time.deltaTime) { turntable.localRotation = Quaternion.Euler(0, Mathf.LerpAngle(fromB, toB, Mathf.SmoothStep(0, 1, t / 0.8f)), 0); yield return null; }
+                if (turntable) turntable.localRotation = Quaternion.Euler(0, back, 0);
+                _spinning = false; _yaw = back;
+                if (symbolsCam != null && CameraDirector.Instance != null) CameraDirector.Instance.PopOverride(symbolsCam);
+                SymbolsShown = true;
                 GrantRewards();
-                yield return Wait(2.2f);
+                yield return Wait(1.2f);
                 _busy = false;
                 Succeed();
                 if (roomLight != null && _roomBase >= 0) StartCoroutine(RoomBack());
@@ -455,7 +502,40 @@ namespace PortesDeTunisie.SidiBou
                 else SaveSystem.AddUnique(SaveSystem.Data.discoveries, lanternDiscovery.id);
             }
             if (!string.IsNullOrEmpty(objectiveFlag)) SaveSystem.AddUnique(SaveSystem.Data.flags, objectiveFlag);
+            GrantSymbols();
             SaveSystem.Save();
+        }
+
+        /// <summary>Note les quatre symboles (drapeau + carnet), sans doublon. Vrai si quelque chose a changé.</summary>
+        bool GrantSymbols()
+        {
+            bool changed = false;
+            if (!string.IsNullOrEmpty(symbolsFlag))
+            {
+                if (ChallengeManager.Instance != null && !SaveSystem.HasFlag(symbolsFlag)) { ChallengeManager.Instance.SetFlag(symbolsFlag); changed = true; }
+                else changed |= SaveSystem.AddUnique(SaveSystem.Data.flags, symbolsFlag);
+            }
+            if (symbolsDiscovery != null && !SaveSystem.Data.discoveries.Contains(symbolsDiscovery.id))
+            {
+                if (DiscoveryJournal.Instance != null) DiscoveryJournal.Instance.Add(symbolsDiscovery);
+                else SaveSystem.AddUnique(SaveSystem.Data.discoveries, symbolsDiscovery.id);
+                changed = true;
+            }
+            return changed;
+        }
+
+        /// <summary>Lacet du plateau qui tourne l'angle j (entre les fenêtres j et j+1) vers la caméra des angles.</summary>
+        float CornerFacingYaw(int j)
+        {
+            if (turntable == null || symbolsCam == null) return _rot * 90f;
+            var parent = turntable.parent;
+            Vector3 a = parent.InverseTransformPoint(windows[j].position) - parent.InverseTransformPoint(turntable.position);
+            Vector3 b = parent.InverseTransformPoint(windows[(j + 1) % 4].position) - parent.InverseTransformPoint(turntable.position);
+            // directions dans le repère du plateau à son lacet actuel -> repère « plateau au lacet zéro »
+            var cur = turntable.localRotation;
+            Vector3 dl = Quaternion.Inverse(cur) * (a + b); dl.y = 0f;
+            Vector3 dc = parent.InverseTransformPoint(symbolsCam.transform.position) - parent.InverseTransformPoint(turntable.position); dc.y = 0f;
+            return Vector3.SignedAngle(dl, dc, Vector3.up);
         }
 
         void AssignCookies()
@@ -492,7 +572,7 @@ namespace PortesDeTunisie.SidiBou
             {
                 if (level == 2)
                 {
-                    // la Vague du bord gauche du Poisson, puis la demi-Vague du bord droit du Croissant
+                    // la Vague du bord gauche du Poisson, puis la demi-Vague du bord droit du Cyprès
                     Glow(EdgePoint(Fish, true), new Color(1f, 0.8f, 0.45f));
                     StartCoroutine(Later(1.2f, () => Glow(EdgePoint(1, false), new Color(1f, 0.8f, 0.45f))));
                 }
@@ -654,6 +734,6 @@ namespace PortesDeTunisie.SidiBou
         static IEnumerator Later(float s, Action a) { yield return Wait(s); a(); }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void ResetStatics() { LastOutcome = null; LastLine = null; }
+        static void ResetStatics() { LastOutcome = null; LastLine = null; SymbolsShown = false; CornersRevealed = 0; }
     }
 }

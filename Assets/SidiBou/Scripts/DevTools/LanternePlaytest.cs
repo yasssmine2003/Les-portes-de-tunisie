@@ -266,10 +266,23 @@ namespace PortesDeTunisie.SidiBou.DevTools
             yield return Shot("jeu_14_reussite_projection");
             yield return Wait(3.4f);
             yield return Shot("jeu_15_reussite_tour");
+            for (float t = 0; t < 12f && LanternChallenge.LastLine != _lc.lineSymbols; t += Time.deltaTime) yield return null;
+            Check(LanternChallenge.LastLine == _lc.lineSymbols, "Am Salah nomme les quatre figures des angles");
+            yield return Wait(1.4f);
+            var camA = CameraDirector.Instance != null ? CameraDirector.Instance.ActiveCamera : null;
+            Check(_lc.symbolsCam != null && camA == _lc.symbolsCam, $"Gros plan des angles ({(camA != null ? camA.name : "aucune")})");
+            yield return Shot("jeu_15a_angle_vague");
+            yield return Wait(2.0f); yield return Shot("jeu_15b_angle_etoile");
+            yield return Wait(2.0f); yield return Shot("jeu_15c_angle_croissant");
+            yield return Wait(2.0f); yield return Shot("jeu_15d_angle_feuille");
+            Check(LanternChallenge.CornersRevealed == 4 && LanternChallenge.CornerShown == LanternChallenge.Figure.Feuille, $"Les quatre angles présentés un à un, la feuille en dernier ({LanternChallenge.CornersRevealed})");
+            for (float t = 0; t < 6f && !LanternChallenge.SymbolsShown; t += Time.deltaTime) yield return null;
+            yield return Wait(0.3f);
+            Check(Mathf.Abs(Mathf.DeltaAngle(_lc.turntable.localEulerAngles.y, _lc.Rotation * 90f)) < 1f, $"Le plateau revient à sa position ({_lc.turntable.localEulerAngles.y:0.0}°)");
             for (float t = 0; t < 15f && _lc.IsRunning; t += Time.deltaTime) yield return null;
             for (float t = 0; t < 10f && !(DialogueView.Instance != null && DialogueView.Instance.IsOpen); t += Time.deltaTime) yield return null;
             yield return Wait(1.5f);
-            yield return Shot("jeu_15b_fin_dialogue");
+            yield return Shot("jeu_15e_fin_dialogue");
             yield return WaitDialogues(30f, true);
             yield return Wait(1.5f);
             Check(LanternChallenge.LastOutcome == "reussite", $"Résultat : {LanternChallenge.LastOutcome}");
@@ -278,6 +291,18 @@ namespace PortesDeTunisie.SidiBou.DevTools
             Check(KeyItemData.All.Any(i => i.id == "item.fanous.manar"), "Le carnet trouve l'objet (Resources/Items)");
             Check(DiscoveryJournal.Instance != null && DiscoveryJournal.Instance.Entries.Any(e => e.id == "sidibou.lanterne"), "Entrée de carnet « La lanterne du guetteur »");
             Check(SaveSystem.HasFlag(_lc.objectiveFlag), $"Nouvel objectif : drapeau {_lc.objectiveFlag}");
+            Check(LanternChallenge.SymbolsShown, "La séquence des quatre lumières a été jouée");
+            Check(SaveSystem.HasFlag("sidibou.symboles"), "Drapeau sidibou.symboles (les quatre symboles sont connus)");
+            Check(DiscoveryJournal.Instance != null && DiscoveryJournal.Instance.Entries.Any(e => e.id == "sidibou.lumieres"), "Entrée de carnet « Les quatre lumières »");
+            var figs = Enumerable.Range(0, 4).Select(j => _lc.plates[_lc.PlateInWindow(j)].left).ToList();
+            Check(figs.Distinct().Count() == 4 && figs.Contains(LanternChallenge.Figure.Feuille) && figs.Contains(LanternChallenge.Figure.Croissant)
+                  && figs.Contains(LanternChallenge.Figure.Vague) && figs.Contains(LanternChallenge.Figure.Etoile), $"Les angles portent Feuille, Croissant, Vague, Étoile ({string.Join(", ", figs)})");
+            int iv = figs.IndexOf(LanternChallenge.Figure.Vague);
+            var tour = Enumerable.Range(0, 4).Select(k => figs[(iv + k) % 4]).ToArray();
+            var reponse = new[] { LanternChallenge.Figure.Feuille, LanternChallenge.Figure.Croissant, LanternChallenge.Figure.Vague, LanternChallenge.Figure.Etoile };
+            bool devoile = Enumerable.Range(0, 4).Any(r => Enumerable.Range(0, 4).All(k => tour[(r + k) % 4] == reponse[k]) || Enumerable.Range(0, 4).All(k => tour[(r + 4 - k) % 4] == reponse[k]));
+            Check(!devoile, $"Le tour de la lanterne ne donne pas l'ordre final ({string.Join(" → ", tour)})");
+            Check(_lc.lineSymbols.IndexOf("vague") < _lc.lineSymbols.IndexOf("étoile") && _lc.lineSymbols.IndexOf("étoile") < _lc.lineSymbols.IndexOf("croissant"), "Am Salah les nomme dans l'ordre du tour, pas dans celui de la solution");
             Check(_lc.Lit && _lc.Solved, "La lanterne finie reste allumée sur l'établi");
             Check(!GameState.GameplayLocked && !_lc.IsRunning, "Le voyageur reprend la main");
             CheckView("Après la réussite");
@@ -295,6 +320,8 @@ namespace PortesDeTunisie.SidiBou.DevTools
             yield return WaitLoad(Medina);
             Check(SceneManager.GetActiveScene().name == Medina, "Arrivée à la médina");
             Check(SaveSystem.HasItem("item.fanous.manar"), "La lanterne est toujours en besace à la médina");
+            // ancienne sauvegarde (défi réussi avant les « quatre lumières ») : les symboles seront notés au retour, une seule fois
+            SaveSystem.Data.flags.Remove("sidibou.symboles"); SaveSystem.Data.discoveries.Remove("sidibou.lumieres");
             yield return Wait(1f);
             SceneLoader.Load(SidiBou, "Sidi Bou Saïd", "", null, null, null);
             yield return WaitLoad(SidiBou);
@@ -307,6 +334,8 @@ namespace PortesDeTunisie.SidiBou.DevTools
             Check(SaveSystem.Data.items.Count(i => i == "item.fanous.manar") == 1, "Objet présent une seule fois");
             Check(SaveSystem.Data.discoveries.Count(i => i == "sidibou.lanterne") == 1, "Entrée de carnet présente une seule fois");
             Check(SaveSystem.Data.challenges.Count(c => c.id == "sidibou.atelier") == 1, "Un seul enregistrement du défi");
+            Check(SaveSystem.Data.flags.Count(f => f == "sidibou.symboles") == 1 && SaveSystem.Data.discoveries.Count(i => i == "sidibou.lumieres") == 1,
+                  "Ancienne sauvegarde : symboles et entrée « Les quatre lumières » ajoutés au retour, une seule fois");
             Check(Object.FindObjectsByType<ChallengeManager>(FindObjectsSortMode.None).Length == 1, "Un seul ChallengeManager après l'aller-retour");
             yield return Approach();
             yield return Shot("jeu_17_retour_atelier");

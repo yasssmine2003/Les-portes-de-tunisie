@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23da147239d46914eb0240501cf650c4, type: 3}
+  m_Name: DISC_SB_QuatreLumieres
+  m_EditorClassIdentifier: Assembly-CSharp::PortesDeTunisie.DiscoveryData
+  id: sidibou.lumieres
+  title: "Les quatre lumi\xE8res"
+  category: "\xC9nigme"
+  region: "Sidi Bou Sa\xEFd"
+  inscription: "Une vague \xB7 une \xE9toile \xB7 un croissant \xB7 une feuille"
+  inscriptionIsFictional: 1
+  narrative: "Aux angles de la lanterne du guetteur, deux moiti\xE9s de laiton se rejoignent en quatre figures enti\xE8res : une vague, une \xE9toile, un croissant, une feuille. Am Salah les appelle les quatre lumi\xE8res.\n\nSon p\xE8re, le ma\xE2lem Brahim, les a grav\xE9es sur la serrure de Bab Essahraa, la grande porte au bout de la terrasse panoramique : elle ne s'ouvre pas avec une cl\xE9, mais avec ce qu'on a compris du village. Le tour de la lanterne ne dit pas leur ordre. Le ma\xE2lem ne l'a confi\xE9 \xE0 personne : il l'a \xAB clou\xE9 \xBB sur les portes des passages."
+  historicalNote: "Fiction du jeu : le ma\xE2lem Brahim, Bab Essahraa et son m\xE9canisme sont invent\xE9s, inspir\xE9s de l'artisanat tunisien (laiton ajour\xE9 des lanternes, clous des portes). Ce ne sont pas des faits historiques."
