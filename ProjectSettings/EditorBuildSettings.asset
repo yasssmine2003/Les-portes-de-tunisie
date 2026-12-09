@@ -17,5 +17,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/SidiBou/Scenes/SidiBou_RueDesArtisans.unity
     guid: fefa72b7ef904b24a8c341e9baecf092
+  - enabled: 1
+    path: Assets/Sahara/Scenes/Sahara_GrandErg_Douz.unity
+    guid: e12a5b36dc9a5b44d93662cb61733a03
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

@@ -133,7 +133,9 @@ namespace PortesDeTunisie
             if (Mathf.Abs(mv.x) > 0.6f && Mathf.Abs(mv.x) > Mathf.Abs(mv.y))
             {
                 _lastNav = Time.unscaledTime;
-                SetTab((Tab + (mv.x > 0 ? 1 : TabNames.Length - 1)) % TabNames.Length);
+                int t = Tab;
+                do t = (t + (mv.x > 0 ? 1 : TabNames.Length - 1)) % TabNames.Length; while (!_tabs[t].gameObject.activeSelf && t != Tab);
+                SetTab(t);
                 UIAudio.Play(UIAudio.Cue.Select);
             }
             else if (Mathf.Abs(mv.y) > 0.5f && _rows.Count > 0)
@@ -143,9 +145,25 @@ namespace PortesDeTunisie
             }
         }
 
+        /// <summary>Onglets selon la région : la médina (quatre onglets) ou une région à souvenirs (Découvertes, Souvenirs, Objets précieux).</summary>
+        void AppliquerRegion()
+        {
+            var reg = JournalRegion.Instance;
+            int[] visibles = reg != null ? new[] { 0, 1, 3 } : new[] { 0, 1, 2, 3 };
+            for (int i = 0; i < _tabs.Count; i++)
+            {
+                int k = System.Array.IndexOf(visibles, i);
+                _tabs[i].gameObject.SetActive(k >= 0);
+                _tabs[i].text = reg != null && i == 1 ? reg.memoryTabName : reg != null && i == 3 ? "Objets précieux" : TabNames[i];
+                if (k >= 0) _tabs[i].rectTransform.anchoredPosition = new Vector2((k - (visibles.Length - 1) / 2f) * 290, 0);
+            }
+            if (!_tabs[Tab].gameObject.activeSelf) Tab = 0;
+        }
+
         public void Open()
         {
             IsOpen = true;
+            AppliquerRegion();
             GameState.Lock();
             SetTab(Tab);
             _group.gameObject.SetActive(true);
@@ -183,10 +201,23 @@ namespace PortesDeTunisie
             {
                 case 0:
                 {
-                    var entries = DiscoveryJournal.Instance != null ? DiscoveryJournal.Instance.Entries : new List<DiscoveryData>();
-                    _count.text = entries.Count == 0 ? "MÉDINA DE TUNIS" : $"MÉDINA DE TUNIS   ·   {entries.Count} découverte{(entries.Count > 1 ? "s" : "")}";
+                    var reg = JournalRegion.Instance;
+                    var entries = DiscoveryJournal.Instance != null ? DiscoveryJournal.Instance.Entries.Where(e => reg == null || e.category != reg.memoryCategory).ToList() : new List<DiscoveryData>();
+                    string titre = reg != null ? reg.regionTitle : "MÉDINA DE TUNIS";
+                    _count.text = entries.Count == 0 ? titre : $"{titre}   ·   {entries.Count} découverte{(entries.Count > 1 ? "s" : "")}";
                     foreach (var e in entries) { var d = e; AddRow(d.category, d.title, () => _card.Fill(d)); }
-                    _empty.text = "Vos découvertes apparaîtront ici.\nApprochez-vous des portes, des inscriptions\net des objets de la médina, puis appuyez sur [E].";
+                    _empty.text = reg != null ? reg.discoveriesEmpty : "Vos découvertes apparaîtront ici.\nApprochez-vous des portes, des inscriptions\net des objets de la médina, puis appuyez sur [E].";
+                    break;
+                }
+                case 1 when JournalRegion.Instance != null:
+                {
+                    // les souvenirs de la région, dans l'ordre où ils ont été vécus ; ceux à venir ne sont pas dévoilés
+                    var reg = JournalRegion.Instance;
+                    var souv = DiscoveryJournal.Instance != null ? DiscoveryJournal.Instance.Entries.Where(e => e.category == reg.memoryCategory).ToList() : new List<DiscoveryData>();
+                    int reste = Mathf.Max(0, reg.memoryTotal - souv.Count);
+                    _count.text = $"{reg.memoryTitle}   ·   {souv.Count} / {reg.memoryTotal}" + (reste > 0 ? $"   ·   {reste} encore à vivre" : "   ·   complète");
+                    for (int i = 0; i < souv.Count; i++) { var d = souv[i]; int n = i + 1; AddRow($"Souvenir {n}", d.title, () => FillMemory(d, n)); }
+                    _empty.text = reg.memoriesEmpty;
                     break;
                 }
                 case 1:
@@ -225,7 +256,7 @@ namespace PortesDeTunisie
                         var p = f; bool owned = cm.HasFragment(p);
                         AddRow(owned ? $"{p.studs.Count} clous" : "Fragment manquant", owned ? p.nameFr : "Motif inconnu", () => FillFragment(p, owned), !owned);
                     }
-                    _empty.text = "Les fragments de porte se gagnent en réussissant les défis.";
+                    _empty.text = JournalRegion.Instance != null ? JournalRegion.Instance.itemsEmpty : "Les fragments de porte se gagnent en réussissant les défis.";
                     break;
                 }
             }
@@ -306,6 +337,17 @@ namespace PortesDeTunisie
             }
             _gBody.text = owned ? c.history : "Réussissez un défi de la médina pour la découvrir.";
             _gFoot.text = owned && !string.IsNullOrWhiteSpace(c.secret) ? c.secret : "";
+        }
+
+        void FillMemory(DiscoveryData d, int n)
+        {
+            ClearGeneric();
+            var reg = JournalRegion.Instance;
+            _gCategory.text = $"{(reg != null ? reg.memoryCategory : "Souvenir").ToUpperInvariant()}   ·   {n}";
+            _gTitle.text = d.title;
+            _gTitleAr.text = "";
+            _gBody.text = d.narrative;
+            _gFoot.text = string.IsNullOrWhiteSpace(d.historicalNote) ? "" : d.historicalNote;
         }
 
         void FillItem(KeyItemData it)

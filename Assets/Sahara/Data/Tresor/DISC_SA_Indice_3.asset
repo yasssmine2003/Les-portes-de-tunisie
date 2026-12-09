@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23da147239d46914eb0240501cf650c4, type: 3}
+  m_Name: DISC_SA_Indice_3
+  m_EditorClassIdentifier: Assembly-CSharp::PortesDeTunisie.DiscoveryData
+  id: sahara.indice.3
+  title: Le coffret de l'oasis
+  category: Signe III
+  region: Le Sahara
+  inscription: "\xAB Tu as trouv\xE9 l'eau qui nourrit le d\xE9sert. Mais pour voir ce que le sable cache, il faut prendre de la hauteur. Monte jusqu'au sommet qui domine les dunes. L\xE0-haut, le dernier secret t'attend. \xBB"
+  inscriptionIsFictional: 1
+  narrative: "Pr\xE8s de l'abri des voyageurs, un petit coffret de bois us\xE9 attend sur une pierre plate. Sur son couvercle, l'\xE9toile et trois points : le troisi\xE8me signe. Il faut maintenant prendre de la hauteur : le sommet de la grande dune domine tout l'erg."
+  historicalNote: "Ksar Ghilane est une oasis aux portes du Grand Erg oriental, n\xE9e d'une source qui jaillit au milieu des dunes. Caravanes et voyageurs s'y arr\xEAtent depuis longtemps pour l'eau et l'ombre des palmiers.\n\nReconstitution : le coffret et son message sont invent\xE9s pour le jeu."

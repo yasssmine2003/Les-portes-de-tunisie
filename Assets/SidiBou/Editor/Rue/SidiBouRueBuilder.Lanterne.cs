@@ -30,7 +30,6 @@ namespace PortesDeTunisie.SidiBou.EditorTools
         static readonly string[] NomsPlaques = { "Poisson", "Cypres", "Soleil", "Goutte" };
         static readonly string[] NomsPlaquesFr = { "Poisson", "Cyprès", "Soleil", "Goutte" };
         static readonly int[,] BordsPlaques = { { 0, 3 }, { 1, 0 }, { 2, 1 }, { 3, 2 } };
-        static readonly string[] VentsAr = { "بحري", "شرقي", "قبلي", "غربي" };
 
         /// <summary>Normale extérieure de la fenêtre j dans le repère du plateau (0 = -Z, puis sens horaire vu de dessus).</summary>
         static Vector3 NormaleFenetre(int j) => Quaternion.Euler(0, 180f + 90f * j, 0) * Vector3.forward;
@@ -66,14 +65,13 @@ namespace PortesDeTunisie.SidiBou.EditorTools
             var g = new GeoSB(1);
             g.Tour(0, new[] { new Vector2(0.15f, 0f), new Vector2(0.215f, 0f), new Vector2(0.215f, 0.045f), new Vector2(0.15f, 0.045f), new Vector2(0.15f, 0f) }, Matrix4x4.identity, 48, false, false);
             g.VersObjet("Rebord_DesVents", racine, "lanterne_rebord", new[] { mBois });
-            var amiri = AssetDatabase.LoadAssetAtPath<Font>("Assets/_Project/UI/Fonts/Amiri-Regular.ttf");
             var cormorant = AssetDatabase.LoadAssetAtPath<Font>("Assets/_Project/UI/Fonts/CormorantGaramond-Italic.ttf");
             var marques = new Transform[4];
             for (int k = 0; k < 4; k++)
             {
                 var d = NormaleFenetre(k);
                 // incrustation claire (os, laiton) sur le dessus du rebord, lisible depuis l'extérieur ; le nom latin sur la tranche
-                var tm = Texte($"Vent_{LanternChallenge.WindFr[k]}", racine, ArabicText.Fix(VentsAr[k]), amiri, 90, 0.0042f, new Color(0.97f, 0.86f, 0.58f));
+                var tm = Texte($"Vent_{LanternChallenge.WindFr[k]}", racine, LanternChallenge.WindFr[k].ToUpperInvariant(), cormorant, 70, 0.0034f, new Color(0.97f, 0.86f, 0.58f));
                 tm.transform.localPosition = d * 0.183f + Vector3.up * 0.0462f;
                 tm.transform.localRotation = Quaternion.LookRotation(Vector3.down, -d);
                 var lat = Texte($"Vent_{LanternChallenge.WindFr[k]}_Latin", racine, LanternChallenge.WindFr[k].ToUpperInvariant(), cormorant, 70, 0.0024f, new Color(0.97f, 0.88f, 0.64f));
@@ -423,7 +421,7 @@ namespace PortesDeTunisie.SidiBou.EditorTools
             string chemin = $"{DossierDefis}/CH_SB_Atelier_Lanterne.asset";
             var d = AssetDatabase.LoadAssetAtPath<ChallengeData>(chemin);
             if (d == null) { d = ScriptableObject.CreateInstance<ChallengeData>(); AssetDatabase.CreateAsset(d, chemin); }
-            d.id = "sidibou.atelier"; d.titleFr = "La lanterne inachevée"; d.titleAr = "الفانوس الناقص";
+            d.id = "sidibou.atelier"; d.titleFr = "La lanterne inachevée"; d.titleAr = "";
             d.location = "Atelier d'Am Salah, le cagier"; d.region = "sidibou"; d.order = 1;
             d.description = "Monter les quatre plaques de laiton de la lanterne du guetteur : à chaque angle, deux moitiés de figure doivent se rejoindre, et le poisson doit regarder la mer.";
             d.hostName = "Am Salah";
@@ -437,11 +435,11 @@ namespace PortesDeTunisie.SidiBou.EditorTools
             {
                 new("Am Salah", "Le guetteur l'aurait vue depuis la mer, celle-là. Elle est à toi, ya weldi : c'est toi qui l'as finie."),
                 new("Am Salah", "Une vague, une étoile, un croissant, une feuille… Les quatre lumières. Mon père, le maâlem Brahim, les a gravées sur la serrure de Bab Essahraa, la grande porte au bout de la terrasse.",
-                    "موجة، نجمة، هلال، ورقة… الأنوار الأربعة. بابا، المعلّم إبراهيم، نقشها على قفل باب الصحراء."),
+                    ""),
                 new("Am Salah", "Il disait que cette porte ne s'ouvre pas avec une clé, mais avec ce qu'on a compris du village. Leur ordre, il ne l'a dit à personne… il l'a cloué sur les portes des passages.",
-                    "كان يقول إنّ الباب هذا ما يتحلّش بمفتاح. الترتيب ما قالو لحدّ… سمّرو على أبواب الزناقي."),
+                    ""),
                 new("Am Salah", "Et sans verres, le vent du large l'éteindra au premier souffle. Je te la garde ici en attendant."),
-                new("", "Nouvel objectif : trouver l'ordre des quatre lumières sur les portes du village.", "هدف جديد: لقى ترتيب الأنوار الأربعة على أبواب البلاد."),
+                new("", "Nouvel objectif : trouver l'ordre des quatre lumières sur les portes du village.", ""),
             };
             d.beyCongrats = "";
             d.fragment = null; d.heritageCard = null;
@@ -466,7 +464,7 @@ namespace PortesDeTunisie.SidiBou.EditorTools
             var item = AssetDatabase.LoadAssetAtPath<KeyItemData>(CheminObjetLanterne);
             if (item == null) { item = ScriptableObject.CreateInstance<KeyItemData>(); AssetDatabase.CreateAsset(item, CheminObjetLanterne); }
             item.id = "item.fanous.manar";
-            item.nameFr = "La lanterne du guetteur"; item.nameAr = "فانوس المنار";
+            item.nameFr = "La lanterne du guetteur"; item.nameAr = "";
             item.category = "Objet précieux";
             item.description = "Le fanous que le père d'Am Salah avait commencé pour le guetteur du Manar. Ses quatre plaques de laiton sont montées : le poisson regarde la mer, et ses angles dessinent les quatre lumières (vague, étoile, croissant, feuille). Il lui manque encore ses verres ; Am Salah la garde sur son établi en attendant.";
             item.historyNote = "Le fanous, lanterne d'armature et de parois ajourées, est commun à tout le monde arabe. Le cap de Sidi Bou Saïd s'appelait Jebel el-Manar, « la montagne du phare ». La lanterne du guetteur et son histoire sont des inventions du jeu.";

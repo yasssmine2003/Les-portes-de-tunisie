@@ -400,6 +400,7 @@ namespace PortesDeTunisie
         {
             var input = InputReader.Instance;
             if (input == null) return;
+            if (config == null && !IsOpen) return;   // scène sans carte des portes (le Sahara a sa propre carte, touche M)
             bool otherScreen = (DialogueView.Instance != null && DialogueView.Instance.IsOpen) || (InscriptionView.Instance != null && InscriptionView.Instance.IsOpen);
             if (!IsOpen)
             {

@@ -132,7 +132,7 @@ namespace PortesDeTunisie.SidiBou.EditorTools
             door.arrivalId = "medina.retour";
             door.crossedFlag = RetourMedinaFranchi;
             door.phraseFr = "Retour à la médina de Tunis";
-            door.phraseAr = "العودة إلى مدينة تونس";
+            door.phraseAr = "";
             door.discovery = dRetour;
             door.range = 2.0f; door.maxFacingAngle = 75f;
             var anchor = Groupe("Invite", go); anchor.position = W(0, 2.05f, -0.3f);
@@ -194,7 +194,7 @@ namespace PortesDeTunisie.SidiBou.EditorTools
             var fin = Groupe("CM_Arrivee_Village_Fin", g);
             fin.SetPositionAndRotation(new Vector3(0.3f, 2.75f, -2.7f), Quaternion.LookRotation(new Vector3(-0.3f, 2.6f, 14f) - new Vector3(0.3f, 2.75f, -2.7f)));
             ap.villageEnd = fin;
-            ap.titleFr = "SIDI BOU SAÏD — LE VILLAGE BLEU"; ap.titleAr = "سيدي بو سعيد"; ap.subtitle = "Chapitre II";
+            ap.titleFr = "SIDI BOU SAÏD — LE VILLAGE BLEU"; ap.titleAr = ""; ap.subtitle = "Chapitre II";
             ap.chapterEntry = entree;
             ap.objectiveTitle = "NOUVEL OBJECTIF  ·  [J] CARNET";
             ap.objectiveText = "Explorer le village : ses portes, ses ateliers, son café";

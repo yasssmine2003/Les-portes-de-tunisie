@@ -55,21 +55,9 @@ namespace PortesDeTunisie.SidiBou.EditorTools
 
             Vector3 W(float x, float y, float z) => portail.TransformPoint(new Vector3(x, y, z));
             var go = Groupe("PorteSuivante_DeLaCrique", _jeu); go.position = W(0, 0, -0.75f);
-            var sd = go.gameObject.AddComponent<SealedDoor>();
-            sd.doorId = PorteSuivanteId;
-            sd.prompt = "Examiner la porte de la crique";
-            sd.message = "La barre de fer ne bouge pas, le cadenas est mangé de rouille. Au-delà, un escalier descend vers la mer… Ce chemin-là s'ouvrira plus tard.";
-            sd.discovery = d;
-            sd.range = 2.0f; sd.maxFacingAngle = 75f;
             var a = Groupe("Invite", go); a.position = W(0, 2.15f, -0.2f);
-            sd.promptAnchor = a;
-            var vantail = porte.GetComponentsInChildren<Transform>(true);
-            foreach (var t in vantail) if (t.name.Contains("vantail") || t.name.StartsWith("Vantail")) { sd.leafLeft = t; break; }
-            var src = go.gameObject.AddComponent<AudioSource>();
-            src.playOnAwake = false; src.spatialBlend = 0.8f; src.minDistance = 2f; src.maxDistance = 20f; src.rolloffMode = AudioRolloffMode.Linear;
-            sd.source = src;
-            AudioPortes.Ensure();
-            sd.rattle = AudioPortes.Load("DOOR_Cliquetis");
+            // la porte du désert : porte de voyage fermée par la barre et le cadenas (clé du désert)
+            { var pd = ConfigurerPorteDuDesert(go.gameObject, portail, d, cams); DeuxSens(portail, pd, pd.camWide.transform.parent); }
 
             // le repère historique de la suite du chemin suit la porte
             var vieux = _jeu.Find("NextDoorSpot"); if (vieux) Object.DestroyImmediate(vieux.gameObject);

@@ -1,0 +1,6 @@
+Textures de sol du Sahara (Assets/Sahara/Art/Textures/Sol)
+Sources : Poly Haven (https://polyhaven.com), licence CC0 1.0 (domaine public), auteur Rob Tuytel.
+  aerial_beach_01, sand_03, sandy_gravel_02 (cartes 2K : diffuse, normale OpenGL, rugosité, déplacement, occlusion).
+Transformations : teinte vers le sable du Grand Erg Oriental, suppression des basses fréquences de luminance
+(anti-répétition), carte de masque URP regroupée (R métal, G occlusion, B hauteur, A lissé).
+Script de préparation : Tools non versionné ; refaire depuis les fichiers Poly Haven si besoin.

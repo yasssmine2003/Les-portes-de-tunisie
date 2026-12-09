@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PortesDeTunisie.ChallengeData
   id: sidibou.atelier
   titleFr: "La lanterne inachev\xE9e"
-  titleAr: "\u0627\u0644\u0641\u0627\u0646\u0648\u0633 \u0627\u0644\u0646\u0627\u0642\u0635"
+  titleAr: 
   location: Atelier d'Am Salah, le cagier
   region: sidibou
   order: 1
@@ -36,16 +36,16 @@ MonoBehaviour:
     textAr: 
   - speaker: Am Salah
     text: "Une vague, une \xE9toile, un croissant, une feuille\u2026 Les quatre lumi\xE8res. Mon p\xE8re, le ma\xE2lem Brahim, les a grav\xE9es sur la serrure de Bab Essahraa, la grande porte au bout de la terrasse."
-    textAr: "\u0645\u0648\u062C\u0629\u060C \u0646\u062C\u0645\u0629\u060C \u0647\u0644\u0627\u0644\u060C \u0648\u0631\u0642\u0629\u2026 \u0627\u0644\u0623\u0646\u0648\u0627\u0631 \u0627\u0644\u0623\u0631\u0628\u0639\u0629. \u0628\u0627\u0628\u0627\u060C \u0627\u0644\u0645\u0639\u0644\u0651\u0645 \u0625\u0628\u0631\u0627\u0647\u064A\u0645\u060C \u0646\u0642\u0634\u0647\u0627 \u0639\u0644\u0649 \u0642\u0641\u0644 \u0628\u0627\u0628 \u0627\u0644\u0635\u062D\u0631\u0627\u0621."
+    textAr: "\u2026  .        ."
   - speaker: Am Salah
     text: "Il disait que cette porte ne s'ouvre pas avec une cl\xE9, mais avec ce qu'on a compris du village. Leur ordre, il ne l'a dit \xE0 personne\u2026 il l'a clou\xE9 sur les portes des passages."
-    textAr: "\u0643\u0627\u0646 \u064A\u0642\u0648\u0644 \u0625\u0646\u0651 \u0627\u0644\u0628\u0627\u0628 \u0647\u0630\u0627 \u0645\u0627 \u064A\u062A\u062D\u0644\u0651\u0634 \u0628\u0645\u0641\u062A\u0627\u062D. \u0627\u0644\u062A\u0631\u062A\u064A\u0628 \u0645\u0627 \u0642\u0627\u0644\u0648 \u0644\u062D\u062F\u0651\u2026 \u0633\u0645\u0651\u0631\u0648 \u0639\u0644\u0649 \u0623\u0628\u0648\u0627\u0628 \u0627\u0644\u0632\u0646\u0627\u0642\u064A."
+    textAr: ".    \u2026    ."
   - speaker: Am Salah
     text: "Et sans verres, le vent du large l'\xE9teindra au premier souffle. Je te la garde ici en attendant."
     textAr: 
   - speaker: 
     text: "Nouvel objectif : trouver l'ordre des quatre lumi\xE8res sur les portes du village."
-    textAr: "\u0647\u062F\u0641 \u062C\u062F\u064A\u062F: \u0644\u0642\u0649 \u062A\u0631\u062A\u064A\u0628 \u0627\u0644\u0623\u0646\u0648\u0627\u0631 \u0627\u0644\u0623\u0631\u0628\u0639\u0629 \u0639\u0644\u0649 \u0623\u0628\u0648\u0627\u0628 \u0627\u0644\u0628\u0644\u0627\u062F."
+    textAr: .
   beyCongrats: 
   fragment: {fileID: 0}
   heritageCard: {fileID: 0}

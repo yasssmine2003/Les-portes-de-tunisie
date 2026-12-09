@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23da147239d46914eb0240501cf650c4, type: 3}
+  m_Name: SOUV_SA_Dromadaires
+  m_EditorClassIdentifier: Assembly-CSharp::PortesDeTunisie.DiscoveryData
+  id: sahara.souvenir.dromadaires
+  title: Les compagnons des caravanes
+  category: Souvenir du Sahara
+  region: Le Sahara
+  inscription: 
+  inscriptionIsFictional: 0
+  narrative: "Ils l\xE8vent \xE0 peine la t\xEAte \xE0 ton passage. Patients et sobres, les dromadaires ont port\xE9 pendant des si\xE8cles les hommes, l'eau et les marchandises \xE0 travers le d\xE9sert."
+  historicalNote: 

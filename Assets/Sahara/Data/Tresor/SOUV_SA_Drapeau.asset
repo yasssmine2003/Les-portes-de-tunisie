@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23da147239d46914eb0240501cf650c4, type: 3}
+  m_Name: SOUV_SA_Drapeau
+  m_EditorClassIdentifier: Assembly-CSharp::PortesDeTunisie.DiscoveryData
+  id: sahara.souvenir.drapeau
+  title: Ce que le sable gardait
+  category: Souvenir du Sahara
+  region: Le Sahara
+  inscription: 
+  inscriptionIsFictional: 0
+  narrative: "Dans le coffre, ni or ni pierres pr\xE9cieuses : un drapeau rouge et blanc, qui s'est d\xE9pli\xE9 au vent du d\xE9sert. Le voyageur l'a plant\xE9 l\xE0 o\xF9 le sable l'avait gard\xE9, et compris ce qu'\xE9tait le tr\xE9sor."
+  historicalNote: 

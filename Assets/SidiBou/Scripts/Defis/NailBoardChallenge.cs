@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 namespace PortesDeTunisie.SidiBou
@@ -19,6 +20,7 @@ namespace PortesDeTunisie.SidiBou
         /// <summary>Les quatre lumières ; l'indice est aussi la case attendue (0 = case 1).</summary>
         public enum Sym { Feuille, Croissant, Vague, Etoile }
         public static readonly string[] SymFr = { "la feuille", "le croissant", "la vague", "l'étoile" };
+        static readonly string[] SymCourt = { "feuille", "croissant", "vague", "étoile" };
 
         [Header("Planche")]
         [Tooltip("Poinçons, indexés par symbole.")]
@@ -37,7 +39,9 @@ namespace PortesDeTunisie.SidiBou
         [Header("Récompense")]
         public DiscoveryData orderDiscovery;
         public string orderFlag = "sidibou.ordre";
-        public string objectiveFlag = "sidibou.objectif.couleurs";
+        public string objectiveFlag = "";
+        [Tooltip("Clé remise à la réussite (une seule fois) : elle ouvre la porte du désert.")]
+        public KeyItemData reward;
 
         [Header("Textes")]
         [TextArea(1, 3)] public string lineMissing = "Il manque des poinçons : chaque case doit en recevoir un.";
@@ -63,7 +67,11 @@ namespace PortesDeTunisie.SidiBou
             if (mallet) { _malletRest = mallet.localRotation; _malletRestPos = mallet.localPosition; }
             if (selector) selector.gameObject.SetActive(false);
             var cm = ChallengeManager.Instance;
-            if (cm != null && data != null && cm.State(data) == ChallengeState.Completed) ApplySolved();
+            if (cm != null && data != null && cm.State(data) == ChallengeState.Completed)
+            {
+                ApplySolved();
+                if (reward != null && !reward.Owned) SaveSystem.AddItem(reward.id);   // défi réussi avant l'ajout de la clé
+            }
         }
 
         /// <summary>État final : les poinçons enfoncés dans l'ordre, le volet ouvert.</summary>
@@ -107,6 +115,17 @@ namespace PortesDeTunisie.SidiBou
             int nav = nx != 0 ? nx * 10 : ny;
             if (nav != _navHeld) { _navHeld = nav; _nextNav = Time.time + 0.45f; Nav(nx, ny); }
             else if (nav != 0 && Time.time > _nextNav) { _nextNav = Time.time + 0.3f; Nav(nx, ny); }
+            // raccourcis : [1]..[4] posent directement le poinçon dans la case choisie, [Retour] la vide, [Espace]/[Entrée] frappent
+            var kb = Keyboard.current;
+            if (kb != null)
+            {
+                if (kb.digit1Key.wasPressedThisFrame || kb.numpad1Key.wasPressedThisFrame) Place(0);
+                else if (kb.digit2Key.wasPressedThisFrame || kb.numpad2Key.wasPressedThisFrame) Place(1);
+                else if (kb.digit3Key.wasPressedThisFrame || kb.numpad3Key.wasPressedThisFrame) Place(2);
+                else if (kb.digit4Key.wasPressedThisFrame || kb.numpad4Key.wasPressedThisFrame) Place(3);
+                else if (kb.backspaceKey.wasPressedThisFrame || kb.deleteKey.wasPressedThisFrame) { if (_slot[_cursor] >= 0) { Set(_cursor, -1); Play(clipPick, 0.4f, 0.9f); } }
+                else if (kb.spaceKey.wasPressedThisFrame || kb.enterKey.wasPressedThisFrame) { Strike(); return; }
+            }
             if (input.InteractPressed) Strike();
             else if (input.ClickPressed) Click(input.PointerPosition);
         }
@@ -138,9 +157,30 @@ namespace PortesDeTunisie.SidiBou
             RefreshUi();
         }
 
+        /// <summary>Pose le poinçon sym dans la case choisie, puis passe à la case vide suivante.</summary>
+        public void Place(int sym)
+        {
+            if (_busy) return;
+            Set(_cursor, sym);
+            Play(clipPick, 0.6f, Random.Range(0.95f, 1.08f));
+            for (int k = 1; k <= 4; k++) { int s = (_cursor + k) % 4; if (_slot[s] < 0) { _cursor = s; break; } }
+            RefreshUi();
+        }
+
         void Click(Vector2 screen)
         {
             var cam = Camera.main; if (cam == null) return;
+            // un poinçon resté sur la tablette : il va dans la case choisie
+            float bp = 70f; int pick = -1;
+            for (int sym = 0; sym < 4; sym++)
+            {
+                if (punches[sym] == null || System.Array.IndexOf(_slot, sym) >= 0) continue;
+                var q = cam.WorldToScreenPoint(punches[sym].position);
+                if (q.z <= 0) continue;
+                float dq = Vector2.Distance(screen, q);
+                if (dq < bp) { bp = dq; pick = sym; }
+            }
+            if (pick >= 0) { Place(pick); return; }
             float best = 90f; int hit = -1;
             for (int s = 0; s < 4; s++)
             {
@@ -149,7 +189,13 @@ namespace PortesDeTunisie.SidiBou
                 float d = Vector2.Distance(screen, p);
                 if (d < best) { best = d; hit = s; }
             }
-            if (hit >= 0) { _cursor = hit; Cycle(hit, 1); return; }
+            // clic sur une case : la choisir ; clic sur la case déjà choisie et garnie : rendre son poinçon à la tablette
+            if (hit >= 0)
+            {
+                if (hit == _cursor && _slot[hit] >= 0) { Set(hit, -1); Play(clipPick, 0.4f, 0.9f); }
+                else { _cursor = hit; Play(clipPick, 0.25f, 1.3f); RefreshUi(); }
+                return;
+            }
             if (mallet != null)
             {
                 var m = cam.WorldToScreenPoint(mallet.position);
@@ -235,6 +281,11 @@ namespace PortesDeTunisie.SidiBou
                 else SaveSystem.AddUnique(SaveSystem.Data.flags, orderFlag);
             }
             if (!string.IsNullOrEmpty(objectiveFlag)) SaveSystem.AddUnique(SaveSystem.Data.flags, objectiveFlag);
+            if (reward != null && SaveSystem.AddItem(reward.id))
+            {
+                var toast = FindAnyObjectByType<ToastView>();
+                if (toast != null) toast.Enqueue("OBJET OBTENU  ·  " + reward.nameFr.ToUpperInvariant(), reward.obtainedMessage);
+            }
             SaveSystem.Save();
         }
 
@@ -283,10 +334,10 @@ namespace PortesDeTunisie.SidiBou
         void BuildUi()
         {
             if (_panel != null || GameUI.CanvasRoot == null) return;
-            _panel = UIFactory.Place(UIFactory.Rect("PlancheBandeau", GameUI.CanvasRoot), new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 26), new Vector2(1180, 104));
+            _panel = UIFactory.Place(UIFactory.Rect("PlancheBandeau", GameUI.CanvasRoot), new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 92), new Vector2(1240, 112));   // au-dessus du bandeau des touches du jeu
             var bg = UIFactory.Image(_panel, "Bg", null, new Color(0.08f, 0.05f, 0.03f, 0.72f));
             UIFactory.Stretch(bg.rectTransform);
-            _caption = UIFactory.Label(_panel, "Choix", "", 24, new Color(1f, 0.93f, 0.78f), TextAnchor.MiddleCenter, false, FontStyle.Bold);
+            _caption = UIFactory.Label(_panel, "Choix", "", 28, new Color(1f, 0.93f, 0.78f), TextAnchor.MiddleCenter, false, FontStyle.Bold);
             UIFactory.Place(_caption.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -8), new Vector2(1140, 34));
             _controls = UIFactory.Label(_panel, "Touches", "", 18, new Color(0.95f, 0.86f, 0.68f), TextAnchor.MiddleCenter, false);
             UIFactory.Place(_controls.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 8), new Vector2(1140, 56));
@@ -297,9 +348,18 @@ namespace PortesDeTunisie.SidiBou
         {
             if (_caption == null) return;
             if (_busy) { _caption.text = "Le maillet frappe…"; _controls.text = ""; return; }
-            int v = _slot[_cursor];
-            _caption.text = $"Case {_cursor + 1} : " + (v < 0 ? "vide" : $"poinçon de {SymFr[v]}");
-            _controls.text = "[Q][D] choisir la case   ·   [Z][S] changer de poinçon   ·   [E] frapper au maillet   ·   [H] indice   ·   [Échap] quitter\nSouris : clic sur une case ou sur le maillet";
+            // les quatre cases d'un coup d'œil, la case choisie entre crochets
+            var sb = new System.Text.StringBuilder();
+            for (int s = 0; s < 4; s++)
+            {
+                string n = _slot[s] < 0 ? "—" : SymCourt[_slot[s]];
+                sb.Append(s == _cursor ? $"<color=#FFD27A>[ {s + 1} : {n} ]</color>" : $"{s + 1} : {n}");
+                if (s < 3) sb.Append("     ");
+            }
+            if (Full) sb.Append("     ·     <color=#FFD27A>[E] frapper</color>");
+            _caption.supportRichText = true;
+            _caption.text = sb.ToString();
+            _controls.text = "[1] feuille  [2] croissant  [3] vague  [4] étoile : poser dans la case choisie   ·   [Q][D] changer de case   ·   [Retour] vider   ·   [E] / [Espace] frapper   ·   [H] indice   ·   [Échap] quitter\nSouris : clic sur un poinçon de la tablette pour le poser, sur une case pour la choisir, sur le maillet pour frapper";
         }
 
         void Say(string line) { if (DialogueView.Instance != null) DialogueView.Instance.Say("", line, 4.5f); }

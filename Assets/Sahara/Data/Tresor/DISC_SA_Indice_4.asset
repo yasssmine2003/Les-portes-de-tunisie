@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23da147239d46914eb0240501cf650c4, type: 3}
+  m_Name: DISC_SA_Indice_4
+  m_EditorClassIdentifier: Assembly-CSharp::PortesDeTunisie.DiscoveryData
+  id: sahara.indice.4
+  title: "L'\xE9clat de tablette du sommet"
+  category: Signe IV
+  region: Le Sahara
+  inscription: "\xAB Regarde les dunes qui s'\xE9tendent devant toi. L\xE0 o\xF9 deux grandes dunes se rejoignent, \xE0 l'abri du vent, repose ce que tu cherches. Descends vers leur rencontre. Le sable garde le dernier h\xE9ritage. \xBB"
+  inscriptionIsFictional: 1
+  narrative: "Au sommet, un \xE9clat de tablette repose sur un petit cairn, tourn\xE9 vers le nord-nord-est. Quatre points : le dernier signe. Devant toi, deux grandes dunes se rejoignent ; leurs versants abrupts dessinent un creux \xE0 l'abri du vent."
+  historicalNote: "Une dune a un versant doux, face au vent, et un versant abrupt sous le vent, o\xF9 le sable glisse et se d\xE9pose : la face d'avalanche. L\xE0 o\xF9 deux dunes se rencontrent, leurs faces abrit\xE9es forment des creux prot\xE9g\xE9s du vent.\n\nReconstitution : le cairn et l'\xE9clat grav\xE9 sont invent\xE9s pour le jeu."

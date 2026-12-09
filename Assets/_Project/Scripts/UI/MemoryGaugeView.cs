@@ -92,6 +92,26 @@ namespace PortesDeTunisie
         }
 
         void OnMemory(float v) { _target = v; _wake = 4f; }
+
+        // ---- région sans défis de portes (le Sahara) : la jauge est alimentée de l'extérieur, une pastille par souvenir
+        string _extLabel; readonly List<Image> _extSlots = new();
+
+        /// <summary>Alimente la jauge depuis une autre mémoire que celle des défis (ex. « MÉMOIRE DU SAHARA »).</summary>
+        public void SetExternal(string label, int owned, int total, bool wake)
+        {
+            if (ChallengeManager.Instance != null) return;
+            _extLabel = label; _label.text = label;
+            while (_extSlots.Count < total)
+            {
+                var dot = UIFactory.Image(_slotsRow, "Souvenir_" + _extSlots.Count, UIFactory.Theme != null ? UIFactory.Theme.medallion : null, Color.white);
+                UIFactory.Place(dot.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(_extSlots.Count * 40, 0), new Vector2(30, 30));
+                _extSlots.Add(dot);
+            }
+            for (int i = 0; i < _extSlots.Count; i++)
+                _extSlots[i].color = i < owned ? new Color(1f, 0.62f, 0.16f, 1f) : new Color(0.32f, 0.22f, 0.12f, 0.55f);
+            _target = total > 0 ? owned / (float)total : 0f;
+            if (!wake) _shown = _target; else _wake = 4f;
+        }
         void OnFragment(DoorPatternData p) => _wake = 4f;
 
         /// <summary>Appelé par l'effet de récompense quand le fragment volant atteint sa case.</summary>
@@ -99,6 +119,11 @@ namespace PortesDeTunisie
 
         void Update()
         {
+            if (ChallengeManager.Instance == null && _extLabel == null)
+            {   // aucune mémoire à montrer dans cette région : la jauge reste cachée (plus de « Médina » hors de la médina)
+                _group.alpha = Mathf.MoveTowards(_group.alpha, 0f, Time.unscaledDeltaTime / 0.6f);
+                return;
+            }
             _shown = Mathf.MoveTowards(_shown, _target, Time.unscaledDeltaTime * 0.35f);
             _fill.anchorMax = new Vector2(_shown, 1);
             _percent.text = $"{Mathf.RoundToInt(_shown * 100)} %";

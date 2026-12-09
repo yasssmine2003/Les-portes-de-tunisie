@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23da147239d46914eb0240501cf650c4, type: 3}
+  m_Name: DISC_SA_Tresor
+  m_EditorClassIdentifier: Assembly-CSharp::PortesDeTunisie.DiscoveryData
+  id: sahara.tresor.drapeau
+  title: "Le dernier h\xE9ritage"
+  category: "Tr\xE9sor"
+  region: Le Sahara
+  inscription: "Certains tr\xE9sors ne se mesurent pas \xE0 leur richesse. Ils traversent le temps, les g\xE9n\xE9rations et les fronti\xE8res. Ils portent les souvenirs de ceux qui nous ont pr\xE9c\xE9d\xE9s et l'espoir de ceux qui viendront apr\xE8s nous. Le v\xE9ritable tr\xE9sor de cette terre n'a jamais \xE9t\xE9 cach\xE9 dans le sable. Il \xE9tait dans ce qu'elle repr\xE9sente pour nous.\n\nLA TUNISIE, NOTRE TR\xC9SOR."
+  inscriptionIsFictional: 1
+  narrative: "Au creux des deux dunes, le coffre ancien gardait un drapeau soigneusement pli\xE9 : rouge, frapp\xE9 d'un disque blanc portant un croissant et une \xE9toile rouges. Le voyageur l'a vu se d\xE9plier au vent du d\xE9sert, puis l'a plant\xE9 l\xE0 o\xF9 le sable l'avait gard\xE9."
+  historicalNote: "Le drapeau tunisien est rouge ; au centre, un disque blanc porte un croissant et une \xE9toile \xE0 cinq branches, rouges. Son dessin remonte au XIXe si\xE8cle ; ses proportions ont \xE9t\xE9 pr\xE9cis\xE9es par la loi organique du 30 juin 1999 (largeur des deux tiers de la longueur, disque d'un diam\xE8tre \xE9gal au tiers de la longueur).\n\nFiction de jeu : le coffre, les signes et leur auteur sont invent\xE9s pour l'aventure."

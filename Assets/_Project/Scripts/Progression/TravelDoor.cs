@@ -51,6 +51,14 @@ namespace PortesDeTunisie
         public string promptOpen = "Ouvrir Bab el Bhar";
         [Tooltip("Porte toujours ouverte au voyageur (ex. la porte de Sidi Bou Saïd qui ramène à la médina) : ni clé ni motifs.")]
         public bool alwaysOpen;
+        [Tooltip("Invite quand la clé est en besace (porte à clé).")]
+        public string promptWithKey = "Ouvrir Bab el Bhar avec la clé";
+        [Tooltip("Message de la porte close quand seule la clé manque (porte sans médaillons). Vide : message de Bab el Bhar.")]
+        [TextArea(1, 4)] public string lockedKeyMessage = "";
+        [Tooltip("Objets ôtés à l'ouverture et absents une fois la porte franchie (barre, cadenas).")]
+        public GameObject[] removeOnOpen;
+        [Tooltip("Défi qui remet la clé : réussi dans la sauvegarde sans la clé (réussite plus ancienne que la récompense), la clé est rendue.")]
+        public ChallengeData keyFromChallenge;
 
         [Header("La porte")]
         [Tooltip("Pivots des gonds (rotation autour de Y). Le gauche s'ouvre en tournant négativement, le droit positivement.")]
@@ -72,6 +80,8 @@ namespace PortesDeTunisie
         [Tooltip("Surfaces lumineuses de l'autre côté (couleur d'émission animée).")]
         public Renderer[] seaGlow;
         public Color seaGlowColor = new(2.4f, 2.3f, 2.1f);
+        [Tooltip("Le voile de lumière n'existe que porte ouverte (portes posées en plein air : rien à voir derrière, porte close).")]
+        public bool hideGlowWhenDark;
         [Tooltip("Filet de lumière sous la porte (visible porte close quand elle est prête à s'ouvrir).")]
         public Renderer underDoorGlow;
 
@@ -101,7 +111,7 @@ namespace PortesDeTunisie
         public static float LastKeyTurn { get; private set; }
         public static float LastKeyDepthError { get; private set; } = -1f;
 
-        public override string PromptText => IsUnlocked ? (requiredKey != null && !alwaysOpen ? "Ouvrir Bab el Bhar avec la clé" : promptOpen) : promptLocked;
+        public override string PromptText => IsUnlocked ? (requiredKey != null && !alwaysOpen ? promptWithKey : promptOpen) : promptLocked;
         public override bool CanInteract(PlayerInteractor interactor) => base.CanInteract(interactor) && !_busy && !Busy && !SceneLoader.Loading
                                                                           && (CM == null || CM.Active == null);
 
@@ -115,6 +125,10 @@ namespace PortesDeTunisie
         {
             RefreshMedallions();
             SetGlow(seaGlow, Color.black);
+            EnsureKey();
+            if (hideGlowWhenDark) SetGlow(seaGlow, Color.black);
+            // porte déjà franchie : la barre n'y est plus
+            if (IsUnlocked && SaveSystem.HasFlag(crossedFlag)) SetRemoved();
             if (seaLight) { seaLight.intensity = 0f; seaLight.enabled = false; }
             GameEvents.FragmentEarned += OnFragment;
         }
@@ -157,6 +171,7 @@ namespace PortesDeTunisie
         public override void Interact(PlayerInteractor interactor)
         {
             if (!CanInteract(interactor)) return;
+            EnsureKey();
             if (!IsUnlocked) { StartCoroutine(Refuse(interactor)); return; }
             StartCoroutine(Open(interactor));
         }
@@ -169,8 +184,43 @@ namespace PortesDeTunisie
             return IsUnlocked;
         }
 
+        /// <summary>La clé vient d'un défi : s'il est réussi dans la sauvegarde, la clé y est aussi (une seule fois).</summary>
+        void EnsureKey()
+        {
+            if (requiredKey == null || keyFromChallenge == null || requiredKey.Owned) return;
+            var rec = SaveSystem.Data.challenges.Find(c => c.id == keyFromChallenge.id);
+            if (rec != null && rec.state == ChallengeState.Completed) SaveSystem.AddItem(requiredKey.id);
+        }
+
+        /// <summary>La barre et le cadenas, libérés : on les soulève hors des pattes, ils tombent au pied de la porte.</summary>
+        IEnumerator DropRemoved()
+        {
+            if (removeOnOpen == null || removeOnOpen.Length == 0) yield break;
+            var toward = keyhole != null ? -keyhole.forward : (standPoint != null ? -standPoint.forward : -transform.forward);
+            var items = removeOnOpen.Where(g => g != null && g.activeSelf).Select(g => (g.transform, g.transform.position, g.transform.rotation)).ToList();
+            Play(rattle, 1.15f, 0.7f);
+            for (float t = 0; t < 0.35f; t += Time.deltaTime)
+            {
+                float u = Mathf.SmoothStep(0, 1, t / 0.35f);
+                foreach (var (tr, p, r) in items) tr.SetPositionAndRotation(p + Vector3.up * 0.05f * u + toward * 0.08f * u, r);
+                yield return null;
+            }
+            var starts = items.Select(i => (i.Item1, i.Item1.position, i.Item1.rotation, Physics.Raycast(i.Item1.position, Vector3.down, out var h, 3f, ~0, QueryTriggerInteraction.Ignore) ? h.point.y : i.Item1.position.y - 1f)).ToList();
+            for (float t = 0; t < 0.45f; t += Time.deltaTime)
+            {
+                float u = t / 0.45f;
+                foreach (var (tr, p, r, sol) in starts)
+                    tr.SetPositionAndRotation(new Vector3(p.x, Mathf.Lerp(p.y, sol + 0.04f, u * u), p.z) + toward * 0.15f * u, r * Quaternion.Euler(0, 0, 35f * u));
+                yield return null;
+            }
+            Play(thud, 1.5f, 0.35f);
+        }
+
+        void SetRemoved() { if (removeOnOpen != null) foreach (var g in removeOnOpen) if (g) g.SetActive(false); }
+
         public string LockedMessage()
         {
+            if (!string.IsNullOrEmpty(lockedKeyMessage) && requiredKey != null && medallions.Count == 0 && !requiredKey.Owned) return lockedKeyMessage;
             var missing = new List<string>();
             var cm = CM;
             if (cm != null)
@@ -238,6 +288,7 @@ namespace PortesDeTunisie
 
             // 3. la clé : il la sort, l'engage dans la serrure, la tourne (deux crans), la retire
             if (!alwaysOpen && requiredKey != null && requiredKey.prefab != null && keyhole != null) yield return UseKey(motor, anim);
+            else if (removeOnOpen != null && removeOnOpen.Length > 0) { Play(keyTurn != null ? keyTurn : latch, 1f); yield return DropRemoved(); }
 
             // 4. il pose les mains sur les vantaux, la porte résiste puis cède
             if (anim != null) for (float t = 0; t < 0.45f; t += Time.deltaTime) { anim.pushPose = t / 0.45f; yield return null; }
@@ -383,6 +434,9 @@ namespace PortesDeTunisie
             }
             if (anim != null) anim.reachPose = 0f;
             Destroy(key);
+            // une porte barrée (porte du désert) : la barre et le cadenas tombent, encore en gros plan
+            yield return DropRemoved();
+            for (float t = 0; t < (removeOnOpen != null && removeOnOpen.Length > 0 ? 0.35f : 0f); t += Time.deltaTime) yield return null;
             if (dir != null && camKey != null) yield return CutTo(() => dir.PopOverride(camKey));
         }
 
@@ -427,6 +481,7 @@ namespace PortesDeTunisie
                 if (r == null) continue;
                 if (!_inst.TryGetValue(r, out var m)) { m = r.material; m.EnableKeyword("_EMISSION"); _inst[r] = m; }
                 m.SetColor(EmissionId, c);
+                if (hideGlowWhenDark) r.enabled = c.maxColorComponent > 0.001f;
             }
         }
 

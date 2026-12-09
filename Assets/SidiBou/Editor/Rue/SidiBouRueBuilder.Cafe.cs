@@ -115,13 +115,7 @@ namespace PortesDeTunisie.SidiBou.EditorTools
             // collisions du passage (la maison du Manar est pleine de part et d'autre)
             Bloqueur("Masse_PassageManar_O", t, new Vector3((XQ0 + 14.25f) / 2, YD + 2f, 46f), new Vector3(14.25f - XQ0, 4f, 3f));
             Bloqueur("Masse_PassageManar_E", t, new Vector3((15.75f + 21f) / 2, YD + 2f, 46f), new Vector3(21f - 15.75f, 4f, 3f));
-            // ---- l'olivier dans son bac chaulé, au milieu de la placette (l'ombre du rendez-vous)
-            var bac = new GeoSB(2);
-            bac.Tour(0, new[] { new Vector2(0.75f, 0), new Vector2(0.78f, 0.42f), new Vector2(0.84f, 0.46f), new Vector2(0.84f, 0.52f), new Vector2(0.7f, 0.52f), new Vector2(0.7f, 0.45f) }, Matrix4x4.Translate(new Vector3(19.6f, YD, 49.3f)), 20, false, false);
-            bac.Tour(1, new[] { new Vector2(0.7f, 0.45f), new Vector2(0, 0.45f) }, Matrix4x4.Translate(new Vector3(19.6f, YD, 49.3f)), 20, false, false);
-            var gb = bac.VersObjet("Bac_Olivier", t, "placette_bac", new[] { M.Get("M_SB_ChauxChaude"), M.Get("M_Soil") });
-            var cb = gb.AddComponent<CapsuleCollider>(); cb.center = new Vector3(19.6f, YD + 0.5f, 49.3f); cb.radius = 0.85f; cb.height = 1f;
-            Vent(P.Poser(CafeSB.Arbre(3), t, new Vector3(19.6f, YD + 0.45f, 49.3f), new Vector3(0, 30, 0), 0.9f, "Olivier"), 0.7f, 0.5f);
+            // (l'olivier en bac du milieu de la placette a été retiré : il gênait la vue de la planche du cloutier)
 
             // ---- les marches du café (larges, en pierre) et le mur de soutènement de la terrasse
             Escalier(t, "Marches_Cafe", ZQ1, 53.3f, YD, YE, 15.5f, 18.5f, 6);

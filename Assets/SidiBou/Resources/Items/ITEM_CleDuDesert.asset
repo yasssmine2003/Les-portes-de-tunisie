@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5389b341e85b0e48839411b98b11ad1, type: 3}
+  m_Name: ITEM_CleDuDesert
+  m_EditorClassIdentifier: Assembly-CSharp::PortesDeTunisie.KeyItemData
+  id: item.cle.desert
+  nameFr: "La cl\xE9 du d\xE9sert"
+  nameAr: 
+  category: "Cl\xE9"
+  description: "Une cl\xE9 de fer forg\xE9, longue comme la main, cach\xE9e derri\xE8re le volet de la planche du cloutier. Elle ouvre le cadenas de la porte de la crique, au bout de la terrasse : le chemin du Sud."
+  historyNote: "Fiction du jeu. Les serrures \xE0 cl\xE9 de fer des portes tunisiennes, en revanche, sont bien r\xE9elles : cl\xE9s longues, pannes d\xE9coup\xE9es, forg\xE9es par les ferronniers des souks."
+  obtainedMessage: "Derri\xE8re le volet, une cl\xE9 de fer : la cl\xE9 du d\xE9sert. Elle ouvre la porte de la crique, au bout de la terrasse."
+  illustration: {fileID: 787583190448696179, guid: 25a74e5e98e5c854b945cf81bee15b58, type: 3}
+  prefab: {fileID: 5501308940712693580, guid: 715e51f5a9af4f04ebb8bb678f5a73b9, type: 3}

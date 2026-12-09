@@ -69,6 +69,15 @@ namespace PortesDeTunisie.SidiBou.EditorTools
                     else if (part == "ruecapture") log.AppendLine(SidiBouRueBuilder.CapturerQC(Phase));
                     else if (part == "ruenav") log.AppendLine(SidiBouRueBuilder.VerifierNavMesh());
                     else if (part == "ruestats") log.AppendLine(SidiBouRueBuilder.Statistiques());
+                    else if (part == "planchevue") { log.AppendLine(SidiBouRueBuilder.InstallerPlancheVue()); log.AppendLine(SidiBouRueBuilder.InstallerPorteDuDesert()); }
+                    else if (part == "portedeserttest")
+                    {
+                        if (EditorSceneManager.GetActiveScene().path != SidiBouRueBuilder.ScenePath) EditorSceneManager.OpenScene(SidiBouRueBuilder.ScenePath);
+                        ChallengeTestTools.UseEphemeralSave();
+                        SessionState.SetBool(PortesDeTunisie.SidiBou.DevTools.PorteDesertPlaytest.Flag, true);
+                        EditorApplication.EnterPlaymode();
+                        log.AppendLine("Partie lancée : rapport dans Screenshots/PorteDesert/report.txt");
+                    }
                     else if (part == "lanterne" || part == "lanternevideo")
                     {
                         if (EditorSceneManager.GetActiveScene().path != SidiBouRueBuilder.ScenePath) EditorSceneManager.OpenScene(SidiBouRueBuilder.ScenePath);

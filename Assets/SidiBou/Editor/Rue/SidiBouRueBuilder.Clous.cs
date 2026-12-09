@@ -173,15 +173,11 @@ namespace PortesDeTunisie.SidiBou.EditorTools
             gp.Bloc(0, new Vector3(0, 0.86f, -0.1f), new Vector3(0.95f, 0.025f, 0.2f), 0.005f, Quaternion.identity); // tablette
             foreach (var sx in new[] { -0.42f, 0.42f }) gp.Bloc(0, new Vector3(sx, 0.78f, -0.03f), new Vector3(0.03f, 0.14f, 0.06f), 0.004f, Quaternion.Euler(-30, 0, 0));
             gp.VersObjet("Planche", planche, "clous_planche", new[] { mBois, mFer, mFond, mLaiton }, true);
-            var amiri = AssetDatabase.LoadAssetAtPath<Font>("Assets/_Project/UI/Fonts/Amiri-Regular.ttf");
-            string[] ar = { "١", "٢", "٣", "٤" };
             for (int s = 0; s < 4; s++)
             {
                 float x = -0.3f + 0.2f * s;
                 var tl = Texte($"Numero_{s + 1}", planche, $"{s + 1}", cormorant, 90, 0.0055f, new Color(0.93f, 0.82f, 0.6f));
-                tl.transform.localPosition = new Vector3(x - 0.03f, 1.34f, -0.0362f); tl.transform.localRotation = Quaternion.identity;
-                var ta = Texte($"Numero_{s + 1}_Ar", planche, ar[s], amiri, 90, 0.0055f, new Color(0.93f, 0.82f, 0.6f));
-                ta.transform.localPosition = new Vector3(x + 0.035f, 1.34f, -0.0362f); ta.transform.localRotation = Quaternion.identity;
+                tl.transform.localPosition = new Vector3(x, 1.34f, -0.0362f); tl.transform.localRotation = Quaternion.identity;
             }
             // le volet, à charnière sur le bord gauche (vu du passage)
             var pivot = Groupe("Volet_Pivot", planche); pivot.localPosition = new Vector3(-0.465f, 1.62f, -0.024f); pivot.localRotation = Quaternion.identity;
@@ -227,16 +223,17 @@ namespace PortesDeTunisie.SidiBou.EditorTools
             // ---- données
             var dOrdre = Decouverte("DISC_SB_OrdreLumieres", "sidibou.lumieres.ordre", "L'ordre des quatre lumières", "Énigme",
                 "Feuille · Croissant · Vague · Étoile", true,
-                "La planche du cloutier a gardé les poinçons : la feuille, le croissant, la vague, l'étoile. Derrière le volet, le maâlem Brahim avait gravé le même ordre. Il manque encore les couleurs des quatre lumières : Am Salah disait que son père achetait ses pigments au café.",
+                "La planche du cloutier a gardé les poinçons : la feuille, le croissant, la vague, l'étoile. Derrière le volet, le maâlem Brahim avait gravé le même ordre, et caché la clé du désert : elle ouvre la porte de la crique, au bout de la terrasse panoramique. Le chemin du Sud.",
                 fiction);
             Catalogue(dOrdre);
             var data = DefiClous();
             var cm = systemes.GetComponent<ChallengeManager>();
             if (cm != null && !cm.challenges.Contains(data)) cm.challenges.Add(data);
 
-            var cam = CamFixe(gcams, "CM_Defi_Planche", new Vector3(15.68f, YD + 1.42f, zPlanche - 0.12f), new Vector3(xMur, YD + 1.2f, zPlanche), 52f, 0);
+            var cam = CamFixe(gcams, "CM_Defi_Planche", PlancheCamPos(zPlanche), PlancheCamVise(zPlanche), PlancheCamFov, 0);   // devant le voyageur, face à la planche
             var lens = cam.Lens; lens.NearClipPlane = 0.05f; cam.Lens = lens;
             var runner = planche.gameObject.AddComponent<NailBoardChallenge>();
+            runner.reward = CleDuDesert();   // la clé du désert, derrière le volet
             runner.data = data; runner.closeUp = cam; runner.burstPoint = cases[1];
             runner.hintSpeaker = "";
             runner.helpOfferLine = "Le maillet est lourd, et le doute aussi… Un coup de pouce ?  [H]";
@@ -251,13 +248,13 @@ namespace PortesDeTunisie.SidiBou.EditorTools
             runner.clipPick = AudioSB.Charger("SB_Lanterne_Laiton"); runner.clipStrike = AudioPortes.Load("DOOR_Choc");
             runner.clipSpring = AudioPortes.Load("DOOR_Cliquetis"); runner.clipOpen = AudioPortes.Load("DOOR_Grincement_Court");
             runner.clipLatch = AudioPortes.Load("DOOR_Loquet");
-            runner.orderDiscovery = dOrdre;
+            runner.orderDiscovery = dOrdre; runner.objectiveFlag = "";   // plus d'étape « couleurs au café »
 
             var station = planche.gameObject.AddComponent<ChallengeStation>();
             station.runner = runner; station.host = null;
             station.promptText = "Examiner la planche du cloutier";
             var pt = Groupe("Point_Planche", rt, new Vector3(15.1f, YD, zPlanche));
-            station.interactionPoint = pt; station.standPoint = pt; station.range = 1.6f; station.maxFacingAngle = 75f;
+            station.interactionPoint = pt; station.standPoint = Groupe("Pose_Planche", rt, PlanchePose(zPlanche)); station.range = 1.6f; station.maxFacingAngle = 75f;
             var inv = Groupe("Invite", planche); inv.localPosition = new Vector3(0, 1.95f, -0.1f);
             station.promptAnchor = inv;
             station.replayable = false;
@@ -273,22 +270,22 @@ namespace PortesDeTunisie.SidiBou.EditorTools
             string chemin = $"{DossierDefis}/CH_SB_Passages_Cloutier.asset";
             var d = AssetDatabase.LoadAssetAtPath<ChallengeData>(chemin);
             if (d == null) { d = ScriptableObject.CreateInstance<ChallengeData>(); AssetDatabase.CreateAsset(d, chemin); }
-            d.id = "sidibou.clous"; d.titleFr = "Les marques du cloutier"; d.titleAr = "علامات المسمّار";
+            d.id = "sidibou.clous"; d.titleFr = "Les marques du cloutier"; d.titleAr = "";
             d.location = "Passage sous la maison du Manar"; d.region = "sidibou"; d.order = 2;
             d.description = "Retrouver l'ordre des quatre lumières grâce aux portes cloutées des passages et à la page du carnet du maâlem, puis l'enfoncer dans la planche du cloutier.";
             d.hostName = "";
             d.intro = new List<DialogueLine>
             {
                 new("", "Une planche de bois sombre, scellée dans le mur du passage : quatre cases carrées, numérotées de un à quatre. Sur la tablette, quatre poinçons de fer à tête ronde.",
-                    "لوحة خشب غامقة في حيط الزنقة: أربعة خانات مرقّمة من واحد لأربعة، وتحتها أربعة مسامير حديد."),
+                    ""),
                 new("", "Sur chaque tête, une figure cloutée : une feuille, un croissant, une vague, une étoile. Le maillet du cloutier pend à côté."),
             };
             d.outro = new List<DialogueLine>
             {
                 new("", "Derrière le volet, le maâlem a gravé les quatre lumières dans l'ordre : la feuille, le croissant, la vague, l'étoile.",
-                    "ورا الشبّاك، المعلّم نقش الأنوار الأربعة بالترتيب: الورقة، الهلال، الموجة، النجمة."),
-                new("", "Il reste leurs couleurs. Am Salah disait que son père achetait ses pigments au café."),
-                new("", "Nouvel objectif : trouver les couleurs des quatre lumières au café.", "هدف جديد: لقى ألوان الأنوار الأربعة في القهوة."),
+                    ""),
+                new("", "Pendue à un clou derrière le volet, une longue clé de fer : la clé du désert."),
+                new("", "Nouvel objectif : ouvrir la porte de la crique, au bout de la terrasse panoramique, avec la clé du désert.", ""),
             };
             d.beyCongrats = ""; d.fragment = null; d.heritageCard = null;
             d.requiredFlag = "sidibou.symboles"; d.requiredChallenges = new List<ChallengeData>();

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PortesDeTunisie.ChallengeData
   id: sidibou.clous
   titleFr: Les marques du cloutier
-  titleAr: "\u0639\u0644\u0627\u0645\u0627\u062A \u0627\u0644\u0645\u0633\u0645\u0651\u0627\u0631"
+  titleAr: 
   location: Passage sous la maison du Manar
   region: sidibou
   order: 2
@@ -23,20 +23,20 @@ MonoBehaviour:
   intro:
   - speaker: 
     text: "Une planche de bois sombre, scell\xE9e dans le mur du passage : quatre cases carr\xE9es, num\xE9rot\xE9es de un \xE0 quatre. Sur la tablette, quatre poin\xE7ons de fer \xE0 t\xEAte ronde."
-    textAr: "\u0644\u0648\u062D\u0629 \u062E\u0634\u0628 \u063A\u0627\u0645\u0642\u0629 \u0641\u064A \u062D\u064A\u0637 \u0627\u0644\u0632\u0646\u0642\u0629: \u0623\u0631\u0628\u0639\u0629 \u062E\u0627\u0646\u0627\u062A \u0645\u0631\u0642\u0651\u0645\u0629 \u0645\u0646 \u0648\u0627\u062D\u062F \u0644\u0623\u0631\u0628\u0639\u0629\u060C \u0648\u062A\u062D\u062A\u0647\u0627 \u0623\u0631\u0628\u0639\u0629 \u0645\u0633\u0627\u0645\u064A\u0631 \u062D\u062F\u064A\u062F."
+    textAr: .
   - speaker: 
     text: "Sur chaque t\xEAte, une figure clout\xE9e : une feuille, un croissant, une vague, une \xE9toile. Le maillet du cloutier pend \xE0 c\xF4t\xE9."
     textAr: 
   outro:
   - speaker: 
     text: "Derri\xE8re le volet, le ma\xE2lem a grav\xE9 les quatre lumi\xE8res dans l'ordre : la feuille, le croissant, la vague, l'\xE9toile."
-    textAr: "\u0648\u0631\u0627 \u0627\u0644\u0634\u0628\u0651\u0627\u0643\u060C \u0627\u0644\u0645\u0639\u0644\u0651\u0645 \u0646\u0642\u0634 \u0627\u0644\u0623\u0646\u0648\u0627\u0631 \u0627\u0644\u0623\u0631\u0628\u0639\u0629 \u0628\u0627\u0644\u062A\u0631\u062A\u064A\u0628: \u0627\u0644\u0648\u0631\u0642\u0629\u060C \u0627\u0644\u0647\u0644\u0627\u0644\u060C \u0627\u0644\u0645\u0648\u062C\u0629\u060C \u0627\u0644\u0646\u062C\u0645\u0629."
-  - speaker: 
-    text: "Il reste leurs couleurs. Am Salah disait que son p\xE8re achetait ses pigments au caf\xE9."
     textAr: 
   - speaker: 
-    text: "Nouvel objectif : trouver les couleurs des quatre lumi\xE8res au caf\xE9."
-    textAr: "\u0647\u062F\u0641 \u062C\u062F\u064A\u062F: \u0644\u0642\u0649 \u0623\u0644\u0648\u0627\u0646 \u0627\u0644\u0623\u0646\u0648\u0627\u0631 \u0627\u0644\u0623\u0631\u0628\u0639\u0629 \u0641\u064A \u0627\u0644\u0642\u0647\u0648\u0629."
+    text: "Pendue \xE0 un clou derri\xE8re le volet, une longue cl\xE9 de fer : la cl\xE9 du d\xE9sert."
+    textAr: 
+  - speaker: 
+    text: "Nouvel objectif : ouvrir la porte de la crique, au bout de la terrasse panoramique, avec la cl\xE9 du d\xE9sert."
+    textAr: 
   beyCongrats: 
   fragment: {fileID: 0}
   heritageCard: {fileID: 0}

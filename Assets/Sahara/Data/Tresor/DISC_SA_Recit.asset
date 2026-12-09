@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23da147239d46914eb0240501cf650c4, type: 3}
+  m_Name: DISC_SA_Recit
+  m_EditorClassIdentifier: Assembly-CSharp::PortesDeTunisie.DiscoveryData
+  id: sahara.tresor.recit
+  title: "Chapitre III \u2014 Le tr\xE9sor perdu de la Tunisie"
+  category: Chapitre III
+  region: Le Sahara
+  inscription: "\xAB Ce que je laisse au d\xE9sert, je le confie \xE0 qui saura le lire. \xBB"
+  inscriptionIsFictional: 1
+  narrative: "Au bout de l'escalier de la crique, la porte du d\xE9sert t'a men\xE9 jusqu'au Grand Erg. On raconte qu'une personne d'une g\xE9n\xE9ration ancienne a cach\xE9 ici un tr\xE9sor, et qu'elle a sem\xE9 quatre signes grav\xE9s pour que seul le trouve celui qui prendra le temps d'explorer le d\xE9sert, de l'observer et de le comprendre. Le premier signe attendrait quelque part dans la maison creus\xE9e dans la terre."
+  historicalNote: "Le Grand Erg oriental est une vaste mer de dunes qui s'\xE9tend du sud de la Tunisie jusqu'en Alg\xE9rie ; ses plus hautes dunes peuvent d\xE9passer cent m\xE8tres.\n\nFiction de jeu : le tr\xE9sor, ses signes et la personne qui les a laiss\xE9s sont invent\xE9s pour l'aventure."

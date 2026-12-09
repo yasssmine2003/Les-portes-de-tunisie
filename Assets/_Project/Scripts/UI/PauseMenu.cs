@@ -19,6 +19,7 @@ namespace PortesDeTunisie
         RectTransform _root;
         readonly List<(Text label, Func<string> text, Action activate, Action<int> adjust)> _items = new();
         int _cursor;
+        bool _confirmReset;   // « Recommencer le voyage » demande une seconde validation
         float _lastNav;
 
         public void Build(RectTransform canvas)
@@ -47,6 +48,7 @@ namespace PortesDeTunisie
             Add(list, () => $"Volume général :  ◄  {Mathf.RoundToInt(s.masterVolume * 100)} %  ►", null, d => { s.masterVolume = Mathf.Clamp01(s.masterVolume + d * 0.1f); AudioListener.volume = s.masterVolume; UIAudio.Play(UIAudio.Cue.Tick); });
             Add(list, () => $"Paroles d'ambiance :  {(s.subtitles ? "affichées" : "masquées")}", () => { s.subtitles = !s.subtitles; }, d => { s.subtitles = !s.subtitles; });
             Add(list, () => $"Chemin doré :  {(s.goldenPath ? "affiché" : "masqué")}", () => { s.goldenPath = !s.goldenPath; }, d => { s.goldenPath = !s.goldenPath; });
+            Add(list, () => _confirmReset ? "Tout effacer et recommencer ?  [E] confirmer" : "Recommencer le voyage", RestartJourney, null);
             Add(list, () => "Quitter le jeu", Quit, null);
             var help = UIFactory.Label(list, "Help", "[↑] [↓] Choisir   ·   [←] [→] Régler   ·   [E] Valider   ·   Échap : reprendre", 19, UIFactory.InkSoft, TextAnchor.MiddleCenter, false, FontStyle.Bold);
             UIFactory.Layout(help, -1, 40);
@@ -93,7 +95,7 @@ namespace PortesDeTunisie
             if (IsOpen) return;
             IsOpen = true; GameState.Lock();
             Time.timeScale = 0f;
-            _cursor = 0; Refresh();
+            _cursor = 0; _confirmReset = false; Refresh();
             _root.gameObject.SetActive(true); _group.alpha = 1;
             UIAudio.Play(UIAudio.Cue.PageOpen);
         }
@@ -107,6 +109,25 @@ namespace PortesDeTunisie
             SaveSystem.Save();
             UIAudio.Play(UIAudio.Cue.PageClose);
         }
+
+        /// <summary>
+        /// Recommencer depuis le début : toute la progression est effacée (défis, découvertes, clés, souvenirs, chapitres),
+        /// seuls les réglages (volume, sous-titres, chemin doré) sont gardés ; le voyage reprend dans la médina.
+        /// </summary>
+        void RestartJourney()
+        {
+            if (!_confirmReset) { _confirmReset = true; return; }
+            _confirmReset = false;
+            var reglages = SaveSystem.Data.settings;
+            Close();
+            SaveSystem.DeleteSave();
+            SaveSystem.Data.settings = reglages;
+            SaveSystem.Save();
+            GameState.ResetLocks();
+            Time.timeScale = 1f;
+            UnityEngine.SceneManagement.SceneManager.LoadScene(FirstScene);
+        }
+        public const string FirstScene = "Medina_01_MainStreet";
 
         void Quit()
         {
@@ -140,7 +161,7 @@ namespace PortesDeTunisie
             if (mv.sqrMagnitude > 0.25f && Time.unscaledTime - _lastNav > 0.2f)
             {
                 _lastNav = Time.unscaledTime;
-                if (Mathf.Abs(mv.y) >= Mathf.Abs(mv.x)) { _cursor = (_cursor + (mv.y > 0 ? _items.Count - 1 : 1)) % _items.Count; UIAudio.Play(UIAudio.Cue.Select); }
+                if (Mathf.Abs(mv.y) >= Mathf.Abs(mv.x)) { _confirmReset = false; _cursor = (_cursor + (mv.y > 0 ? _items.Count - 1 : 1)) % _items.Count; UIAudio.Play(UIAudio.Cue.Select); }
                 else _items[_cursor].adjust?.Invoke(mv.x > 0 ? 1 : -1);
                 Refresh();
             }

@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23da147239d46914eb0240501cf650c4, type: 3}
+  m_Name: SOUV_SA_Quete
+  m_EditorClassIdentifier: Assembly-CSharp::PortesDeTunisie.DiscoveryData
+  id: sahara.souvenir.quete
+  title: "Sur la trace du tr\xE9sor"
+  category: Souvenir du Sahara
+  region: Le Sahara
+  inscription: 
+  inscriptionIsFictional: 0
+  narrative: "Quatre signes, quatre lieux : la maison creus\xE9e, le ksar, l'oasis, le sommet. Il ne reste qu'\xE0 descendre l\xE0 o\xF9 deux grandes dunes se rejoignent, \xE0 l'abri du vent."
+  historicalNote: 

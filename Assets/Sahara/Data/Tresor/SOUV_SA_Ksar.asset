@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23da147239d46914eb0240501cf650c4, type: 3}
+  m_Name: SOUV_SA_Ksar
+  m_EditorClassIdentifier: Assembly-CSharp::PortesDeTunisie.DiscoveryData
+  id: sahara.souvenir.ksar
+  title: Les greniers aux cent portes
+  category: Souvenir du Sahara
+  region: Le Sahara
+  inscription: 
+  inscriptionIsFictional: 0
+  narrative: "Ghorfa sur ghorfa, les vo\xFBtes du ksar s'empilent comme des alv\xE9oles. Derri\xE8re chaque petite porte de bois, une famille gardait son grain et son huile \xE0 l'abri des pillards et des ann\xE9es s\xE8ches."
+  historicalNote: 

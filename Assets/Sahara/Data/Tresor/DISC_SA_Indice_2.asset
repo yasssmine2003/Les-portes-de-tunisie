@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23da147239d46914eb0240501cf650c4, type: 3}
+  m_Name: DISC_SA_Indice_2
+  m_EditorClassIdentifier: Assembly-CSharp::PortesDeTunisie.DiscoveryData
+  id: sahara.indice.2
+  title: "La pierre taill\xE9e du grenier"
+  category: Signe II
+  region: Le Sahara
+  inscription: "\xAB Les greniers ont gard\xE9 le secret, mais la vie ne peut survivre sans eau. Suis les palmiers jusqu'\xE0 la source o\xF9 le d\xE9sert offre son eau aux voyageurs. \xBB"
+  inscriptionIsFictional: 1
+  narrative: "Dans la cour du ksar, au pied du mur des ghorfas, \xE0 c\xF4t\xE9 d'une petite porte de grenier, un moellon de gr\xE8s est plus finement taill\xE9 que ses voisins. Sous la patine, un palmier est grav\xE9 au-dessus de trois ondes : l'eau. Le signe t'envoie plus loin, l\xE0 o\xF9 poussent les palmiers, \xE0 la source."
+  historicalNote: "Les ksour du sud tunisien, comme Ksar Ouled Soltane pr\xE8s de Tataouine, sont des greniers fortifi\xE9s : des ghorfas, cellules vo\xFBt\xE9es superpos\xE9es sur plusieurs niveaux, o\xF9 chaque famille gardait ses r\xE9serves de grain et d'huile derri\xE8re de petites portes de bois.\n\nReconstitution : la pierre grav\xE9e et son message sont invent\xE9s pour le jeu."
