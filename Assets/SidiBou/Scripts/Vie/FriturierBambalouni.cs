@@ -30,7 +30,7 @@ namespace PortesDeTunisie.SidiBou
         public AudioSource sonGestes;
         public AudioClip[] plouf, sucre;
         [Header("Cuisson")]
-        public Color crue = new Color(0.93f, 0.85f, 0.66f), doree = new Color(0.86f, 0.57f, 0.24f), brune = new Color(0.64f, 0.36f, 0.14f);
+        public Color crue = new Color(0.96f, 0.91f, 0.78f), doree = new Color(1f, 0.84f, 0.52f), brune = new Color(0.97f, 0.74f, 0.4f);   // « brune » = bien dorée, jamais brûlée
         public float dureeCuisson = 14f;
 
         class Anneau { public Transform t; public Renderer pate; public GameObject sucre; public float cuisson; public int place = -1; public float tour; }
@@ -68,7 +68,20 @@ namespace PortesDeTunisie.SidiBou
             if (_reserve.Count > 0) { var r = _reserve.Pop(); r.t.gameObject.SetActive(true); r.cuisson = 0; r.sucre.SetActive(false); r.place = -1; return r; }
             var go = Instantiate(modele, transform);
             go.name = "Bambalouni"; go.SetActive(true);
+            EclairageMobile(go);
             return new Anneau { t = go.transform, pate = go.transform.Find("Pate")?.GetComponent<Renderer>(), sucre = go.transform.Find("Sucre")?.gameObject };
+        }
+
+        /// <summary>Les beignets sont créés et déplacés en jeu : jamais présents dans la lightmap, ils n'y recevaient aucune
+        /// lumière indirecte (presque noirs à l'ombre de la boutique, comme brûlés). Ils prennent celle des sondes.</summary>
+        public static void EclairageMobile(GameObject go)
+        {
+            foreach (var r in go.GetComponentsInChildren<MeshRenderer>(true))
+            {
+                r.receiveGI = ReceiveGI.LightProbes;
+                r.lightProbeUsage = UnityEngine.Rendering.LightProbeUsage.BlendProbes;
+                r.lightmapIndex = -1;
+            }
         }
 
         void Recycler(Anneau a) { a.t.SetParent(transform, true); a.t.gameObject.SetActive(false); _reserve.Push(a); }

@@ -34,10 +34,63 @@ namespace PortesDeTunisie.SidiBou.EditorTools
                 for (int j = 0; j < segTube; j++)
                 {
                     float u0 = i * du, u1 = (i + 1) * du, v0 = j * dv, v1 = (j + 1) * dv;
-                    Vector3 N(float u, float v) { var a = P(u + 0.01f, v) - P(u - 0.01f, v); var b = P(u, v + 0.01f) - P(u, v - 0.01f); return Vector3.Cross(a, b).normalized; }
+                    Vector3 N(float u, float v)
+                    {
+                        // ×1000 : sur un beignet de 12 cm le produit vectoriel est minuscule et .normalized le ramenait à zéro
+                        // (normales nulles : pâte presque noire, comme brûlée)
+                        var a = (P(u + 0.01f, v) - P(u - 0.01f, v)) * 1000f; var b = (P(u, v + 0.01f) - P(u, v - 0.01f)) * 1000f;
+                        var n = Vector3.Cross(a, b).normalized;
+                        var centre = new Vector3(Mathf.Cos(u) * R, r * 0.62f, Mathf.Sin(u) * R);
+                        return Vector3.Dot(n, P(u, v) - centre) < 0 ? -n : n;
+                    }
                     g.QuadLisse(sub, P(u0, v0), P(u0, v1), P(u1, v1), P(u1, v0), N(u0, v0), N(u0, v1), N(u1, v1), N(u1, v0),
                         new Vector2(u0 / 6.28f * 4, v0 / 6.28f), new Vector2(u0 / 6.28f * 4, v1 / 6.28f), new Vector2(u1 / 6.28f * 4, v1 / 6.28f), new Vector2(u1 / 6.28f * 4, v0 / 6.28f));
                 }
+        }
+
+        /// <summary>Remet vers l'extérieur les normales des maillages de pâte déjà enregistrés (elles pointaient vers
+        /// l'intérieur : beignet éclairé à l'envers, sombre). Forme inchangée ; sans effet si elles sont déjà correctes.</summary>
+        public static string RedresserNormalesBambalouni()
+        {
+            var sb = new System.Text.StringBuilder();
+            foreach (var guid in UnityEditor.AssetDatabase.FindAssets("bambalouni_pate_ t:Mesh"))
+            {
+                var path = UnityEditor.AssetDatabase.GUIDToAssetPath(guid);
+                var mesh = UnityEditor.AssetDatabase.LoadAssetAtPath<Mesh>(path);
+                if (mesh == null) continue;
+                var v = mesh.vertices; var n = mesh.normals;
+                float lon = 0f; foreach (var x in n) lon += x.magnitude; lon /= Mathf.Max(1, n.Length);
+                // centre du boudin pour chaque sommet (rayon moyen de l'anneau, à la hauteur du milieu de la pâte)
+                float R = 0f, yMin = float.MaxValue, yMax = float.MinValue;
+                foreach (var q in v) { R += new Vector2(q.x, q.z).magnitude; yMin = Mathf.Min(yMin, q.y); yMax = Mathf.Max(yMax, q.y); }
+                R /= v.Length; float yc = (yMin + yMax) * 0.5f;
+                Vector3 Dehors(Vector3 w) { var xz = new Vector3(w.x, 0, w.z).normalized * R; return w - new Vector3(xz.x, yc, xz.z); }
+                // normales lisses : faces orientées vers l'extérieur, cumulées sur les sommets confondus (quads séparés)
+                var cumul = new System.Collections.Generic.Dictionary<Vector3Int, Vector3>();
+                Vector3Int Cle(Vector3 w) => new Vector3Int(Mathf.RoundToInt(w.x * 20000), Mathf.RoundToInt(w.y * 20000), Mathf.RoundToInt(w.z * 20000));
+                int retournees = 0, total = 0;
+                for (int sm = 0; sm < mesh.subMeshCount; sm++)
+                {
+                    var t = mesh.GetTriangles(sm);
+                    for (int i = 0; i < t.Length; i += 3)
+                    {
+                        Vector3 a = v[t[i]], b = v[t[i + 1]], c = v[t[i + 2]];
+                        var fn = Vector3.Cross((b - a) * 1000f, (c - a) * 1000f);
+                        total++;
+                        if (Vector3.Dot(fn, Dehors((a + b + c) / 3f)) < 0) { fn = -fn; retournees++; int k = t[i + 1]; t[i + 1] = t[i + 2]; t[i + 2] = k; }
+                        foreach (var q in new[] { a, b, c }) { var key = Cle(q); cumul[key] = (cumul.TryGetValue(key, out var somme) ? somme : Vector3.zero) + fn; }
+                    }
+                    mesh.SetTriangles(t, sm);
+                }
+                n = new Vector3[v.Length];
+                for (int i = 0; i < v.Length; i++) n[i] = cumul.TryGetValue(Cle(v[i]), out var acc) ? acc.normalized : Dehors(v[i]).normalized;
+                mesh.normals = n;
+                mesh.RecalculateBounds();
+                UnityEditor.EditorUtility.SetDirty(mesh);
+                sb.AppendLine($"{path} : normales lisses vers l'extérieur recalculées ({retournees}/{total} triangles réorientés)");
+            }
+            UnityEditor.AssetDatabase.SaveAssets();
+            return sb.ToString();
         }
 
         /// <summary>Un bambalouni (Ø 12 cm) : enfant « Pate » (teinte de cuisson réglée en jeu), enfant « Sucre » (cristaux sur le dessus).</summary>

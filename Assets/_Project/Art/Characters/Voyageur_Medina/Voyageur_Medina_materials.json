@@ -1,0 +1,265 @@
+{
+ "Voyageur_Medina_cuir_balgha": {
+  "object": "Balgha_Left_x",
+  "textures": {
+   "albedo": "Voyageur_Medina_cuir_balgha_albedo.png",
+   "normal": "Voyageur_Medina_cuir_balgha_normal.png",
+   "ms": "Voyageur_Medina_cuir_balgha_ms.png"
+  },
+  "values": {
+   "Base Color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "Roughness": 0.5,
+   "Metallic": 0.0,
+   "Alpha": 1.0,
+   "garment_kind": "cuir"
+  }
+ },
+ "Voyageur_Medina_tisse": {
+  "object": "Ceinture_Noeud_x",
+  "textures": {
+   "albedo": "Voyageur_Medina_tisse_albedo.png",
+   "normal": "Voyageur_Medina_tisse_normal.png",
+   "ms": "Voyageur_Medina_tisse_ms.png"
+  },
+  "values": {
+   "Base Color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "Roughness": 0.5,
+   "Metallic": 0.0,
+   "Alpha": 1.0,
+   "garment_kind": "tisse"
+  }
+ },
+ "Voyageur_Medina_soie_noire": {
+  "object": "Chechia_Gland_x",
+  "textures": {
+   "albedo": "Voyageur_Medina_soie_noire_albedo.png",
+   "normal": "Voyageur_Medina_soie_noire_normal.png",
+   "ms": "Voyageur_Medina_soie_noire_ms.png"
+  },
+  "values": {
+   "Base Color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "Roughness": 0.5,
+   "Metallic": 0.0,
+   "Alpha": 1.0,
+   "garment_kind": "coton"
+  }
+ },
+ "Voyageur_Medina_feutre": {
+  "object": "Chechia_x",
+  "textures": {
+   "albedo": "Voyageur_Medina_feutre_albedo.png",
+   "normal": "Voyageur_Medina_feutre_normal.png",
+   "ms": "Voyageur_Medina_feutre_ms.png"
+  },
+  "values": {
+   "Base Color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "Roughness": 0.5,
+   "Metallic": 0.0,
+   "Alpha": 1.0,
+   "garment_kind": "feutre"
+  }
+ },
+ "Voyageur_Medina_lin": {
+  "object": "Chemise_x",
+  "textures": {
+   "albedo": "Voyageur_Medina_lin_albedo.png",
+   "normal": "Voyageur_Medina_lin_normal.png",
+   "ms": "Voyageur_Medina_lin_ms.png"
+  },
+  "values": {
+   "Base Color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "Roughness": 0.5,
+   "Metallic": 0.0,
+   "Alpha": 1.0,
+   "garment_kind": "lin"
+  }
+ },
+ "Voyageur_Medina_drap": {
+  "object": "Gilet_x",
+  "textures": {
+   "albedo": "Voyageur_Medina_drap_albedo.png",
+   "normal": "Voyageur_Medina_drap_normal.png",
+   "ms": "Voyageur_Medina_drap_ms.png"
+  },
+  "values": {
+   "Base Color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "Roughness": 0.5,
+   "Metallic": 0.0,
+   "Alpha": 1.0,
+   "garment_kind": "drap"
+  }
+ },
+ "Voyageur_Medina_harj": {
+  "object": "Harj_Farmla_Bord_x",
+  "textures": {
+   "albedo": "Voyageur_Medina_harj_albedo.png",
+   "normal": "Voyageur_Medina_harj_normal.png",
+   "ms": "Voyageur_Medina_harj_ms.png"
+  },
+  "values": {
+   "Base Color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "Roughness": 0.5,
+   "Metallic": 0.0,
+   "Alpha": 1.0,
+   "garment_kind": "soie"
+  }
+ },
+ "Voyageur_Medina_harj_fonce": {
+  "object": "Harj_Farmla_Rang_1_x",
+  "textures": {
+   "albedo": "Voyageur_Medina_harj_fonce_albedo.png",
+   "normal": "Voyageur_Medina_harj_fonce_normal.png",
+   "ms": "Voyageur_Medina_harj_fonce_ms.png"
+  },
+  "values": {
+   "Base Color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "Roughness": 0.5,
+   "Metallic": 0.0,
+   "Alpha": 1.0,
+   "garment_kind": "soie"
+  }
+ },
+ "Voyageur_Medina_coton": {
+  "object": "Sarouel_Left_x",
+  "textures": {
+   "albedo": "Voyageur_Medina_coton_albedo.png",
+   "normal": "Voyageur_Medina_coton_normal.png",
+   "ms": "Voyageur_Medina_coton_ms.png"
+  },
+  "values": {
+   "Base Color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "Roughness": 0.5,
+   "Metallic": 0.0,
+   "Alpha": 1.0,
+   "garment_kind": "coton"
+  }
+ },
+ "Voyageur_Medina.body": {
+  "object": "Voyageur_Medina.body_x",
+  "textures": {
+   "albedo": "Voyageur_Medina_skin_diffuse.png",
+   "detail_normal": "Voyageur_Medina_skin_detail_normal.png"
+  },
+  "values": {
+   "Base Color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "Roughness": 0.699999988079071,
+   "Metallic": 0.0,
+   "Alpha": 1.0,
+   "detail_tiling": 45
+  }
+ },
+ "Voyageur_Medina.high-poly": {
+  "object": "Voyageur_Medina.high-poly_x",
+  "textures": {
+   "albedo": "Voyageur_Medina_eye.png"
+  },
+  "values": {
+   "Base Color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "Roughness": 0.699999988079071,
+   "Metallic": 0.0,
+   "Alpha": 1.0
+  }
+ },
+ "Voyageur_Medina.mindfront_eyebrows_09": {
+  "object": "Voyageur_Medina.mindfront_eyebrows_09_x",
+  "textures": {},
+  "values": {
+   "Base Color": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "Roughness": 0.699999988079071,
+   "Metallic": 0.0,
+   "Alpha": 1.0
+  }
+ },
+ "Voyageur_Medina.mindfront_eyelashes_02": {
+  "object": "Voyageur_Medina.mindfront_eyelashes_02_x",
+  "textures": {},
+  "values": {
+   "Base Color": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "Roughness": 0.699999988079071,
+   "Metallic": 0.0,
+   "Alpha": 1.0
+  }
+ },
+ "Voyageur_Medina.teeth_base": {
+  "object": "Voyageur_Medina.teeth_base_x",
+  "textures": {
+   "albedo": "teeth.png"
+  },
+  "values": {
+   "Base Color": [
+    0.6399999856948853,
+    0.6399999856948853,
+    0.6399999856948853,
+    1.0
+   ],
+   "Roughness": 0.699999988079071,
+   "Metallic": 0.0,
+   "Alpha": 1.0
+  }
+ }
+}

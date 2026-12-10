@@ -281,5 +281,44 @@ namespace PortesDeTunisie.SidiBou.EditorTools
             });
             Sauver("T_SB_Tomettes", N, N, col, hgt, 5f);
         }
+
+        // ================================================================== bambalouni fraîchement frit
+        /// <summary>
+        /// Pâte levée juste frite : mie dorée claire et mate sur les faces, bords un peu plus dorés (là où l'huile saisit
+        /// en premier), petites bulles de friture claires, aucune zone brune. UV du beignet : u = tour de l'anneau (×4),
+        /// v = tour du boudin (0 = bord extérieur, 0,25 = dessus, 0,5 = bord du trou, 0,75 = dessous). La teinte de cuisson
+        /// est appliquée en jeu par-dessus (FriturierBambalouni) : l'albédo reste proche du blanc chaud.
+        /// </summary>
+        public static void Bambalouni()
+        {
+            const int N = 256;
+            var col = new Color[N * N]; var hgt = new float[N * N];
+            PourChaque(N, N, (x, y, u, v) =>
+            {
+                // bords (extérieur v≈0, trou v≈0,5) : légèrement plus dorés ; faces : plus claires
+                float bord = Mathf.Pow(Mathf.Abs(Mathf.Cos(v * Mathf.PI * 2f)), 3f);
+                float g = PT.Fbm(u, v, 12, 4, 31);                       // marbrure douce de la cuisson
+                float mie = PT.Fbm(u, v, 48, 3, 37);                     // grain fin de la pâte levée
+                // bulles de friture : petites cloques plus claires (cellules)
+                float bulle = 0f;
+                float cu = u * 22f, cv = v * 22f; int ix = Mathf.FloorToInt(cu), iy = Mathf.FloorToInt(cv);
+                for (int oy = -1; oy <= 1; oy++) for (int ox = -1; ox <= 1; ox++)
+                {
+                    int px = Wrap(ix + ox, 22), py = Wrap(iy + oy, 22);
+                    if (Hash01(px, py, 41) > 0.55f) continue;
+                    float bx = ix + ox + Hash01(px, py, 42), by = iy + oy + Hash01(px, py, 43);
+                    float r = 0.18f + 0.22f * Hash01(px, py, 44);
+                    float d = Mathf.Sqrt((cu - bx) * (cu - bx) + (cv - by) * (cv - by)) / r;
+                    bulle = Mathf.Max(bulle, 1f - SStep(0.6f, 1f, d));
+                }
+                hgt[y * N + x] = mie * 0.35f + g * 0.25f + bulle * 0.45f;
+                Color face = Hex("#fff3d6"), arete = Hex("#f6d89a");
+                Color c = Color.Lerp(face, arete, bord * 0.75f + g * 0.15f);
+                c *= 0.95f + mie * 0.07f;
+                c = Color.Lerp(c, Hex("#fff8e6"), bulle * 0.35f);       // cloques : pâte plus claire, à peine saisie
+                c.a = 1; col[y * N + x] = c;
+            });
+            Sauver("T_SB_Bambalouni", N, N, col, hgt, 0.6f);   // relief doux : mie lisse, pas de croûte
+        }
     }
 }

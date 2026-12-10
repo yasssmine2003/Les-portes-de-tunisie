@@ -1,0 +1,106 @@
+{
+ "Attente": {
+  "file": "Attente.fbx",
+  "frames": [
+   3,
+   87
+  ],
+  "duration": 2.8,
+  "speed": 0.0022,
+  "speed_per_hip_height": 0.0024,
+  "loop": true,
+  "source": "111_28.bvh",
+  "tpose_frame": true
+ },
+ "Attente_Regard": {
+  "file": "Attente_Regard.fbx",
+  "frames": [
+   300,
+   480
+  ],
+  "duration": 6.0,
+  "speed": 0.0906,
+  "speed_per_hip_height": 0.0954,
+  "loop": true,
+  "source": "40_10.bvh",
+  "tpose_frame": true
+ },
+ "Marche": {
+  "file": "Marche.fbx",
+  "frames": [
+   35,
+   65
+  ],
+  "duration": 1.0,
+  "speed": 1.1249,
+  "speed_per_hip_height": 1.1841,
+  "loop": true,
+  "source": "16_15.bvh",
+  "tpose_frame": true
+ },
+ "Marche_B": {
+  "file": "Marche_B.fbx",
+  "frames": [
+   40,
+   71
+  ],
+  "duration": 1.0333,
+  "speed": 1.2301,
+  "speed_per_hip_height": 1.2948,
+  "loop": true,
+  "source": "35_01.bvh",
+  "tpose_frame": true
+ },
+ "Course": {
+  "file": "Course.fbx",
+  "frames": [
+   4,
+   28
+  ],
+  "duration": 0.8,
+  "speed": 2.8455,
+  "speed_per_hip_height": 2.9953,
+  "loop": true,
+  "source": "16_35.bvh",
+  "tpose_frame": true
+ },
+ "Pivot": {
+  "file": "Pivot.fbx",
+  "frames": [
+   0,
+   198
+  ],
+  "duration": 6.6,
+  "speed": 0.0343,
+  "speed_per_hip_height": 0.0361,
+  "loop": false,
+  "source": "78_31.bvh",
+  "tpose_frame": true
+ },
+ "Conversation": {
+  "file": "Conversation.fbx",
+  "frames": [
+   60,
+   360
+  ],
+  "duration": 10.0,
+  "speed": 0.009,
+  "speed_per_hip_height": 0.0094,
+  "loop": true,
+  "source": "18_08.bvh",
+  "tpose_frame": true
+ },
+ "Ramasser": {
+  "file": "Ramasser.fbx",
+  "frames": [
+   0,
+   140
+  ],
+  "duration": 4.6667,
+  "speed": 0.0633,
+  "speed_per_hip_height": 0.0666,
+  "loop": false,
+  "source": "111_17.bvh",
+  "tpose_frame": true
+ }
+}

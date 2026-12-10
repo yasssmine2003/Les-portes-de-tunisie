@@ -61,6 +61,24 @@ namespace PortesDeTunisie.Sahara.EditorTools
                     else if (part == "open") Ouvrir();
                     else if (part == "majcarte") log.AppendLine(SaharaBuilder.MettreAJourCarte());
                     else if (part == "dromadaires") log.AppendLine(SaharaBuilder.InstallerDromadaires());
+                    else if (part == "ouverture")
+                        log.AppendLine(PortesDeTunisie.EditorTools.OuvertureBuilder.Construire());
+                    else if (part == "ouverturetest" || part == "ouverturepasser")
+                    {
+                        UnityEditor.SceneManagement.EditorSceneManager.OpenScene(PortesDeTunisie.EditorTools.OuvertureBuilder.ScenePath);
+                        PortesDeTunisie.EditorTools.ChallengeTestTools.UseEphemeralSave();
+                        UnityEditor.SessionState.SetBool(PortesDeTunisie.DevTools.OuvertureTest.Flag, true);
+                        UnityEditor.SessionState.SetBool(PortesDeTunisie.DevTools.OuvertureTest.FlagPasser, part == "ouverturepasser");
+                        EditorApplication.EnterPlaymode();
+                        log.AppendLine("Play Mode : test de l'ouverture lancé");
+                    }
+                    else if (part == "plans")
+                    {
+                        PortesDeTunisie.EditorTools.ChallengeTestTools.UseEphemeralSave();
+                        UnityEditor.SessionState.SetBool(PortesDeTunisie.DevTools.OuverturePlansDriver.Flag, true);
+                        EditorApplication.EnterPlaymode();
+                        log.AppendLine("Play Mode : tournage des plans de l'ouverture lancé");
+                    }
                     else if (part == "mat")
                     {
                         if (UnityEditor.SceneManagement.EditorSceneManager.GetActiveScene().path != SaharaBuilder.ScenePath) UnityEditor.SceneManagement.EditorSceneManager.OpenScene(SaharaBuilder.ScenePath);

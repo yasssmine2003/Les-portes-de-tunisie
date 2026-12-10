@@ -1,0 +1,265 @@
+{
+ "Voyageur_cuir_balgha": {
+  "object": "Balgha_Left_x",
+  "textures": {
+   "albedo": "Voyageur_cuir_balgha_albedo.png",
+   "normal": "Voyageur_cuir_balgha_normal.png",
+   "ms": "Voyageur_cuir_balgha_ms.png"
+  },
+  "values": {
+   "Base Color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "Roughness": 0.5,
+   "Metallic": 0.0,
+   "Alpha": 1.0,
+   "garment_kind": "cuir"
+  }
+ },
+ "Voyageur_cuir_besace": {
+  "object": "Bandouliere_x",
+  "textures": {
+   "albedo": "Voyageur_cuir_besace_albedo.png",
+   "normal": "Voyageur_cuir_besace_normal.png",
+   "ms": "Voyageur_cuir_besace_ms.png"
+  },
+  "values": {
+   "Base Color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "Roughness": 0.5,
+   "Metallic": 0.0,
+   "Alpha": 1.0,
+   "garment_kind": "cuir"
+  }
+ },
+ "Voyageur_tisse": {
+  "object": "Ceinture_Noeud_x",
+  "textures": {
+   "albedo": "Voyageur_tisse_albedo.png",
+   "normal": "Voyageur_tisse_normal.png",
+   "ms": "Voyageur_tisse_ms.png"
+  },
+  "values": {
+   "Base Color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "Roughness": 0.5,
+   "Metallic": 0.0,
+   "Alpha": 1.0,
+   "garment_kind": "tisse"
+  }
+ },
+ "Voyageur_soie_noire": {
+  "object": "Chechia_Gland_x",
+  "textures": {
+   "albedo": "Voyageur_soie_noire_albedo.png",
+   "normal": "Voyageur_soie_noire_normal.png",
+   "ms": "Voyageur_soie_noire_ms.png"
+  },
+  "values": {
+   "Base Color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "Roughness": 0.5,
+   "Metallic": 0.0,
+   "Alpha": 1.0,
+   "garment_kind": "coton"
+  }
+ },
+ "Voyageur_feutre": {
+  "object": "Chechia_x",
+  "textures": {
+   "albedo": "Voyageur_feutre_albedo.png",
+   "normal": "Voyageur_feutre_normal.png",
+   "ms": "Voyageur_feutre_ms.png"
+  },
+  "values": {
+   "Base Color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "Roughness": 0.5,
+   "Metallic": 0.0,
+   "Alpha": 1.0,
+   "garment_kind": "feutre"
+  }
+ },
+ "Voyageur_lin": {
+  "object": "Chemise_x",
+  "textures": {
+   "albedo": "Voyageur_lin_albedo.png",
+   "normal": "Voyageur_lin_normal.png",
+   "ms": "Voyageur_lin_ms.png"
+  },
+  "values": {
+   "Base Color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "Roughness": 0.5,
+   "Metallic": 0.0,
+   "Alpha": 1.0,
+   "garment_kind": "lin"
+  }
+ },
+ "Voyageur_galon": {
+  "object": "Galon_Gilet_x",
+  "textures": {
+   "albedo": "Voyageur_galon_albedo.png",
+   "normal": "Voyageur_galon_normal.png",
+   "ms": "Voyageur_galon_ms.png"
+  },
+  "values": {
+   "Base Color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "Roughness": 0.5,
+   "Metallic": 0.0,
+   "Alpha": 1.0,
+   "garment_kind": "galon"
+  }
+ },
+ "Voyageur_drap": {
+  "object": "Gilet_x",
+  "textures": {
+   "albedo": "Voyageur_drap_albedo.png",
+   "normal": "Voyageur_drap_normal.png",
+   "ms": "Voyageur_drap_ms.png"
+  },
+  "values": {
+   "Base Color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "Roughness": 0.5,
+   "Metallic": 0.0,
+   "Alpha": 1.0,
+   "garment_kind": "drap"
+  }
+ },
+ "Voyageur_coton": {
+  "object": "Sarouel_Left_x",
+  "textures": {
+   "albedo": "Voyageur_coton_albedo.png",
+   "normal": "Voyageur_coton_normal.png",
+   "ms": "Voyageur_coton_ms.png"
+  },
+  "values": {
+   "Base Color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "Roughness": 0.5,
+   "Metallic": 0.0,
+   "Alpha": 1.0,
+   "garment_kind": "coton"
+  }
+ },
+ "Voyageur.body": {
+  "object": "Voyageur.body_x",
+  "textures": {
+   "albedo": "Voyageur_skin_diffuse.png",
+   "detail_normal": "Voyageur_skin_detail_normal.png"
+  },
+  "values": {
+   "Base Color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "Roughness": 0.699999988079071,
+   "Metallic": 0.0,
+   "Alpha": 1.0,
+   "detail_tiling": 45
+  }
+ },
+ "Voyageur.high-poly": {
+  "object": "Voyageur.high-poly_x",
+  "textures": {
+   "albedo": "Voyageur_eye.png"
+  },
+  "values": {
+   "Base Color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "Roughness": 0.699999988079071,
+   "Metallic": 0.0,
+   "Alpha": 1.0
+  }
+ },
+ "Voyageur.mindfront_eyebrows_09": {
+  "object": "Voyageur.mindfront_eyebrows_09_x",
+  "textures": {},
+  "values": {
+   "Base Color": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "Roughness": 0.699999988079071,
+   "Metallic": 0.0,
+   "Alpha": 1.0
+  }
+ },
+ "Voyageur.mindfront_eyelashes_02": {
+  "object": "Voyageur.mindfront_eyelashes_02_x",
+  "textures": {},
+  "values": {
+   "Base Color": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "Roughness": 0.699999988079071,
+   "Metallic": 0.0,
+   "Alpha": 1.0
+  }
+ },
+ "Voyageur.teeth_base": {
+  "object": "Voyageur.teeth_base_x",
+  "textures": {
+   "albedo": "teeth.png"
+  },
+  "values": {
+   "Base Color": [
+    0.6399999856948853,
+    0.6399999856948853,
+    0.6399999856948853,
+    1.0
+   ],
+   "Roughness": 0.699999988079071,
+   "Metallic": 0.0,
+   "Alpha": 1.0
+  }
+ }
+}

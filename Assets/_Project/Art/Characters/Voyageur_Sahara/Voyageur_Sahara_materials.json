@@ -1,0 +1,225 @@
+{
+ "Voyageur_Sahara_cuir_besace": {
+  "object": "Bandouliere_x",
+  "textures": {
+   "albedo": "Voyageur_Sahara_cuir_besace_albedo.png",
+   "normal": "Voyageur_Sahara_cuir_besace_normal.png",
+   "ms": "Voyageur_Sahara_cuir_besace_ms.png"
+  },
+  "values": {
+   "Base Color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "Roughness": 0.5,
+   "Metallic": 0.0,
+   "Alpha": 1.0,
+   "garment_kind": "cuir"
+  }
+ },
+ "Voyageur_Sahara_tisse": {
+  "object": "Ceinture_Noeud_x",
+  "textures": {
+   "albedo": "Voyageur_Sahara_tisse_albedo.png",
+   "normal": "Voyageur_Sahara_tisse_normal.png",
+   "ms": "Voyageur_Sahara_tisse_ms.png"
+  },
+  "values": {
+   "Base Color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "Roughness": 0.5,
+   "Metallic": 0.0,
+   "Alpha": 1.0,
+   "garment_kind": "tisse"
+  }
+ },
+ "Voyageur_Sahara_cheche": {
+  "object": "Cheche_Pan_x",
+  "textures": {
+   "albedo": "Voyageur_Sahara_cheche_albedo.png",
+   "normal": "Voyageur_Sahara_cheche_normal.png",
+   "ms": "Voyageur_Sahara_cheche_ms.png"
+  },
+  "values": {
+   "Base Color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "Roughness": 0.5,
+   "Metallic": 0.0,
+   "Alpha": 1.0,
+   "garment_kind": "lin"
+  }
+ },
+ "Voyageur_Sahara_gandoura": {
+  "object": "Gandoura_x",
+  "textures": {
+   "albedo": "Voyageur_Sahara_gandoura_albedo.png",
+   "normal": "Voyageur_Sahara_gandoura_normal.png",
+   "ms": "Voyageur_Sahara_gandoura_ms.png"
+  },
+  "values": {
+   "Base Color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "Roughness": 0.5,
+   "Metallic": 0.0,
+   "Alpha": 1.0,
+   "garment_kind": "laine"
+  }
+ },
+ "Voyageur_Sahara_harj": {
+  "object": "Harj_Gandoura_x",
+  "textures": {
+   "albedo": "Voyageur_Sahara_harj_albedo.png",
+   "normal": "Voyageur_Sahara_harj_normal.png",
+   "ms": "Voyageur_Sahara_harj_ms.png"
+  },
+  "values": {
+   "Base Color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "Roughness": 0.5,
+   "Metallic": 0.0,
+   "Alpha": 1.0,
+   "garment_kind": "soie"
+  }
+ },
+ "Voyageur_Sahara_cuir_sandale": {
+  "object": "Sandale_Left_x",
+  "textures": {
+   "albedo": "Voyageur_Sahara_cuir_sandale_albedo.png",
+   "normal": "Voyageur_Sahara_cuir_sandale_normal.png",
+   "ms": "Voyageur_Sahara_cuir_sandale_ms.png"
+  },
+  "values": {
+   "Base Color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "Roughness": 0.5,
+   "Metallic": 0.0,
+   "Alpha": 1.0,
+   "garment_kind": "cuir"
+  }
+ },
+ "Voyageur_Sahara_coton": {
+  "object": "Sarouel_Left_x",
+  "textures": {
+   "albedo": "Voyageur_Sahara_coton_albedo.png",
+   "normal": "Voyageur_Sahara_coton_normal.png",
+   "ms": "Voyageur_Sahara_coton_ms.png"
+  },
+  "values": {
+   "Base Color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "Roughness": 0.5,
+   "Metallic": 0.0,
+   "Alpha": 1.0,
+   "garment_kind": "coton"
+  }
+ },
+ "Voyageur_Sahara.body": {
+  "object": "Voyageur_Sahara.body_x",
+  "textures": {
+   "albedo": "Voyageur_Sahara_skin_diffuse.png",
+   "detail_normal": "Voyageur_Sahara_skin_detail_normal.png"
+  },
+  "values": {
+   "Base Color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "Roughness": 0.699999988079071,
+   "Metallic": 0.0,
+   "Alpha": 1.0,
+   "detail_tiling": 45
+  }
+ },
+ "Voyageur_Sahara.high-poly": {
+  "object": "Voyageur_Sahara.high-poly_x",
+  "textures": {
+   "albedo": "Voyageur_Sahara_eye.png"
+  },
+  "values": {
+   "Base Color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "Roughness": 0.699999988079071,
+   "Metallic": 0.0,
+   "Alpha": 1.0
+  }
+ },
+ "Voyageur_Sahara.mindfront_eyebrows_09": {
+  "object": "Voyageur_Sahara.mindfront_eyebrows_09_x",
+  "textures": {},
+  "values": {
+   "Base Color": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "Roughness": 0.699999988079071,
+   "Metallic": 0.0,
+   "Alpha": 1.0
+  }
+ },
+ "Voyageur_Sahara.mindfront_eyelashes_02": {
+  "object": "Voyageur_Sahara.mindfront_eyelashes_02_x",
+  "textures": {},
+  "values": {
+   "Base Color": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "Roughness": 0.699999988079071,
+   "Metallic": 0.0,
+   "Alpha": 1.0
+  }
+ },
+ "Voyageur_Sahara.teeth_base": {
+  "object": "Voyageur_Sahara.teeth_base_x",
+  "textures": {
+   "albedo": "teeth.png"
+  },
+  "values": {
+   "Base Color": [
+    0.6399999856948853,
+    0.6399999856948853,
+    0.6399999856948853,
+    1.0
+   ],
+   "Roughness": 0.699999988079071,
+   "Metallic": 0.0,
+   "Alpha": 1.0
+  }
+ }
+}

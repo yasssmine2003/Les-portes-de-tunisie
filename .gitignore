@@ -36,3 +36,7 @@ Thumbs.db
 
 # Review captures (regenerate with Tools > Portes de Tunisie > Capture Review Shots)
 /Screenshots/
+
+# Python
+__pycache__/
+*.pyc

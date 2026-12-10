@@ -1,0 +1,81 @@
+[
+ {
+  "name": "Attente",
+  "file": "111_28.bvh",
+  "mode": "range",
+  "start": 0.1,
+  "end": 2.9,
+  "loop": true,
+  "comment": "3 premières secondes de 111_28 : bras le long du corps, pieds à 18 cm, balancement 1 cm. (2-7 s = mains sur les hanches + balancement 10-20 cm : rejeté)"
+ },
+ {
+  "name": "Attente_Regard",
+  "file": "40_10.bvh",
+  "mode": "range",
+  "start": 10.0,
+  "end": 16.0,
+  "loop": true
+ },
+ {
+  "name": "Marche",
+  "file": "16_15.bvh",
+  "mode": "cycle",
+  "foot": "LeftFoot",
+  "cycles": 1,
+  "min_gap": 0.7
+ },
+ {
+  "name": "Marche_Vive",
+  "file": "07_12.bvh",
+  "mode": "cycle",
+  "foot": "LeftFoot",
+  "cycles": 1,
+  "min_gap": 0.6
+ },
+ {
+  "name": "Marche_Ample",
+  "file": "08_05.bvh",
+  "mode": "cycle",
+  "foot": "LeftFoot",
+  "cycles": 1,
+  "min_gap": 0.6
+ },
+ {
+  "name": "Marche_B",
+  "file": "35_01.bvh",
+  "mode": "cycle",
+  "foot": "LeftFoot",
+  "cycles": 1,
+  "min_gap": 0.7
+ },
+ {
+  "name": "Course",
+  "file": "16_35.bvh",
+  "mode": "cycle",
+  "foot": "LeftFoot",
+  "cycles": 1,
+  "min_gap": 0.45
+ },
+ {
+  "name": "Pivot",
+  "file": "78_31.bvh",
+  "mode": "range",
+  "start": 0.0,
+  "end": 6.6
+ },
+ {
+  "name": "Conversation",
+  "file": "18_08.bvh",
+  "mode": "range",
+  "start": 2.0,
+  "end": 12.0,
+  "loop": true
+ },
+ {
+  "name": "Ramasser",
+  "file": "111_17.bvh",
+  "mode": "range",
+  "start": 0.0,
+  "end": 4.7
+ }
+]

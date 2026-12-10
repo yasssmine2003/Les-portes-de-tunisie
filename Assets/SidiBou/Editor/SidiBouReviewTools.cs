@@ -55,6 +55,8 @@ namespace PortesDeTunisie.SidiBou.EditorTools
                 foreach (var part in cmd.Split(new[] { ';', '\n' }, StringSplitOptions.RemoveEmptyEntries).Select(p => p.Trim()))
                 {
                     if (part == "refresh") AssetDatabase.Refresh();
+                    else if (part == "bambalounicapture") log.AppendLine(CapturerBambalouni());
+                    else if (part == "bambalouni") { TexturesSB.Bambalouni(); MateriauxSB.Bambalouni(); AssetDatabase.SaveAssets(); log.AppendLine("Bambalouni : texture T_SB_Bambalouni et matériau M_SB_Pate régénérés"); log.Append(VendeursSB.RedresserNormalesBambalouni()); }
                     else if (part == "build") { SidiBouBlockoutBuilder.Construire(); log.AppendLine(SidiBouBlockoutBuilder.DernierRapport); }
                     else if (part == "open") EditorSceneManager.OpenScene(SidiBouBlockoutBuilder.ScenePath);
                     else if (part == "capture") log.AppendLine(Capturer());
@@ -161,6 +163,44 @@ namespace PortesDeTunisie.SidiBou.EditorTools
                 for (int i = 0; i < mf.sharedMesh.subMeshCount; i++) tris += mf.sharedMesh.GetIndexCount(i) / 3;
             }
             return $"Rendus : {rs.Length}, triangles : {tris:N0}, lumières : {UnityEngine.Object.FindObjectsByType<Light>().Length}";
+        }
+
+        /// <summary>Gros plan des bambalouni de l'étal (teinte « juste frit » des beignets servis, comme en jeu) :
+        /// Screenshots/SidiBou/Bambalouni.</summary>
+        static string CapturerBambalouni()
+        {
+            var scene = EditorSceneManager.OpenScene("Assets/SidiBou/Scenes/SidiBou_RueDesArtisans.unity", OpenSceneMode.Single);
+            var fr = UnityEngine.Object.FindFirstObjectByType<PortesDeTunisie.SidiBou.FriturierBambalouni>();
+            var boutique = GameObject.Find("Boutique_Bambalouni");
+            if (boutique == null) return "Boutique_Bambalouni introuvable";
+            // le modèle de l'étal est masqué dans la scène (le friturier le remplace en jeu) : on l'affiche le temps de la photo
+            if (fr && fr.modele) fr.modele.SetActive(true);
+            Vector3 p0 = fr && fr.modele ? fr.modele.transform.position : Vector3.zero;
+            if (fr && fr.modele && fr.placesPlateau != null && fr.placesPlateau.Length > 0 && fr.placesPlateau[0])
+                fr.modele.transform.position = fr.placesPlateau[0].position;
+            var pates = boutique.GetComponentsInChildren<Renderer>(true).Where(r => r.name == "Pate").ToList();
+            foreach (var r in pates) for (var t = r.transform; t != null; t = t.parent) t.gameObject.SetActive(true);
+            if (pates.Count == 0) return "aucun bambalouni visible dans la scène (ils sont créés en jeu)";
+            var mpb = new MaterialPropertyBlock();
+            Color col = fr ? Color.Lerp(fr.doree, fr.brune, (0.93f - 0.85f) / 0.3f) : Color.white;
+            if (fr && fr.modele) PortesDeTunisie.SidiBou.FriturierBambalouni.EclairageMobile(fr.modele);
+            foreach (var r in pates) { r.GetPropertyBlock(mpb); mpb.SetColor("_BaseColor", col); r.SetPropertyBlock(mpb); }
+            var b = pates[0].bounds; foreach (var r in pates) b.Encapsulate(r.bounds);
+            string dossier = Path.Combine(Racine, "Screenshots", "SidiBou", "Bambalouni"); Directory.CreateDirectory(dossier);
+            var sb = new StringBuilder($"{pates.Count} beignets, teinte {col}\n");
+            Vector3 c = pates[0].bounds.center;
+            foreach (var (nom, dir, dist) in new[] { ("gros_plan", new Vector3(0.35f, 0.7f, -0.6f), 0.32f), ("etal", new Vector3(0.4f, 0.5f, -0.75f), Mathf.Max(0.8f, b.extents.magnitude * 2.2f)) })
+            {
+                Vector3 cible = nom == "etal" ? b.center : c;
+                Vector3 pos = cible + dir.normalized * dist;
+                string f = Path.Combine(dossier, nom + ".png");
+                SidiBouRueBuilder.Rendre(f, pos, Quaternion.LookRotation(cible - pos), 40f, 1400, 1000);
+                sb.AppendLine(f);
+            }
+            foreach (var r in pates) r.SetPropertyBlock(null);
+            if (fr && fr.modele) fr.modele.transform.position = p0;
+            EditorSceneManager.OpenScene(scene.path);
+            return sb.ToString();
         }
     }
 }

@@ -127,7 +127,7 @@ namespace PortesDeTunisie
             Time.timeScale = 1f;
             UnityEngine.SceneManagement.SceneManager.LoadScene(FirstScene);
         }
-        public const string FirstScene = "Medina_01_MainStreet";
+        public const string FirstScene = "Ouverture";   // nouvelle partie : l'ouverture, puis la médina
 
         void Quit()
         {

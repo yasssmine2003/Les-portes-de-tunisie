@@ -87,6 +87,8 @@ namespace PortesDeTunisie.EditorTools
                     }
                     else if (part == "animimport") log.AppendLine(CharacterAnimationSetup.ImportClips());
                     else if (part == "animinstall") log.AppendLine(CharacterAnimationSetup.InstallOnPlayer());
+                    else if (part == "tenues") log.AppendLine(TravellerOutfitImporter.Install());
+                    else if (part == "tenuescapture") log.AppendLine(TravellerOutfitImporter.Capture());
                     else if (part == "animdiag") log.AppendLine(LocomotionDiagnostics.Run());
                     else if (part.StartsWith("tpose ")) log.AppendLine(AvatarTPose.Enforce(part.Substring(6).Trim(), fromFile: true));
                     else if (part == "babcapture") log.AppendLine(BabElBharInstaller.CaptureQC());

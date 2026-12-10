@@ -58,6 +58,15 @@ namespace PortesDeTunisie.SidiBou.EditorTools
             return m;
         }
 
+        /// <summary>Pâte du bambalouni fraîchement frit : doré clair, voile d'huile léger (pas de vernis), texture de mie à bulles.</summary>
+        public static Material Bambalouni()
+        {
+            if (Tex("T_SB_Bambalouni") == null) TexturesSB.Bambalouni();
+            // pas de carte de normales : le maillage de l'anneau n'a pas de tangentes, le relief y faisait des traînées sombres
+            // (aspect « brûlé ») ; la mie et les bulles sont dans l'albédo
+            return Opaque("M_SB_Pate", "T_SB_Bambalouni", Hex("#f7d48e"), 0.32f, 0, 1f, 0f, null);
+        }
+
         public static Material Emissif(string nom, Color baseC, Color emission, float intensite)
         {
             var m = Opaque(nom, null, baseC, 0.6f);
@@ -171,7 +180,7 @@ namespace PortesDeTunisie.SidiBou.EditorTools
             Opaque("M_SB_Robe_Visiteur", "T_Grain", Hex("#6a5a76"), 0.1f, 0, 3f, 0.5f);
             Opaque("M_SB_Enseigne_Cafe", "T_SB_Enseigne_Cafe", Color.white, 0.25f, 0, 1f, 1f, null);
             // ---- marchands de rue : bambalouni et mechmoum
-            Opaque("M_SB_Pate", "T_Grain", Hex("#c98f45"), 0.45f, 0, 10f, 0.35f);                    // pâte frite (teinte de cuisson par bloc de propriétés)
+            Bambalouni();                                                                                // pâte frite (teinte de cuisson par bloc de propriétés)
             Opaque("M_SB_PateCrue", "T_Grain", Hex("#eadbb5"), 0.3f, 0, 10f, 0.5f);                 // pâte levée dans la jatte
             Opaque("M_SB_Argent", null, Hex("#c9c4b8"), 0.7f, 1f);
             Opaque("M_SB_Sucre", "T_Grain", Hex("#f7f4ec"), 0.62f, 0, 14f, 1.2f);

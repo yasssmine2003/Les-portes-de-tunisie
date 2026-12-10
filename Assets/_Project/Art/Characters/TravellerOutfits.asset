@@ -1,0 +1,2728 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f23ab2b01ea4704ab4a28955d726756, type: 3}
+  m_Name: TravellerOutfits
+  m_EditorClassIdentifier: Assembly-CSharp::PortesDeTunisie.TravellerOutfitLibrary
+  outfits:
+  - id: 1
+    parts:
+    - name: Balgha_Left_x
+      mesh: {fileID: 3736498236129392703, guid: c66e2fcb9162d0449b6af4494f6bdf58, type: 3}
+      materials:
+      - {fileID: 2100000, guid: 562022fbdadc01f418d171cf2b861dee, type: 2}
+      rootBone: mixamorig:Root
+      bones:
+      - mixamorig:Root
+      - mixamorig:Hips
+      - mixamorig:Spine
+      - mixamorig:Spine1
+      - mixamorig:LeftBreast
+      - mixamorig:RightBreast
+      - mixamorig:Spine2
+      - mixamorig:LeftShoulder
+      - mixamorig:LeftArm
+      - mixamorig:LeftForeArm
+      - mixamorig:LeftHand
+      - mixamorig:LeftHandIndex1
+      - mixamorig:LeftHandIndex2
+      - mixamorig:LeftHandIndex3
+      - mixamorig:LeftHandMiddle1
+      - mixamorig:LeftHandMiddle2
+      - mixamorig:LeftHandMiddle3
+      - mixamorig:LeftHandPinky1
+      - mixamorig:LeftHandPinky2
+      - mixamorig:LeftHandPinky3
+      - mixamorig:LeftHandRing1
+      - mixamorig:LeftHandRing2
+      - mixamorig:LeftHandRing3
+      - mixamorig:LeftHandThumb1
+      - mixamorig:LeftHandThumb2
+      - mixamorig:LeftHandThumb3
+      - mixamorig:RightShoulder
+      - mixamorig:RightArm
+      - mixamorig:RightForeArm
+      - mixamorig:RightHand
+      - mixamorig:RightHandIndex1
+      - mixamorig:RightHandIndex2
+      - mixamorig:RightHandIndex3
+      - mixamorig:RightHandMiddle1
+      - mixamorig:RightHandMiddle2
+      - mixamorig:RightHandMiddle3
+      - mixamorig:RightHandPinky1
+      - mixamorig:RightHandPinky2
+      - mixamorig:RightHandPinky3
+      - mixamorig:RightHandRing1
+      - mixamorig:RightHandRing2
+      - mixamorig:RightHandRing3
+      - mixamorig:RightHandThumb1
+      - mixamorig:RightHandThumb2
+      - mixamorig:RightHandThumb3
+      - mixamorig:Neck
+      - mixamorig:Head
+      - mixamorig:Jaw
+      - mixamorig:LeftEye
+      - mixamorig:RightEye
+      - mixamorig:LeftOrbicularisTop
+      - mixamorig:RightOrbicularisTop
+      - mixamorig:LeftOrbicularisBottom
+      - mixamorig:RightOrbicularisBottom
+      - mixamorig:LeftUpLeg
+      - mixamorig:LeftButtock
+      - mixamorig:LeftLeg
+      - mixamorig:LeftFoot
+      - mixamorig:LeftToeBase
+      - mixamorig:RightUpLeg
+      - mixamorig:RightButtock
+      - mixamorig:RightLeg
+      - mixamorig:RightFoot
+      - mixamorig:RightToeBase
+      localBounds:
+        m_Center: {x: -0.19479196, y: -0.08812193, z: 0.01613757}
+        m_Extent: {x: 0.061151072, y: 0.1623008, z: 0.11246699}
+    - name: Balgha_Right_x
+      mesh: {fileID: 5059489076433992393, guid: c66e2fcb9162d0449b6af4494f6bdf58, type: 3}
+      materials:
+      - {fileID: 2100000, guid: 562022fbdadc01f418d171cf2b861dee, type: 2}
+      rootBone: mixamorig:Root
+      bones:
+      - mixamorig:Root
+      - mixamorig:Hips
+      - mixamorig:Spine
+      - mixamorig:Spine1
+      - mixamorig:LeftBreast
+      - mixamorig:RightBreast
+      - mixamorig:Spine2
+      - mixamorig:LeftShoulder
+      - mixamorig:LeftArm
+      - mixamorig:LeftForeArm
+      - mixamorig:LeftHand
+      - mixamorig:LeftHandIndex1
+      - mixamorig:LeftHandIndex2
+      - mixamorig:LeftHandIndex3
+      - mixamorig:LeftHandMiddle1
+      - mixamorig:LeftHandMiddle2
+      - mixamorig:LeftHandMiddle3
+      - mixamorig:LeftHandPinky1
+      - mixamorig:LeftHandPinky2
+      - mixamorig:LeftHandPinky3
+      - mixamorig:LeftHandRing1
+      - mixamorig:LeftHandRing2
+      - mixamorig:LeftHandRing3
+      - mixamorig:LeftHandThumb1
+      - mixamorig:LeftHandThumb2
+      - mixamorig:LeftHandThumb3
+      - mixamorig:RightShoulder
+      - mixamorig:RightArm
+      - mixamorig:RightForeArm
+      - mixamorig:RightHand
+      - mixamorig:RightHandIndex1
+      - mixamorig:RightHandIndex2
+      - mixamorig:RightHandIndex3
+      - mixamorig:RightHandMiddle1
+      - mixamorig:RightHandMiddle2
+      - mixamorig:RightHandMiddle3
+      - mixamorig:RightHandPinky1
+      - mixamorig:RightHandPinky2
+      - mixamorig:RightHandPinky3
+      - mixamorig:RightHandRing1
+      - mixamorig:RightHandRing2
+      - mixamorig:RightHandRing3
+      - mixamorig:RightHandThumb1
+      - mixamorig:RightHandThumb2
+      - mixamorig:RightHandThumb3
+      - mixamorig:Neck
+      - mixamorig:Head
+      - mixamorig:Jaw
+      - mixamorig:LeftEye
+      - mixamorig:RightEye
+      - mixamorig:LeftOrbicularisTop
+      - mixamorig:RightOrbicularisTop
+      - mixamorig:LeftOrbicularisBottom
+      - mixamorig:RightOrbicularisBottom
+      - mixamorig:LeftUpLeg
+      - mixamorig:LeftButtock
+      - mixamorig:LeftLeg
+      - mixamorig:LeftFoot
+      - mixamorig:LeftToeBase
+      - mixamorig:RightUpLeg
+      - mixamorig:RightButtock
+      - mixamorig:RightLeg
+      - mixamorig:RightFoot
+      - mixamorig:RightToeBase
+      localBounds:
+        m_Center: {x: 0.19479196, y: -0.08812193, z: 0.01613757}
+        m_Extent: {x: 0.061151072, y: 0.1623008, z: 0.11246699}
+    - name: Ceinture_Noeud_x
+      mesh: {fileID: -7007997219813488875, guid: c66e2fcb9162d0449b6af4494f6bdf58, type: 3}
+      materials:
+      - {fileID: 2100000, guid: b7d7bcacee852fb438f425446d368cef, type: 2}
+      rootBone: mixamorig:Root
+      bones:
+      - mixamorig:Root
+      - mixamorig:Hips
+      - mixamorig:Spine
+      - mixamorig:Spine1
+      - mixamorig:LeftBreast
+      - mixamorig:RightBreast
+      - mixamorig:Spine2
+      - mixamorig:LeftShoulder
+      - mixamorig:LeftArm
+      - mixamorig:LeftForeArm
+      - mixamorig:LeftHand
+      - mixamorig:LeftHandIndex1
+      - mixamorig:LeftHandIndex2
+      - mixamorig:LeftHandIndex3
+      - mixamorig:LeftHandMiddle1
+      - mixamorig:LeftHandMiddle2
+      - mixamorig:LeftHandMiddle3
+      - mixamorig:LeftHandPinky1
+      - mixamorig:LeftHandPinky2
+      - mixamorig:LeftHandPinky3
+      - mixamorig:LeftHandRing1
+      - mixamorig:LeftHandRing2
+      - mixamorig:LeftHandRing3
+      - mixamorig:LeftHandThumb1
+      - mixamorig:LeftHandThumb2
+      - mixamorig:LeftHandThumb3
+      - mixamorig:RightShoulder
+      - mixamorig:RightArm
+      - mixamorig:RightForeArm
+      - mixamorig:RightHand
+      - mixamorig:RightHandIndex1
+      - mixamorig:RightHandIndex2
+      - mixamorig:RightHandIndex3
+      - mixamorig:RightHandMiddle1
+      - mixamorig:RightHandMiddle2
+      - mixamorig:RightHandMiddle3
+      - mixamorig:RightHandPinky1
+      - mixamorig:RightHandPinky2
+      - mixamorig:RightHandPinky3
+      - mixamorig:RightHandRing1
+      - mixamorig:RightHandRing2
+      - mixamorig:RightHandRing3
+      - mixamorig:RightHandThumb1
+      - mixamorig:RightHandThumb2
+      - mixamorig:RightHandThumb3
+      - mixamorig:Neck
+      - mixamorig:Head
+      - mixamorig:Jaw
+      - mixamorig:LeftEye
+      - mixamorig:RightEye
+      - mixamorig:LeftOrbicularisTop
+      - mixamorig:RightOrbicularisTop
+      - mixamorig:LeftOrbicularisBottom
+      - mixamorig:RightOrbicularisBottom
+      - mixamorig:LeftUpLeg
+      - mixamorig:LeftButtock
+      - mixamorig:LeftLeg
+      - mixamorig:LeftFoot
+      - mixamorig:LeftToeBase
+      - mixamorig:RightUpLeg
+      - mixamorig:RightButtock
+      - mixamorig:RightLeg
+      - mixamorig:RightFoot
+      - mixamorig:RightToeBase
+      localBounds:
+        m_Center: {x: -0.15736973, y: -0.10438301, z: 1.0126857}
+        m_Extent: {x: 0.06568593, y: 0.06676297, z: 0.049556226}
+    - name: Ceinture_Pan_0_x
+      mesh: {fileID: -1909103065881805996, guid: c66e2fcb9162d0449b6af4494f6bdf58, type: 3}
+      materials:
+      - {fileID: 2100000, guid: b7d7bcacee852fb438f425446d368cef, type: 2}
+      rootBone: mixamorig:Root
+      bones:
+      - mixamorig:Root
+      - mixamorig:Hips
+      - mixamorig:Spine
+      - mixamorig:Spine1
+      - mixamorig:LeftBreast
+      - mixamorig:RightBreast
+      - mixamorig:Spine2
+      - mixamorig:LeftShoulder
+      - mixamorig:LeftArm
+      - mixamorig:LeftForeArm
+      - mixamorig:LeftHand
+      - mixamorig:LeftHandIndex1
+      - mixamorig:LeftHandIndex2
+      - mixamorig:LeftHandIndex3
+      - mixamorig:LeftHandMiddle1
+      - mixamorig:LeftHandMiddle2
+      - mixamorig:LeftHandMiddle3
+      - mixamorig:LeftHandPinky1
+      - mixamorig:LeftHandPinky2
+      - mixamorig:LeftHandPinky3
+      - mixamorig:LeftHandRing1
+      - mixamorig:LeftHandRing2
+      - mixamorig:LeftHandRing3
+      - mixamorig:LeftHandThumb1
+      - mixamorig:LeftHandThumb2
+      - mixamorig:LeftHandThumb3
+      - mixamorig:RightShoulder
+      - mixamorig:RightArm
+      - mixamorig:RightForeArm
+      - mixamorig:RightHand
+      - mixamorig:RightHandIndex1
+      - mixamorig:RightHandIndex2
+      - mixamorig:RightHandIndex3
+      - mixamorig:RightHandMiddle1
+      - mixamorig:RightHandMiddle2
+      - mixamorig:RightHandMiddle3
+      - mixamorig:RightHandPinky1
+      - mixamorig:RightHandPinky2
+      - mixamorig:RightHandPinky3
+      - mixamorig:RightHandRing1
+      - mixamorig:RightHandRing2
+      - mixamorig:RightHandRing3
+      - mixamorig:RightHandThumb1
+      - mixamorig:RightHandThumb2
+      - mixamorig:RightHandThumb3
+      - mixamorig:Neck
+      - mixamorig:Head
+      - mixamorig:Jaw
+      - mixamorig:LeftEye
+      - mixamorig:RightEye
+      - mixamorig:LeftOrbicularisTop
+      - mixamorig:RightOrbicularisTop
+      - mixamorig:LeftOrbicularisBottom
+      - mixamorig:RightOrbicularisBottom
+      - mixamorig:LeftUpLeg
+      - mixamorig:LeftButtock
+      - mixamorig:LeftLeg
+      - mixamorig:LeftFoot
+      - mixamorig:LeftToeBase
+      - mixamorig:RightUpLeg
+      - mixamorig:RightButtock
+      - mixamorig:RightLeg
+      - mixamorig:RightFoot
+      - mixamorig:RightToeBase
+      localBounds:
+        m_Center: {x: -0.21342963, y: -0.123064354, z: 0.909767}
+        m_Extent: {x: 0.05190882, y: 0.08702581, z: 0.112077296}
+    - name: Ceinture_Pan_1_x
+      mesh: {fileID: 6581487903670294112, guid: c66e2fcb9162d0449b6af4494f6bdf58, type: 3}
+      materials:
+      - {fileID: 2100000, guid: b7d7bcacee852fb438f425446d368cef, type: 2}
+      rootBone: mixamorig:Root
+      bones:
+      - mixamorig:Root
+      - mixamorig:Hips
+      - mixamorig:Spine
+      - mixamorig:Spine1
+      - mixamorig:LeftBreast
+      - mixamorig:RightBreast
+      - mixamorig:Spine2
+      - mixamorig:LeftShoulder
+      - mixamorig:LeftArm
+      - mixamorig:LeftForeArm
+      - mixamorig:LeftHand
+      - mixamorig:LeftHandIndex1
+      - mixamorig:LeftHandIndex2
+      - mixamorig:LeftHandIndex3
+      - mixamorig:LeftHandMiddle1
+      - mixamorig:LeftHandMiddle2
+      - mixamorig:LeftHandMiddle3
+      - mixamorig:LeftHandPinky1
+      - mixamorig:LeftHandPinky2
+      - mixamorig:LeftHandPinky3
+      - mixamorig:LeftHandRing1
+      - mixamorig:LeftHandRing2
+      - mixamorig:LeftHandRing3
+      - mixamorig:LeftHandThumb1
+      - mixamorig:LeftHandThumb2
+      - mixamorig:LeftHandThumb3
+      - mixamorig:RightShoulder
+      - mixamorig:RightArm
+      - mixamorig:RightForeArm
+      - mixamorig:RightHand
+      - mixamorig:RightHandIndex1
+      - mixamorig:RightHandIndex2
+      - mixamorig:RightHandIndex3
+      - mixamorig:RightHandMiddle1
+      - mixamorig:RightHandMiddle2
+      - mixamorig:RightHandMiddle3
+      - mixamorig:RightHandPinky1
+      - mixamorig:RightHandPinky2
+      - mixamorig:RightHandPinky3
+      - mixamorig:RightHandRing1
+      - mixamorig:RightHandRing2
+      - mixamorig:RightHandRing3
+      - mixamorig:RightHandThumb1
+      - mixamorig:RightHandThumb2
+      - mixamorig:RightHandThumb3
+      - mixamorig:Neck
+      - mixamorig:Head
+      - mixamorig:Jaw
+      - mixamorig:LeftEye
+      - mixamorig:RightEye
+      - mixamorig:LeftOrbicularisTop
+      - mixamorig:RightOrbicularisTop
+      - mixamorig:LeftOrbicularisBottom
+      - mixamorig:RightOrbicularisBottom
+      - mixamorig:LeftUpLeg
+      - mixamorig:LeftButtock
+      - mixamorig:LeftLeg
+      - mixamorig:LeftFoot
+      - mixamorig:LeftToeBase
+      - mixamorig:RightUpLeg
+      - mixamorig:RightButtock
+      - mixamorig:RightLeg
+      - mixamorig:RightFoot
+      - mixamorig:RightToeBase
+      localBounds:
+        m_Center: {x: -0.19316587, y: -0.1513628, z: 0.8894073}
+        m_Extent: {x: 0.0497365, y: 0.09642488, z: 0.12972295}
+    - name: Ceinture_x
+      mesh: {fileID: 1139788232383910639, guid: c66e2fcb9162d0449b6af4494f6bdf58, type: 3}
+      materials:
+      - {fileID: 2100000, guid: b7d7bcacee852fb438f425446d368cef, type: 2}
+      rootBone: mixamorig:Root
+      bones:
+      - mixamorig:Root
+      - mixamorig:Hips
+      - mixamorig:Spine
+      - mixamorig:Spine1
+      - mixamorig:LeftBreast
+      - mixamorig:RightBreast
+      - mixamorig:Spine2
+      - mixamorig:LeftShoulder
+      - mixamorig:LeftArm
+      - mixamorig:LeftForeArm
+      - mixamorig:LeftHand
+      - mixamorig:LeftHandIndex1
+      - mixamorig:LeftHandIndex2
+      - mixamorig:LeftHandIndex3
+      - mixamorig:LeftHandMiddle1
+      - mixamorig:LeftHandMiddle2
+      - mixamorig:LeftHandMiddle3
+      - mixamorig:LeftHandPinky1
+      - mixamorig:LeftHandPinky2
+      - mixamorig:LeftHandPinky3
+      - mixamorig:LeftHandRing1
+      - mixamorig:LeftHandRing2
+      - mixamorig:LeftHandRing3
+      - mixamorig:LeftHandThumb1
+      - mixamorig:LeftHandThumb2
+      - mixamorig:LeftHandThumb3
+      - mixamorig:RightShoulder
+      - mixamorig:RightArm
+      - mixamorig:RightForeArm
+      - mixamorig:RightHand
+      - mixamorig:RightHandIndex1
+      - mixamorig:RightHandIndex2
+      - mixamorig:RightHandIndex3
+      - mixamorig:RightHandMiddle1
+      - mixamorig:RightHandMiddle2
+      - mixamorig:RightHandMiddle3
+      - mixamorig:RightHandPinky1
+      - mixamorig:RightHandPinky2
+      - mixamorig:RightHandPinky3
+      - mixamorig:RightHandRing1
+      - mixamorig:RightHandRing2
+      - mixamorig:RightHandRing3
+      - mixamorig:RightHandThumb1
+      - mixamorig:RightHandThumb2
+      - mixamorig:RightHandThumb3
+      - mixamorig:Neck
+      - mixamorig:Head
+      - mixamorig:Jaw
+      - mixamorig:LeftEye
+      - mixamorig:RightEye
+      - mixamorig:LeftOrbicularisTop
+      - mixamorig:RightOrbicularisTop
+      - mixamorig:LeftOrbicularisBottom
+      - mixamorig:RightOrbicularisBottom
+      - mixamorig:LeftUpLeg
+      - mixamorig:LeftButtock
+      - mixamorig:LeftLeg
+      - mixamorig:LeftFoot
+      - mixamorig:LeftToeBase
+      - mixamorig:RightUpLeg
+      - mixamorig:RightButtock
+      - mixamorig:RightLeg
+      - mixamorig:RightFoot
+      - mixamorig:RightToeBase
+      localBounds:
+        m_Center: {x: 0.00012114644, y: -0.014910504, z: 1.0081284}
+        m_Extent: {x: 0.21237946, y: 0.16765139, z: 0.1168226}
+    - name: Chechia_Gland_x
+      mesh: {fileID: 4698433230384559157, guid: c66e2fcb9162d0449b6af4494f6bdf58, type: 3}
+      materials:
+      - {fileID: 2100000, guid: b2bb9bc984f301d498bd96935a8cb0d0, type: 2}
+      rootBone: mixamorig:Root
+      bones:
+      - mixamorig:Root
+      - mixamorig:Hips
+      - mixamorig:Spine
+      - mixamorig:Spine1
+      - mixamorig:LeftBreast
+      - mixamorig:RightBreast
+      - mixamorig:Spine2
+      - mixamorig:LeftShoulder
+      - mixamorig:LeftArm
+      - mixamorig:LeftForeArm
+      - mixamorig:LeftHand
+      - mixamorig:LeftHandIndex1
+      - mixamorig:LeftHandIndex2
+      - mixamorig:LeftHandIndex3
+      - mixamorig:LeftHandMiddle1
+      - mixamorig:LeftHandMiddle2
+      - mixamorig:LeftHandMiddle3
+      - mixamorig:LeftHandPinky1
+      - mixamorig:LeftHandPinky2
+      - mixamorig:LeftHandPinky3
+      - mixamorig:LeftHandRing1
+      - mixamorig:LeftHandRing2
+      - mixamorig:LeftHandRing3
+      - mixamorig:LeftHandThumb1
+      - mixamorig:LeftHandThumb2
+      - mixamorig:LeftHandThumb3
+      - mixamorig:RightShoulder
+      - mixamorig:RightArm
+      - mixamorig:RightForeArm
+      - mixamorig:RightHand
+      - mixamorig:RightHandIndex1
+      - mixamorig:RightHandIndex2
+      - mixamorig:RightHandIndex3
+      - mixamorig:RightHandMiddle1
+      - mixamorig:RightHandMiddle2
+      - mixamorig:RightHandMiddle3
+      - mixamorig:RightHandPinky1
+      - mixamorig:RightHandPinky2
+      - mixamorig:RightHandPinky3
+      - mixamorig:RightHandRing1
+      - mixamorig:RightHandRing2
+      - mixamorig:RightHandRing3
+      - mixamorig:RightHandThumb1
+      - mixamorig:RightHandThumb2
+      - mixamorig:RightHandThumb3
+      - mixamorig:Neck
+      - mixamorig:Head
+      - mixamorig:Jaw
+      - mixamorig:LeftEye
+      - mixamorig:RightEye
+      - mixamorig:LeftOrbicularisTop
+      - mixamorig:RightOrbicularisTop
+      - mixamorig:LeftOrbicularisBottom
+      - mixamorig:RightOrbicularisBottom
+      - mixamorig:LeftUpLeg
+      - mixamorig:LeftButtock
+      - mixamorig:LeftLeg
+      - mixamorig:LeftFoot
+      - mixamorig:LeftToeBase
+      - mixamorig:RightUpLeg
+      - mixamorig:RightButtock
+      - mixamorig:RightLeg
+      - mixamorig:RightFoot
+      - mixamorig:RightToeBase
+      localBounds:
+        m_Center: {x: -0.024756063, y: -0.019907393, z: 1.7057652}
+        m_Extent: {x: 0.027461085, y: 0.035314627, z: 0.048400998}
+    - name: Chechia_x
+      mesh: {fileID: -968925465049613781, guid: c66e2fcb9162d0449b6af4494f6bdf58, type: 3}
+      materials:
+      - {fileID: 2100000, guid: ee49209320dad924db6bbb649e769b3b, type: 2}
+      rootBone: mixamorig:Root
+      bones:
+      - mixamorig:Root
+      - mixamorig:Hips
+      - mixamorig:Spine
+      - mixamorig:Spine1
+      - mixamorig:LeftBreast
+      - mixamorig:RightBreast
+      - mixamorig:Spine2
+      - mixamorig:LeftShoulder
+      - mixamorig:LeftArm
+      - mixamorig:LeftForeArm
+      - mixamorig:LeftHand
+      - mixamorig:LeftHandIndex1
+      - mixamorig:LeftHandIndex2
+      - mixamorig:LeftHandIndex3
+      - mixamorig:LeftHandMiddle1
+      - mixamorig:LeftHandMiddle2
+      - mixamorig:LeftHandMiddle3
+      - mixamorig:LeftHandPinky1
+      - mixamorig:LeftHandPinky2
+      - mixamorig:LeftHandPinky3
+      - mixamorig:LeftHandRing1
+      - mixamorig:LeftHandRing2
+      - mixamorig:LeftHandRing3
+      - mixamorig:LeftHandThumb1
+      - mixamorig:LeftHandThumb2
+      - mixamorig:LeftHandThumb3
+      - mixamorig:RightShoulder
+      - mixamorig:RightArm
+      - mixamorig:RightForeArm
+      - mixamorig:RightHand
+      - mixamorig:RightHandIndex1
+      - mixamorig:RightHandIndex2
+      - mixamorig:RightHandIndex3
+      - mixamorig:RightHandMiddle1
+      - mixamorig:RightHandMiddle2
+      - mixamorig:RightHandMiddle3
+      - mixamorig:RightHandPinky1
+      - mixamorig:RightHandPinky2
+      - mixamorig:RightHandPinky3
+      - mixamorig:RightHandRing1
+      - mixamorig:RightHandRing2
+      - mixamorig:RightHandRing3
+      - mixamorig:RightHandThumb1
+      - mixamorig:RightHandThumb2
+      - mixamorig:RightHandThumb3
+      - mixamorig:Neck
+      - mixamorig:Head
+      - mixamorig:Jaw
+      - mixamorig:LeftEye
+      - mixamorig:RightEye
+      - mixamorig:LeftOrbicularisTop
+      - mixamorig:RightOrbicularisTop
+      - mixamorig:LeftOrbicularisBottom
+      - mixamorig:RightOrbicularisBottom
+      - mixamorig:LeftUpLeg
+      - mixamorig:LeftButtock
+      - mixamorig:LeftLeg
+      - mixamorig:LeftFoot
+      - mixamorig:LeftToeBase
+      - mixamorig:RightUpLeg
+      - mixamorig:RightButtock
+      - mixamorig:RightLeg
+      - mixamorig:RightFoot
+      - mixamorig:RightToeBase
+      localBounds:
+        m_Center: {x: 0.0000014081597, y: -0.054746084, z: 1.7046812}
+        m_Extent: {x: 0.08041903, y: 0.10276995, z: 0.06039667}
+    - name: Chemise_x
+      mesh: {fileID: 7877456265318201865, guid: c66e2fcb9162d0449b6af4494f6bdf58, type: 3}
+      materials:
+      - {fileID: 2100000, guid: c92c98260bdca6d489d813e62b60fc08, type: 2}
+      rootBone: mixamorig:Root
+      bones:
+      - mixamorig:Root
+      - mixamorig:Hips
+      - mixamorig:Spine
+      - mixamorig:Spine1
+      - mixamorig:LeftBreast
+      - mixamorig:RightBreast
+      - mixamorig:Spine2
+      - mixamorig:LeftShoulder
+      - mixamorig:LeftArm
+      - mixamorig:LeftForeArm
+      - mixamorig:LeftHand
+      - mixamorig:LeftHandIndex1
+      - mixamorig:LeftHandIndex2
+      - mixamorig:LeftHandIndex3
+      - mixamorig:LeftHandMiddle1
+      - mixamorig:LeftHandMiddle2
+      - mixamorig:LeftHandMiddle3
+      - mixamorig:LeftHandPinky1
+      - mixamorig:LeftHandPinky2
+      - mixamorig:LeftHandPinky3
+      - mixamorig:LeftHandRing1
+      - mixamorig:LeftHandRing2
+      - mixamorig:LeftHandRing3
+      - mixamorig:LeftHandThumb1
+      - mixamorig:LeftHandThumb2
+      - mixamorig:LeftHandThumb3
+      - mixamorig:RightShoulder
+      - mixamorig:RightArm
+      - mixamorig:RightForeArm
+      - mixamorig:RightHand
+      - mixamorig:RightHandIndex1
+      - mixamorig:RightHandIndex2
+      - mixamorig:RightHandIndex3
+      - mixamorig:RightHandMiddle1
+      - mixamorig:RightHandMiddle2
+      - mixamorig:RightHandMiddle3
+      - mixamorig:RightHandPinky1
+      - mixamorig:RightHandPinky2
+      - mixamorig:RightHandPinky3
+      - mixamorig:RightHandRing1
+      - mixamorig:RightHandRing2
+      - mixamorig:RightHandRing3
+      - mixamorig:RightHandThumb1
+      - mixamorig:RightHandThumb2
+      - mixamorig:RightHandThumb3
+      - mixamorig:Neck
+      - mixamorig:Head
+      - mixamorig:Jaw
+      - mixamorig:LeftEye
+      - mixamorig:RightEye
+      - mixamorig:LeftOrbicularisTop
+      - mixamorig:RightOrbicularisTop
+      - mixamorig:LeftOrbicularisBottom
+      - mixamorig:RightOrbicularisBottom
+      - mixamorig:LeftUpLeg
+      - mixamorig:LeftButtock
+      - mixamorig:LeftLeg
+      - mixamorig:LeftFoot
+      - mixamorig:LeftToeBase
+      - mixamorig:RightUpLeg
+      - mixamorig:RightButtock
+      - mixamorig:RightLeg
+      - mixamorig:RightFoot
+      - mixamorig:RightToeBase
+      localBounds:
+        m_Center: {x: 0.0038034618, y: -0.015134081, z: 1.1390833}
+        m_Extent: {x: 0.2933711, y: 0.27478033, z: 0.41412127}
+    - name: Gilet_x
+      mesh: {fileID: 941590077222593114, guid: c66e2fcb9162d0449b6af4494f6bdf58, type: 3}
+      materials:
+      - {fileID: 2100000, guid: 95b97b3138d5db443ac05c614506473d, type: 2}
+      rootBone: mixamorig:Root
+      bones:
+      - mixamorig:Root
+      - mixamorig:Hips
+      - mixamorig:Spine
+      - mixamorig:Spine1
+      - mixamorig:LeftBreast
+      - mixamorig:RightBreast
+      - mixamorig:Spine2
+      - mixamorig:LeftShoulder
+      - mixamorig:LeftArm
+      - mixamorig:LeftForeArm
+      - mixamorig:LeftHand
+      - mixamorig:LeftHandIndex1
+      - mixamorig:LeftHandIndex2
+      - mixamorig:LeftHandIndex3
+      - mixamorig:LeftHandMiddle1
+      - mixamorig:LeftHandMiddle2
+      - mixamorig:LeftHandMiddle3
+      - mixamorig:LeftHandPinky1
+      - mixamorig:LeftHandPinky2
+      - mixamorig:LeftHandPinky3
+      - mixamorig:LeftHandRing1
+      - mixamorig:LeftHandRing2
+      - mixamorig:LeftHandRing3
+      - mixamorig:LeftHandThumb1
+      - mixamorig:LeftHandThumb2
+      - mixamorig:LeftHandThumb3
+      - mixamorig:RightShoulder
+      - mixamorig:RightArm
+      - mixamorig:RightForeArm
+      - mixamorig:RightHand
+      - mixamorig:RightHandIndex1
+      - mixamorig:RightHandIndex2
+      - mixamorig:RightHandIndex3
+      - mixamorig:RightHandMiddle1
+      - mixamorig:RightHandMiddle2
+      - mixamorig:RightHandMiddle3
+      - mixamorig:RightHandPinky1
+      - mixamorig:RightHandPinky2
+      - mixamorig:RightHandPinky3
+      - mixamorig:RightHandRing1
+      - mixamorig:RightHandRing2
+      - mixamorig:RightHandRing3
+      - mixamorig:RightHandThumb1
+      - mixamorig:RightHandThumb2
+      - mixamorig:RightHandThumb3
+      - mixamorig:Neck
+      - mixamorig:Head
+      - mixamorig:Jaw
+      - mixamorig:LeftEye
+      - mixamorig:RightEye
+      - mixamorig:LeftOrbicularisTop
+      - mixamorig:RightOrbicularisTop
+      - mixamorig:LeftOrbicularisBottom
+      - mixamorig:RightOrbicularisBottom
+      - mixamorig:LeftUpLeg
+      - mixamorig:LeftButtock
+      - mixamorig:LeftLeg
+      - mixamorig:LeftFoot
+      - mixamorig:LeftToeBase
+      - mixamorig:RightUpLeg
+      - mixamorig:RightButtock
+      - mixamorig:RightLeg
+      - mixamorig:RightFoot
+      - mixamorig:RightToeBase
+      localBounds:
+        m_Center: {x: 0.0020121485, y: -0.04199387, z: 1.252853}
+        m_Extent: {x: 0.30860633, y: 0.19703536, z: 0.27717653}
+    - name: Harj_Farmla_Bord_x
+      mesh: {fileID: 844965022710404528, guid: c66e2fcb9162d0449b6af4494f6bdf58, type: 3}
+      materials:
+      - {fileID: 2100000, guid: c85b89aed42e16a4ebb52e52a1bb2c95, type: 2}
+      rootBone: mixamorig:Root
+      bones:
+      - mixamorig:Root
+      - mixamorig:Hips
+      - mixamorig:Spine
+      - mixamorig:Spine1
+      - mixamorig:LeftBreast
+      - mixamorig:RightBreast
+      - mixamorig:Spine2
+      - mixamorig:LeftShoulder
+      - mixamorig:LeftArm
+      - mixamorig:LeftForeArm
+      - mixamorig:LeftHand
+      - mixamorig:LeftHandIndex1
+      - mixamorig:LeftHandIndex2
+      - mixamorig:LeftHandIndex3
+      - mixamorig:LeftHandMiddle1
+      - mixamorig:LeftHandMiddle2
+      - mixamorig:LeftHandMiddle3
+      - mixamorig:LeftHandPinky1
+      - mixamorig:LeftHandPinky2
+      - mixamorig:LeftHandPinky3
+      - mixamorig:LeftHandRing1
+      - mixamorig:LeftHandRing2
+      - mixamorig:LeftHandRing3
+      - mixamorig:LeftHandThumb1
+      - mixamorig:LeftHandThumb2
+      - mixamorig:LeftHandThumb3
+      - mixamorig:RightShoulder
+      - mixamorig:RightArm
+      - mixamorig:RightForeArm
+      - mixamorig:RightHand
+      - mixamorig:RightHandIndex1
+      - mixamorig:RightHandIndex2
+      - mixamorig:RightHandIndex3
+      - mixamorig:RightHandMiddle1
+      - mixamorig:RightHandMiddle2
+      - mixamorig:RightHandMiddle3
+      - mixamorig:RightHandPinky1
+      - mixamorig:RightHandPinky2
+      - mixamorig:RightHandPinky3
+      - mixamorig:RightHandRing1
+      - mixamorig:RightHandRing2
+      - mixamorig:RightHandRing3
+      - mixamorig:RightHandThumb1
+      - mixamorig:RightHandThumb2
+      - mixamorig:RightHandThumb3
+      - mixamorig:Neck
+      - mixamorig:Head
+      - mixamorig:Jaw
+      - mixamorig:LeftEye
+      - mixamorig:RightEye
+      - mixamorig:LeftOrbicularisTop
+      - mixamorig:RightOrbicularisTop
+      - mixamorig:LeftOrbicularisBottom
+      - mixamorig:RightOrbicularisBottom
+      - mixamorig:LeftUpLeg
+      - mixamorig:LeftButtock
+      - mixamorig:LeftLeg
+      - mixamorig:LeftFoot
+      - mixamorig:LeftToeBase
+      - mixamorig:RightUpLeg
+      - mixamorig:RightButtock
+      - mixamorig:RightLeg
+      - mixamorig:RightFoot
+      - mixamorig:RightToeBase
+      localBounds:
+        m_Center: {x: 0.002104029, y: -0.03381232, z: 1.25226}
+        m_Extent: {x: 0.29548043, y: 0.19181126, z: 0.27971625}
+    - name: Harj_Farmla_Boutons_x
+      mesh: {fileID: 2814516540614679659, guid: c66e2fcb9162d0449b6af4494f6bdf58, type: 3}
+      materials:
+      - {fileID: 2100000, guid: c85b89aed42e16a4ebb52e52a1bb2c95, type: 2}
+      rootBone: mixamorig:Root
+      bones:
+      - mixamorig:Root
+      - mixamorig:Hips
+      - mixamorig:Spine
+      - mixamorig:Spine1
+      - mixamorig:LeftBreast
+      - mixamorig:RightBreast
+      - mixamorig:Spine2
+      - mixamorig:LeftShoulder
+      - mixamorig:LeftArm
+      - mixamorig:LeftForeArm
+      - mixamorig:LeftHand
+      - mixamorig:LeftHandIndex1
+      - mixamorig:LeftHandIndex2
+      - mixamorig:LeftHandIndex3
+      - mixamorig:LeftHandMiddle1
+      - mixamorig:LeftHandMiddle2
+      - mixamorig:LeftHandMiddle3
+      - mixamorig:LeftHandPinky1
+      - mixamorig:LeftHandPinky2
+      - mixamorig:LeftHandPinky3
+      - mixamorig:LeftHandRing1
+      - mixamorig:LeftHandRing2
+      - mixamorig:LeftHandRing3
+      - mixamorig:LeftHandThumb1
+      - mixamorig:LeftHandThumb2
+      - mixamorig:LeftHandThumb3
+      - mixamorig:RightShoulder
+      - mixamorig:RightArm
+      - mixamorig:RightForeArm
+      - mixamorig:RightHand
+      - mixamorig:RightHandIndex1
+      - mixamorig:RightHandIndex2
+      - mixamorig:RightHandIndex3
+      - mixamorig:RightHandMiddle1
+      - mixamorig:RightHandMiddle2
+      - mixamorig:RightHandMiddle3
+      - mixamorig:RightHandPinky1
+      - mixamorig:RightHandPinky2
+      - mixamorig:RightHandPinky3
+      - mixamorig:RightHandRing1
+      - mixamorig:RightHandRing2
+      - mixamorig:RightHandRing3
+      - mixamorig:RightHandThumb1
+      - mixamorig:RightHandThumb2
+      - mixamorig:RightHandThumb3
+      - mixamorig:Neck
+      - mixamorig:Head
+      - mixamorig:Jaw
+      - mixamorig:LeftEye
+      - mixamorig:RightEye
+      - mixamorig:LeftOrbicularisTop
+      - mixamorig:RightOrbicularisTop
+      - mixamorig:LeftOrbicularisBottom
+      - mixamorig:RightOrbicularisBottom
+      - mixamorig:LeftUpLeg
+      - mixamorig:LeftButtock
+      - mixamorig:LeftLeg
+      - mixamorig:LeftFoot
+      - mixamorig:LeftToeBase
+      - mixamorig:RightUpLeg
+      - mixamorig:RightButtock
+      - mixamorig:RightLeg
+      - mixamorig:RightFoot
+      - mixamorig:RightToeBase
+      localBounds:
+        m_Center: {x: 0.000000007450581, y: -0.14674813, z: 1.256781}
+        m_Extent: {x: 0.11536909, y: 0.06608033, z: 0.15447938}
+    - name: Harj_Farmla_Rang_0_x
+      mesh: {fileID: 1621244477514913319, guid: c66e2fcb9162d0449b6af4494f6bdf58, type: 3}
+      materials:
+      - {fileID: 2100000, guid: c85b89aed42e16a4ebb52e52a1bb2c95, type: 2}
+      rootBone: mixamorig:Root
+      bones:
+      - mixamorig:Root
+      - mixamorig:Hips
+      - mixamorig:Spine
+      - mixamorig:Spine1
+      - mixamorig:LeftBreast
+      - mixamorig:RightBreast
+      - mixamorig:Spine2
+      - mixamorig:LeftShoulder
+      - mixamorig:LeftArm
+      - mixamorig:LeftForeArm
+      - mixamorig:LeftHand
+      - mixamorig:LeftHandIndex1
+      - mixamorig:LeftHandIndex2
+      - mixamorig:LeftHandIndex3
+      - mixamorig:LeftHandMiddle1
+      - mixamorig:LeftHandMiddle2
+      - mixamorig:LeftHandMiddle3
+      - mixamorig:LeftHandPinky1
+      - mixamorig:LeftHandPinky2
+      - mixamorig:LeftHandPinky3
+      - mixamorig:LeftHandRing1
+      - mixamorig:LeftHandRing2
+      - mixamorig:LeftHandRing3
+      - mixamorig:LeftHandThumb1
+      - mixamorig:LeftHandThumb2
+      - mixamorig:LeftHandThumb3
+      - mixamorig:RightShoulder
+      - mixamorig:RightArm
+      - mixamorig:RightForeArm
+      - mixamorig:RightHand
+      - mixamorig:RightHandIndex1
+      - mixamorig:RightHandIndex2
+      - mixamorig:RightHandIndex3
+      - mixamorig:RightHandMiddle1
+      - mixamorig:RightHandMiddle2
+      - mixamorig:RightHandMiddle3
+      - mixamorig:RightHandPinky1
+      - mixamorig:RightHandPinky2
+      - mixamorig:RightHandPinky3
+      - mixamorig:RightHandRing1
+      - mixamorig:RightHandRing2
+      - mixamorig:RightHandRing3
+      - mixamorig:RightHandThumb1
+      - mixamorig:RightHandThumb2
+      - mixamorig:RightHandThumb3
+      - mixamorig:Neck
+      - mixamorig:Head
+      - mixamorig:Jaw
+      - mixamorig:LeftEye
+      - mixamorig:RightEye
+      - mixamorig:LeftOrbicularisTop
+      - mixamorig:RightOrbicularisTop
+      - mixamorig:LeftOrbicularisBottom
+      - mixamorig:RightOrbicularisBottom
+      - mixamorig:LeftUpLeg
+      - mixamorig:LeftButtock
+      - mixamorig:LeftLeg
+      - mixamorig:LeftFoot
+      - mixamorig:LeftToeBase
+      - mixamorig:RightUpLeg
+      - mixamorig:RightButtock
+      - mixamorig:RightLeg
+      - mixamorig:RightFoot
+      - mixamorig:RightToeBase
+      localBounds:
+        m_Center: {x: 0, y: -0.032527156, z: 1.2271061}
+        m_Extent: {x: 0.19074102, y: 0.18202654, z: 0.2368426}
+    - name: Harj_Farmla_Rang_1_x
+      mesh: {fileID: -6768536371848532779, guid: c66e2fcb9162d0449b6af4494f6bdf58, type: 3}
+      materials:
+      - {fileID: 2100000, guid: 5bf208d3ab21a31448295709d1d6abc1, type: 2}
+      rootBone: mixamorig:Root
+      bones:
+      - mixamorig:Root
+      - mixamorig:Hips
+      - mixamorig:Spine
+      - mixamorig:Spine1
+      - mixamorig:LeftBreast
+      - mixamorig:RightBreast
+      - mixamorig:Spine2
+      - mixamorig:LeftShoulder
+      - mixamorig:LeftArm
+      - mixamorig:LeftForeArm
+      - mixamorig:LeftHand
+      - mixamorig:LeftHandIndex1
+      - mixamorig:LeftHandIndex2
+      - mixamorig:LeftHandIndex3
+      - mixamorig:LeftHandMiddle1
+      - mixamorig:LeftHandMiddle2
+      - mixamorig:LeftHandMiddle3
+      - mixamorig:LeftHandPinky1
+      - mixamorig:LeftHandPinky2
+      - mixamorig:LeftHandPinky3
+      - mixamorig:LeftHandRing1
+      - mixamorig:LeftHandRing2
+      - mixamorig:LeftHandRing3
+      - mixamorig:LeftHandThumb1
+      - mixamorig:LeftHandThumb2
+      - mixamorig:LeftHandThumb3
+      - mixamorig:RightShoulder
+      - mixamorig:RightArm
+      - mixamorig:RightForeArm
+      - mixamorig:RightHand
+      - mixamorig:RightHandIndex1
+      - mixamorig:RightHandIndex2
+      - mixamorig:RightHandIndex3
+      - mixamorig:RightHandMiddle1
+      - mixamorig:RightHandMiddle2
+      - mixamorig:RightHandMiddle3
+      - mixamorig:RightHandPinky1
+      - mixamorig:RightHandPinky2
+      - mixamorig:RightHandPinky3
+      - mixamorig:RightHandRing1
+      - mixamorig:RightHandRing2
+      - mixamorig:RightHandRing3
+      - mixamorig:RightHandThumb1
+      - mixamorig:RightHandThumb2
+      - mixamorig:RightHandThumb3
+      - mixamorig:Neck
+      - mixamorig:Head
+      - mixamorig:Jaw
+      - mixamorig:LeftEye
+      - mixamorig:RightEye
+      - mixamorig:LeftOrbicularisTop
+      - mixamorig:RightOrbicularisTop
+      - mixamorig:LeftOrbicularisBottom
+      - mixamorig:RightOrbicularisBottom
+      - mixamorig:LeftUpLeg
+      - mixamorig:LeftButtock
+      - mixamorig:LeftLeg
+      - mixamorig:LeftFoot
+      - mixamorig:LeftToeBase
+      - mixamorig:RightUpLeg
+      - mixamorig:RightButtock
+      - mixamorig:RightLeg
+      - mixamorig:RightFoot
+      - mixamorig:RightToeBase
+      localBounds:
+        m_Center: {x: 0, y: -0.031787395, z: 1.2373589}
+        m_Extent: {x: 0.17527935, y: 0.17851025, z: 0.228042}
+    - name: Manche_Left_x
+      mesh: {fileID: 7214213919322615527, guid: c66e2fcb9162d0449b6af4494f6bdf58, type: 3}
+      materials:
+      - {fileID: 2100000, guid: c92c98260bdca6d489d813e62b60fc08, type: 2}
+      rootBone: mixamorig:Root
+      bones:
+      - mixamorig:Root
+      - mixamorig:Hips
+      - mixamorig:Spine
+      - mixamorig:Spine1
+      - mixamorig:LeftBreast
+      - mixamorig:RightBreast
+      - mixamorig:Spine2
+      - mixamorig:LeftShoulder
+      - mixamorig:LeftArm
+      - mixamorig:LeftForeArm
+      - mixamorig:LeftHand
+      - mixamorig:LeftHandIndex1
+      - mixamorig:LeftHandIndex2
+      - mixamorig:LeftHandIndex3
+      - mixamorig:LeftHandMiddle1
+      - mixamorig:LeftHandMiddle2
+      - mixamorig:LeftHandMiddle3
+      - mixamorig:LeftHandPinky1
+      - mixamorig:LeftHandPinky2
+      - mixamorig:LeftHandPinky3
+      - mixamorig:LeftHandRing1
+      - mixamorig:LeftHandRing2
+      - mixamorig:LeftHandRing3
+      - mixamorig:LeftHandThumb1
+      - mixamorig:LeftHandThumb2
+      - mixamorig:LeftHandThumb3
+      - mixamorig:RightShoulder
+      - mixamorig:RightArm
+      - mixamorig:RightForeArm
+      - mixamorig:RightHand
+      - mixamorig:RightHandIndex1
+      - mixamorig:RightHandIndex2
+      - mixamorig:RightHandIndex3
+      - mixamorig:RightHandMiddle1
+      - mixamorig:RightHandMiddle2
+      - mixamorig:RightHandMiddle3
+      - mixamorig:RightHandPinky1
+      - mixamorig:RightHandPinky2
+      - mixamorig:RightHandPinky3
+      - mixamorig:RightHandRing1
+      - mixamorig:RightHandRing2
+      - mixamorig:RightHandRing3
+      - mixamorig:RightHandThumb1
+      - mixamorig:RightHandThumb2
+      - mixamorig:RightHandThumb3
+      - mixamorig:Neck
+      - mixamorig:Head
+      - mixamorig:Jaw
+      - mixamorig:LeftEye
+      - mixamorig:RightEye
+      - mixamorig:LeftOrbicularisTop
+      - mixamorig:RightOrbicularisTop
+      - mixamorig:LeftOrbicularisBottom
+      - mixamorig:RightOrbicularisBottom
+      - mixamorig:LeftUpLeg
+      - mixamorig:LeftButtock
+      - mixamorig:LeftLeg
+      - mixamorig:LeftFoot
+      - mixamorig:LeftToeBase
+      - mixamorig:RightUpLeg
+      - mixamorig:RightButtock
+      - mixamorig:RightLeg
+      - mixamorig:RightFoot
+      - mixamorig:RightToeBase
+      localBounds:
+        m_Center: {x: -0.29747298, y: -0.1078968, z: 1.2496237}
+        m_Extent: {x: 0.26586506, y: 0.20426399, z: 0.2569678}
+    - name: Manche_Right_x
+      mesh: {fileID: 3495100971030441192, guid: c66e2fcb9162d0449b6af4494f6bdf58, type: 3}
+      materials:
+      - {fileID: 2100000, guid: c92c98260bdca6d489d813e62b60fc08, type: 2}
+      rootBone: mixamorig:Root
+      bones:
+      - mixamorig:Root
+      - mixamorig:Hips
+      - mixamorig:Spine
+      - mixamorig:Spine1
+      - mixamorig:LeftBreast
+      - mixamorig:RightBreast
+      - mixamorig:Spine2
+      - mixamorig:LeftShoulder
+      - mixamorig:LeftArm
+      - mixamorig:LeftForeArm
+      - mixamorig:LeftHand
+      - mixamorig:LeftHandIndex1
+      - mixamorig:LeftHandIndex2
+      - mixamorig:LeftHandIndex3
+      - mixamorig:LeftHandMiddle1
+      - mixamorig:LeftHandMiddle2
+      - mixamorig:LeftHandMiddle3
+      - mixamorig:LeftHandPinky1
+      - mixamorig:LeftHandPinky2
+      - mixamorig:LeftHandPinky3
+      - mixamorig:LeftHandRing1
+      - mixamorig:LeftHandRing2
+      - mixamorig:LeftHandRing3
+      - mixamorig:LeftHandThumb1
+      - mixamorig:LeftHandThumb2
+      - mixamorig:LeftHandThumb3
+      - mixamorig:RightShoulder
+      - mixamorig:RightArm
+      - mixamorig:RightForeArm
+      - mixamorig:RightHand
+      - mixamorig:RightHandIndex1
+      - mixamorig:RightHandIndex2
+      - mixamorig:RightHandIndex3
+      - mixamorig:RightHandMiddle1
+      - mixamorig:RightHandMiddle2
+      - mixamorig:RightHandMiddle3
+      - mixamorig:RightHandPinky1
+      - mixamorig:RightHandPinky2
+      - mixamorig:RightHandPinky3
+      - mixamorig:RightHandRing1
+      - mixamorig:RightHandRing2
+      - mixamorig:RightHandRing3
+      - mixamorig:RightHandThumb1
+      - mixamorig:RightHandThumb2
+      - mixamorig:RightHandThumb3
+      - mixamorig:Neck
+      - mixamorig:Head
+      - mixamorig:Jaw
+      - mixamorig:LeftEye
+      - mixamorig:RightEye
+      - mixamorig:LeftOrbicularisTop
+      - mixamorig:RightOrbicularisTop
+      - mixamorig:LeftOrbicularisBottom
+      - mixamorig:RightOrbicularisBottom
+      - mixamorig:LeftUpLeg
+      - mixamorig:LeftButtock
+      - mixamorig:LeftLeg
+      - mixamorig:LeftFoot
+      - mixamorig:LeftToeBase
+      - mixamorig:RightUpLeg
+      - mixamorig:RightButtock
+      - mixamorig:RightLeg
+      - mixamorig:RightFoot
+      - mixamorig:RightToeBase
+      localBounds:
+        m_Center: {x: 0.29818535, y: -0.10851427, z: 1.2506263}
+        m_Extent: {x: 0.26527905, y: 0.20446649, z: 0.25658435}
+    - name: Sarouel_Left_x
+      mesh: {fileID: 6296710373603183828, guid: c66e2fcb9162d0449b6af4494f6bdf58, type: 3}
+      materials:
+      - {fileID: 2100000, guid: 31c8f4ec310dd8e4b8969d80dce54226, type: 2}
+      rootBone: mixamorig:Root
+      bones:
+      - mixamorig:Root
+      - mixamorig:Hips
+      - mixamorig:Spine
+      - mixamorig:Spine1
+      - mixamorig:LeftBreast
+      - mixamorig:RightBreast
+      - mixamorig:Spine2
+      - mixamorig:LeftShoulder
+      - mixamorig:LeftArm
+      - mixamorig:LeftForeArm
+      - mixamorig:LeftHand
+      - mixamorig:LeftHandIndex1
+      - mixamorig:LeftHandIndex2
+      - mixamorig:LeftHandIndex3
+      - mixamorig:LeftHandMiddle1
+      - mixamorig:LeftHandMiddle2
+      - mixamorig:LeftHandMiddle3
+      - mixamorig:LeftHandPinky1
+      - mixamorig:LeftHandPinky2
+      - mixamorig:LeftHandPinky3
+      - mixamorig:LeftHandRing1
+      - mixamorig:LeftHandRing2
+      - mixamorig:LeftHandRing3
+      - mixamorig:LeftHandThumb1
+      - mixamorig:LeftHandThumb2
+      - mixamorig:LeftHandThumb3
+      - mixamorig:RightShoulder
+      - mixamorig:RightArm
+      - mixamorig:RightForeArm
+      - mixamorig:RightHand
+      - mixamorig:RightHandIndex1
+      - mixamorig:RightHandIndex2
+      - mixamorig:RightHandIndex3
+      - mixamorig:RightHandMiddle1
+      - mixamorig:RightHandMiddle2
+      - mixamorig:RightHandMiddle3
+      - mixamorig:RightHandPinky1
+      - mixamorig:RightHandPinky2
+      - mixamorig:RightHandPinky3
+      - mixamorig:RightHandRing1
+      - mixamorig:RightHandRing2
+      - mixamorig:RightHandRing3
+      - mixamorig:RightHandThumb1
+      - mixamorig:RightHandThumb2
+      - mixamorig:RightHandThumb3
+      - mixamorig:Neck
+      - mixamorig:Head
+      - mixamorig:Jaw
+      - mixamorig:LeftEye
+      - mixamorig:RightEye
+      - mixamorig:LeftOrbicularisTop
+      - mixamorig:RightOrbicularisTop
+      - mixamorig:LeftOrbicularisBottom
+      - mixamorig:RightOrbicularisBottom
+      - mixamorig:LeftUpLeg
+      - mixamorig:LeftButtock
+      - mixamorig:LeftLeg
+      - mixamorig:LeftFoot
+      - mixamorig:LeftToeBase
+      - mixamorig:RightUpLeg
+      - mixamorig:RightButtock
+      - mixamorig:RightLeg
+      - mixamorig:RightFoot
+      - mixamorig:RightToeBase
+      localBounds:
+        m_Center: {x: -0.13036186, y: -0.034815066, z: 0.5485334}
+        m_Extent: {x: 0.18933702, y: 0.19088665, z: 0.42146772}
+    - name: Sarouel_Right_x
+      mesh: {fileID: 3740292738508751490, guid: c66e2fcb9162d0449b6af4494f6bdf58, type: 3}
+      materials:
+      - {fileID: 2100000, guid: 31c8f4ec310dd8e4b8969d80dce54226, type: 2}
+      rootBone: mixamorig:Root
+      bones:
+      - mixamorig:Root
+      - mixamorig:Hips
+      - mixamorig:Spine
+      - mixamorig:Spine1
+      - mixamorig:LeftBreast
+      - mixamorig:RightBreast
+      - mixamorig:Spine2
+      - mixamorig:LeftShoulder
+      - mixamorig:LeftArm
+      - mixamorig:LeftForeArm
+      - mixamorig:LeftHand
+      - mixamorig:LeftHandIndex1
+      - mixamorig:LeftHandIndex2
+      - mixamorig:LeftHandIndex3
+      - mixamorig:LeftHandMiddle1
+      - mixamorig:LeftHandMiddle2
+      - mixamorig:LeftHandMiddle3
+      - mixamorig:LeftHandPinky1
+      - mixamorig:LeftHandPinky2
+      - mixamorig:LeftHandPinky3
+      - mixamorig:LeftHandRing1
+      - mixamorig:LeftHandRing2
+      - mixamorig:LeftHandRing3
+      - mixamorig:LeftHandThumb1
+      - mixamorig:LeftHandThumb2
+      - mixamorig:LeftHandThumb3
+      - mixamorig:RightShoulder
+      - mixamorig:RightArm
+      - mixamorig:RightForeArm
+      - mixamorig:RightHand
+      - mixamorig:RightHandIndex1
+      - mixamorig:RightHandIndex2
+      - mixamorig:RightHandIndex3
+      - mixamorig:RightHandMiddle1
+      - mixamorig:RightHandMiddle2
+      - mixamorig:RightHandMiddle3
+      - mixamorig:RightHandPinky1
+      - mixamorig:RightHandPinky2
+      - mixamorig:RightHandPinky3
+      - mixamorig:RightHandRing1
+      - mixamorig:RightHandRing2
+      - mixamorig:RightHandRing3
+      - mixamorig:RightHandThumb1
+      - mixamorig:RightHandThumb2
+      - mixamorig:RightHandThumb3
+      - mixamorig:Neck
+      - mixamorig:Head
+      - mixamorig:Jaw
+      - mixamorig:LeftEye
+      - mixamorig:RightEye
+      - mixamorig:LeftOrbicularisTop
+      - mixamorig:RightOrbicularisTop
+      - mixamorig:LeftOrbicularisBottom
+      - mixamorig:RightOrbicularisBottom
+      - mixamorig:LeftUpLeg
+      - mixamorig:LeftButtock
+      - mixamorig:LeftLeg
+      - mixamorig:LeftFoot
+      - mixamorig:LeftToeBase
+      - mixamorig:RightUpLeg
+      - mixamorig:RightButtock
+      - mixamorig:RightLeg
+      - mixamorig:RightFoot
+      - mixamorig:RightToeBase
+      localBounds:
+        m_Center: {x: 0.1264152, y: -0.03195867, z: 0.5453822}
+        m_Extent: {x: 0.19096476, y: 0.19068159, z: 0.41763672}
+    - name: Voyageur_Medina.body_x
+      mesh: {fileID: -7772373611686401238, guid: c66e2fcb9162d0449b6af4494f6bdf58, type: 3}
+      materials:
+      - {fileID: 2100000, guid: fda908be0781a024eaba7db192379107, type: 2}
+      rootBone: mixamorig:Root
+      bones:
+      - mixamorig:Root
+      - mixamorig:Hips
+      - mixamorig:Spine
+      - mixamorig:Spine1
+      - mixamorig:LeftBreast
+      - mixamorig:RightBreast
+      - mixamorig:Spine2
+      - mixamorig:LeftShoulder
+      - mixamorig:LeftArm
+      - mixamorig:LeftForeArm
+      - mixamorig:LeftHand
+      - mixamorig:LeftHandIndex1
+      - mixamorig:LeftHandIndex2
+      - mixamorig:LeftHandIndex3
+      - mixamorig:LeftHandMiddle1
+      - mixamorig:LeftHandMiddle2
+      - mixamorig:LeftHandMiddle3
+      - mixamorig:LeftHandPinky1
+      - mixamorig:LeftHandPinky2
+      - mixamorig:LeftHandPinky3
+      - mixamorig:LeftHandRing1
+      - mixamorig:LeftHandRing2
+      - mixamorig:LeftHandRing3
+      - mixamorig:LeftHandThumb1
+      - mixamorig:LeftHandThumb2
+      - mixamorig:LeftHandThumb3
+      - mixamorig:RightShoulder
+      - mixamorig:RightArm
+      - mixamorig:RightForeArm
+      - mixamorig:RightHand
+      - mixamorig:RightHandIndex1
+      - mixamorig:RightHandIndex2
+      - mixamorig:RightHandIndex3
+      - mixamorig:RightHandMiddle1
+      - mixamorig:RightHandMiddle2
+      - mixamorig:RightHandMiddle3
+      - mixamorig:RightHandPinky1
+      - mixamorig:RightHandPinky2
+      - mixamorig:RightHandPinky3
+      - mixamorig:RightHandRing1
+      - mixamorig:RightHandRing2
+      - mixamorig:RightHandRing3
+      - mixamorig:RightHandThumb1
+      - mixamorig:RightHandThumb2
+      - mixamorig:RightHandThumb3
+      - mixamorig:Neck
+      - mixamorig:Head
+      - mixamorig:Jaw
+      - mixamorig:LeftEye
+      - mixamorig:RightEye
+      - mixamorig:LeftOrbicularisTop
+      - mixamorig:RightOrbicularisTop
+      - mixamorig:LeftOrbicularisBottom
+      - mixamorig:RightOrbicularisBottom
+      - mixamorig:LeftUpLeg
+      - mixamorig:LeftButtock
+      - mixamorig:LeftLeg
+      - mixamorig:LeftFoot
+      - mixamorig:LeftToeBase
+      - mixamorig:RightUpLeg
+      - mixamorig:RightButtock
+      - mixamorig:RightLeg
+      - mixamorig:RightFoot
+      - mixamorig:RightToeBase
+      localBounds:
+        m_Center: {x: 0, y: -0.12943311, z: 0.82889587}
+        m_Extent: {x: 0.5767097, y: 0.24901001, z: 0.898568}
+  - id: 2
+    parts:
+    - name: Bandouliere_x
+      mesh: {fileID: -4804102714338485071, guid: bd86267b231babb4bb604a48c2327e4a, type: 3}
+      materials:
+      - {fileID: 2100000, guid: 3e22ab2309ca8eb419b36f9f30938595, type: 2}
+      rootBone: mixamorig:Root
+      bones:
+      - mixamorig:Root
+      - mixamorig:Hips
+      - mixamorig:Spine
+      - mixamorig:Spine1
+      - mixamorig:LeftBreast
+      - mixamorig:RightBreast
+      - mixamorig:Spine2
+      - mixamorig:LeftShoulder
+      - mixamorig:LeftArm
+      - mixamorig:LeftForeArm
+      - mixamorig:LeftHand
+      - mixamorig:LeftHandIndex1
+      - mixamorig:LeftHandIndex2
+      - mixamorig:LeftHandIndex3
+      - mixamorig:LeftHandMiddle1
+      - mixamorig:LeftHandMiddle2
+      - mixamorig:LeftHandMiddle3
+      - mixamorig:LeftHandPinky1
+      - mixamorig:LeftHandPinky2
+      - mixamorig:LeftHandPinky3
+      - mixamorig:LeftHandRing1
+      - mixamorig:LeftHandRing2
+      - mixamorig:LeftHandRing3
+      - mixamorig:LeftHandThumb1
+      - mixamorig:LeftHandThumb2
+      - mixamorig:LeftHandThumb3
+      - mixamorig:RightShoulder
+      - mixamorig:RightArm
+      - mixamorig:RightForeArm
+      - mixamorig:RightHand
+      - mixamorig:RightHandIndex1
+      - mixamorig:RightHandIndex2
+      - mixamorig:RightHandIndex3
+      - mixamorig:RightHandMiddle1
+      - mixamorig:RightHandMiddle2
+      - mixamorig:RightHandMiddle3
+      - mixamorig:RightHandPinky1
+      - mixamorig:RightHandPinky2
+      - mixamorig:RightHandPinky3
+      - mixamorig:RightHandRing1
+      - mixamorig:RightHandRing2
+      - mixamorig:RightHandRing3
+      - mixamorig:RightHandThumb1
+      - mixamorig:RightHandThumb2
+      - mixamorig:RightHandThumb3
+      - mixamorig:Neck
+      - mixamorig:Head
+      - mixamorig:Jaw
+      - mixamorig:LeftEye
+      - mixamorig:RightEye
+      - mixamorig:LeftOrbicularisTop
+      - mixamorig:RightOrbicularisTop
+      - mixamorig:LeftOrbicularisBottom
+      - mixamorig:RightOrbicularisBottom
+      - mixamorig:LeftUpLeg
+      - mixamorig:LeftButtock
+      - mixamorig:LeftLeg
+      - mixamorig:LeftFoot
+      - mixamorig:LeftToeBase
+      - mixamorig:RightUpLeg
+      - mixamorig:RightButtock
+      - mixamorig:RightLeg
+      - mixamorig:RightFoot
+      - mixamorig:RightToeBase
+      localBounds:
+        m_Center: {x: 0.01835449, y: -0.040467247, z: 1.2284384}
+        m_Extent: {x: 0.24350853, y: 0.22802754, z: 0.25312337}
+    - name: Besace_Rabat_x
+      mesh: {fileID: 6469096207378731722, guid: bd86267b231babb4bb604a48c2327e4a, type: 3}
+      materials:
+      - {fileID: 2100000, guid: 3e22ab2309ca8eb419b36f9f30938595, type: 2}
+      rootBone: mixamorig:Root
+      bones:
+      - mixamorig:Root
+      - mixamorig:Hips
+      - mixamorig:Spine
+      - mixamorig:Spine1
+      - mixamorig:LeftBreast
+      - mixamorig:RightBreast
+      - mixamorig:Spine2
+      - mixamorig:LeftShoulder
+      - mixamorig:LeftArm
+      - mixamorig:LeftForeArm
+      - mixamorig:LeftHand
+      - mixamorig:LeftHandIndex1
+      - mixamorig:LeftHandIndex2
+      - mixamorig:LeftHandIndex3
+      - mixamorig:LeftHandMiddle1
+      - mixamorig:LeftHandMiddle2
+      - mixamorig:LeftHandMiddle3
+      - mixamorig:LeftHandPinky1
+      - mixamorig:LeftHandPinky2
+      - mixamorig:LeftHandPinky3
+      - mixamorig:LeftHandRing1
+      - mixamorig:LeftHandRing2
+      - mixamorig:LeftHandRing3
+      - mixamorig:LeftHandThumb1
+      - mixamorig:LeftHandThumb2
+      - mixamorig:LeftHandThumb3
+      - mixamorig:RightShoulder
+      - mixamorig:RightArm
+      - mixamorig:RightForeArm
+      - mixamorig:RightHand
+      - mixamorig:RightHandIndex1
+      - mixamorig:RightHandIndex2
+      - mixamorig:RightHandIndex3
+      - mixamorig:RightHandMiddle1
+      - mixamorig:RightHandMiddle2
+      - mixamorig:RightHandMiddle3
+      - mixamorig:RightHandPinky1
+      - mixamorig:RightHandPinky2
+      - mixamorig:RightHandPinky3
+      - mixamorig:RightHandRing1
+      - mixamorig:RightHandRing2
+      - mixamorig:RightHandRing3
+      - mixamorig:RightHandThumb1
+      - mixamorig:RightHandThumb2
+      - mixamorig:RightHandThumb3
+      - mixamorig:Neck
+      - mixamorig:Head
+      - mixamorig:Jaw
+      - mixamorig:LeftEye
+      - mixamorig:RightEye
+      - mixamorig:LeftOrbicularisTop
+      - mixamorig:RightOrbicularisTop
+      - mixamorig:LeftOrbicularisBottom
+      - mixamorig:RightOrbicularisBottom
+      - mixamorig:LeftUpLeg
+      - mixamorig:LeftButtock
+      - mixamorig:LeftLeg
+      - mixamorig:LeftFoot
+      - mixamorig:LeftToeBase
+      - mixamorig:RightUpLeg
+      - mixamorig:RightButtock
+      - mixamorig:RightLeg
+      - mixamorig:RightFoot
+      - mixamorig:RightToeBase
+      localBounds:
+        m_Center: {x: -0.3000536, y: -0.0035531893, z: 0.99424124}
+        m_Extent: {x: 0.102927335, y: 0.12490485, z: 0.15245941}
+    - name: Besace_x
+      mesh: {fileID: 6229340262708702929, guid: bd86267b231babb4bb604a48c2327e4a, type: 3}
+      materials:
+      - {fileID: 2100000, guid: 3e22ab2309ca8eb419b36f9f30938595, type: 2}
+      rootBone: mixamorig:Root
+      bones:
+      - mixamorig:Root
+      - mixamorig:Hips
+      - mixamorig:Spine
+      - mixamorig:Spine1
+      - mixamorig:LeftBreast
+      - mixamorig:RightBreast
+      - mixamorig:Spine2
+      - mixamorig:LeftShoulder
+      - mixamorig:LeftArm
+      - mixamorig:LeftForeArm
+      - mixamorig:LeftHand
+      - mixamorig:LeftHandIndex1
+      - mixamorig:LeftHandIndex2
+      - mixamorig:LeftHandIndex3
+      - mixamorig:LeftHandMiddle1
+      - mixamorig:LeftHandMiddle2
+      - mixamorig:LeftHandMiddle3
+      - mixamorig:LeftHandPinky1
+      - mixamorig:LeftHandPinky2
+      - mixamorig:LeftHandPinky3
+      - mixamorig:LeftHandRing1
+      - mixamorig:LeftHandRing2
+      - mixamorig:LeftHandRing3
+      - mixamorig:LeftHandThumb1
+      - mixamorig:LeftHandThumb2
+      - mixamorig:LeftHandThumb3
+      - mixamorig:RightShoulder
+      - mixamorig:RightArm
+      - mixamorig:RightForeArm
+      - mixamorig:RightHand
+      - mixamorig:RightHandIndex1
+      - mixamorig:RightHandIndex2
+      - mixamorig:RightHandIndex3
+      - mixamorig:RightHandMiddle1
+      - mixamorig:RightHandMiddle2
+      - mixamorig:RightHandMiddle3
+      - mixamorig:RightHandPinky1
+      - mixamorig:RightHandPinky2
+      - mixamorig:RightHandPinky3
+      - mixamorig:RightHandRing1
+      - mixamorig:RightHandRing2
+      - mixamorig:RightHandRing3
+      - mixamorig:RightHandThumb1
+      - mixamorig:RightHandThumb2
+      - mixamorig:RightHandThumb3
+      - mixamorig:Neck
+      - mixamorig:Head
+      - mixamorig:Jaw
+      - mixamorig:LeftEye
+      - mixamorig:RightEye
+      - mixamorig:LeftOrbicularisTop
+      - mixamorig:RightOrbicularisTop
+      - mixamorig:LeftOrbicularisBottom
+      - mixamorig:RightOrbicularisBottom
+      - mixamorig:LeftUpLeg
+      - mixamorig:LeftButtock
+      - mixamorig:LeftLeg
+      - mixamorig:LeftFoot
+      - mixamorig:LeftToeBase
+      - mixamorig:RightUpLeg
+      - mixamorig:RightButtock
+      - mixamorig:RightLeg
+      - mixamorig:RightFoot
+      - mixamorig:RightToeBase
+      localBounds:
+        m_Center: {x: -0.256891, y: 0.011969037, z: 0.9547957}
+        m_Extent: {x: 0.13493305, y: 0.19268924, z: 0.1760217}
+    - name: Ceinture_Noeud_x
+      mesh: {fileID: -7007997219813488875, guid: bd86267b231babb4bb604a48c2327e4a, type: 3}
+      materials:
+      - {fileID: 2100000, guid: ed03eae6a5e373a4ba87484025321c08, type: 2}
+      rootBone: mixamorig:Root
+      bones:
+      - mixamorig:Root
+      - mixamorig:Hips
+      - mixamorig:Spine
+      - mixamorig:Spine1
+      - mixamorig:LeftBreast
+      - mixamorig:RightBreast
+      - mixamorig:Spine2
+      - mixamorig:LeftShoulder
+      - mixamorig:LeftArm
+      - mixamorig:LeftForeArm
+      - mixamorig:LeftHand
+      - mixamorig:LeftHandIndex1
+      - mixamorig:LeftHandIndex2
+      - mixamorig:LeftHandIndex3
+      - mixamorig:LeftHandMiddle1
+      - mixamorig:LeftHandMiddle2
+      - mixamorig:LeftHandMiddle3
+      - mixamorig:LeftHandPinky1
+      - mixamorig:LeftHandPinky2
+      - mixamorig:LeftHandPinky3
+      - mixamorig:LeftHandRing1
+      - mixamorig:LeftHandRing2
+      - mixamorig:LeftHandRing3
+      - mixamorig:LeftHandThumb1
+      - mixamorig:LeftHandThumb2
+      - mixamorig:LeftHandThumb3
+      - mixamorig:RightShoulder
+      - mixamorig:RightArm
+      - mixamorig:RightForeArm
+      - mixamorig:RightHand
+      - mixamorig:RightHandIndex1
+      - mixamorig:RightHandIndex2
+      - mixamorig:RightHandIndex3
+      - mixamorig:RightHandMiddle1
+      - mixamorig:RightHandMiddle2
+      - mixamorig:RightHandMiddle3
+      - mixamorig:RightHandPinky1
+      - mixamorig:RightHandPinky2
+      - mixamorig:RightHandPinky3
+      - mixamorig:RightHandRing1
+      - mixamorig:RightHandRing2
+      - mixamorig:RightHandRing3
+      - mixamorig:RightHandThumb1
+      - mixamorig:RightHandThumb2
+      - mixamorig:RightHandThumb3
+      - mixamorig:Neck
+      - mixamorig:Head
+      - mixamorig:Jaw
+      - mixamorig:LeftEye
+      - mixamorig:RightEye
+      - mixamorig:LeftOrbicularisTop
+      - mixamorig:RightOrbicularisTop
+      - mixamorig:LeftOrbicularisBottom
+      - mixamorig:RightOrbicularisBottom
+      - mixamorig:LeftUpLeg
+      - mixamorig:LeftButtock
+      - mixamorig:LeftLeg
+      - mixamorig:LeftFoot
+      - mixamorig:LeftToeBase
+      - mixamorig:RightUpLeg
+      - mixamorig:RightButtock
+      - mixamorig:RightLeg
+      - mixamorig:RightFoot
+      - mixamorig:RightToeBase
+      localBounds:
+        m_Center: {x: -0.17770174, y: -0.11862275, z: 1.0126857}
+        m_Extent: {x: 0.06566888, y: 0.06674793, z: 0.049556226}
+    - name: Ceinture_Pan_0_x
+      mesh: {fileID: -1909103065881805996, guid: bd86267b231babb4bb604a48c2327e4a, type: 3}
+      materials:
+      - {fileID: 2100000, guid: ed03eae6a5e373a4ba87484025321c08, type: 2}
+      rootBone: mixamorig:Root
+      bones:
+      - mixamorig:Root
+      - mixamorig:Hips
+      - mixamorig:Spine
+      - mixamorig:Spine1
+      - mixamorig:LeftBreast
+      - mixamorig:RightBreast
+      - mixamorig:Spine2
+      - mixamorig:LeftShoulder
+      - mixamorig:LeftArm
+      - mixamorig:LeftForeArm
+      - mixamorig:LeftHand
+      - mixamorig:LeftHandIndex1
+      - mixamorig:LeftHandIndex2
+      - mixamorig:LeftHandIndex3
+      - mixamorig:LeftHandMiddle1
+      - mixamorig:LeftHandMiddle2
+      - mixamorig:LeftHandMiddle3
+      - mixamorig:LeftHandPinky1
+      - mixamorig:LeftHandPinky2
+      - mixamorig:LeftHandPinky3
+      - mixamorig:LeftHandRing1
+      - mixamorig:LeftHandRing2
+      - mixamorig:LeftHandRing3
+      - mixamorig:LeftHandThumb1
+      - mixamorig:LeftHandThumb2
+      - mixamorig:LeftHandThumb3
+      - mixamorig:RightShoulder
+      - mixamorig:RightArm
+      - mixamorig:RightForeArm
+      - mixamorig:RightHand
+      - mixamorig:RightHandIndex1
+      - mixamorig:RightHandIndex2
+      - mixamorig:RightHandIndex3
+      - mixamorig:RightHandMiddle1
+      - mixamorig:RightHandMiddle2
+      - mixamorig:RightHandMiddle3
+      - mixamorig:RightHandPinky1
+      - mixamorig:RightHandPinky2
+      - mixamorig:RightHandPinky3
+      - mixamorig:RightHandRing1
+      - mixamorig:RightHandRing2
+      - mixamorig:RightHandRing3
+      - mixamorig:RightHandThumb1
+      - mixamorig:RightHandThumb2
+      - mixamorig:RightHandThumb3
+      - mixamorig:Neck
+      - mixamorig:Head
+      - mixamorig:Jaw
+      - mixamorig:LeftEye
+      - mixamorig:RightEye
+      - mixamorig:LeftOrbicularisTop
+      - mixamorig:RightOrbicularisTop
+      - mixamorig:LeftOrbicularisBottom
+      - mixamorig:RightOrbicularisBottom
+      - mixamorig:LeftUpLeg
+      - mixamorig:LeftButtock
+      - mixamorig:LeftLeg
+      - mixamorig:LeftFoot
+      - mixamorig:LeftToeBase
+      - mixamorig:RightUpLeg
+      - mixamorig:RightButtock
+      - mixamorig:RightLeg
+      - mixamorig:RightFoot
+      - mixamorig:RightToeBase
+      localBounds:
+        m_Center: {x: -0.20422348, y: -0.117229775, z: 0.87032676}
+        m_Extent: {x: 0.0567514, y: 0.09656182, z: 0.15148747}
+    - name: Ceinture_Pan_1_x
+      mesh: {fileID: 6581487903670294112, guid: bd86267b231babb4bb604a48c2327e4a, type: 3}
+      materials:
+      - {fileID: 2100000, guid: ed03eae6a5e373a4ba87484025321c08, type: 2}
+      rootBone: mixamorig:Root
+      bones:
+      - mixamorig:Root
+      - mixamorig:Hips
+      - mixamorig:Spine
+      - mixamorig:Spine1
+      - mixamorig:LeftBreast
+      - mixamorig:RightBreast
+      - mixamorig:Spine2
+      - mixamorig:LeftShoulder
+      - mixamorig:LeftArm
+      - mixamorig:LeftForeArm
+      - mixamorig:LeftHand
+      - mixamorig:LeftHandIndex1
+      - mixamorig:LeftHandIndex2
+      - mixamorig:LeftHandIndex3
+      - mixamorig:LeftHandMiddle1
+      - mixamorig:LeftHandMiddle2
+      - mixamorig:LeftHandMiddle3
+      - mixamorig:LeftHandPinky1
+      - mixamorig:LeftHandPinky2
+      - mixamorig:LeftHandPinky3
+      - mixamorig:LeftHandRing1
+      - mixamorig:LeftHandRing2
+      - mixamorig:LeftHandRing3
+      - mixamorig:LeftHandThumb1
+      - mixamorig:LeftHandThumb2
+      - mixamorig:LeftHandThumb3
+      - mixamorig:RightShoulder
+      - mixamorig:RightArm
+      - mixamorig:RightForeArm
+      - mixamorig:RightHand
+      - mixamorig:RightHandIndex1
+      - mixamorig:RightHandIndex2
+      - mixamorig:RightHandIndex3
+      - mixamorig:RightHandMiddle1
+      - mixamorig:RightHandMiddle2
+      - mixamorig:RightHandMiddle3
+      - mixamorig:RightHandPinky1
+      - mixamorig:RightHandPinky2
+      - mixamorig:RightHandPinky3
+      - mixamorig:RightHandRing1
+      - mixamorig:RightHandRing2
+      - mixamorig:RightHandRing3
+      - mixamorig:RightHandThumb1
+      - mixamorig:RightHandThumb2
+      - mixamorig:RightHandThumb3
+      - mixamorig:Neck
+      - mixamorig:Head
+      - mixamorig:Jaw
+      - mixamorig:LeftEye
+      - mixamorig:RightEye
+      - mixamorig:LeftOrbicularisTop
+      - mixamorig:RightOrbicularisTop
+      - mixamorig:LeftOrbicularisBottom
+      - mixamorig:RightOrbicularisBottom
+      - mixamorig:LeftUpLeg
+      - mixamorig:LeftButtock
+      - mixamorig:LeftLeg
+      - mixamorig:LeftFoot
+      - mixamorig:LeftToeBase
+      - mixamorig:RightUpLeg
+      - mixamorig:RightButtock
+      - mixamorig:RightLeg
+      - mixamorig:RightFoot
+      - mixamorig:RightToeBase
+      localBounds:
+        m_Center: {x: -0.18388882, y: -0.14718139, z: 0.8392949}
+        m_Extent: {x: 0.055777878, y: 0.09351042, z: 0.17990372}
+    - name: Ceinture_x
+      mesh: {fileID: 1139788232383910639, guid: bd86267b231babb4bb604a48c2327e4a, type: 3}
+      materials:
+      - {fileID: 2100000, guid: ed03eae6a5e373a4ba87484025321c08, type: 2}
+      rootBone: mixamorig:Root
+      bones:
+      - mixamorig:Root
+      - mixamorig:Hips
+      - mixamorig:Spine
+      - mixamorig:Spine1
+      - mixamorig:LeftBreast
+      - mixamorig:RightBreast
+      - mixamorig:Spine2
+      - mixamorig:LeftShoulder
+      - mixamorig:LeftArm
+      - mixamorig:LeftForeArm
+      - mixamorig:LeftHand
+      - mixamorig:LeftHandIndex1
+      - mixamorig:LeftHandIndex2
+      - mixamorig:LeftHandIndex3
+      - mixamorig:LeftHandMiddle1
+      - mixamorig:LeftHandMiddle2
+      - mixamorig:LeftHandMiddle3
+      - mixamorig:LeftHandPinky1
+      - mixamorig:LeftHandPinky2
+      - mixamorig:LeftHandPinky3
+      - mixamorig:LeftHandRing1
+      - mixamorig:LeftHandRing2
+      - mixamorig:LeftHandRing3
+      - mixamorig:LeftHandThumb1
+      - mixamorig:LeftHandThumb2
+      - mixamorig:LeftHandThumb3
+      - mixamorig:RightShoulder
+      - mixamorig:RightArm
+      - mixamorig:RightForeArm
+      - mixamorig:RightHand
+      - mixamorig:RightHandIndex1
+      - mixamorig:RightHandIndex2
+      - mixamorig:RightHandIndex3
+      - mixamorig:RightHandMiddle1
+      - mixamorig:RightHandMiddle2
+      - mixamorig:RightHandMiddle3
+      - mixamorig:RightHandPinky1
+      - mixamorig:RightHandPinky2
+      - mixamorig:RightHandPinky3
+      - mixamorig:RightHandRing1
+      - mixamorig:RightHandRing2
+      - mixamorig:RightHandRing3
+      - mixamorig:RightHandThumb1
+      - mixamorig:RightHandThumb2
+      - mixamorig:RightHandThumb3
+      - mixamorig:Neck
+      - mixamorig:Head
+      - mixamorig:Jaw
+      - mixamorig:LeftEye
+      - mixamorig:RightEye
+      - mixamorig:LeftOrbicularisTop
+      - mixamorig:RightOrbicularisTop
+      - mixamorig:LeftOrbicularisBottom
+      - mixamorig:RightOrbicularisBottom
+      - mixamorig:LeftUpLeg
+      - mixamorig:LeftButtock
+      - mixamorig:LeftLeg
+      - mixamorig:LeftFoot
+      - mixamorig:LeftToeBase
+      - mixamorig:RightUpLeg
+      - mixamorig:RightButtock
+      - mixamorig:RightLeg
+      - mixamorig:RightFoot
+      - mixamorig:RightToeBase
+      localBounds:
+        m_Center: {x: 0.00046917796, y: -0.011290044, z: 1.0073433}
+        m_Extent: {x: 0.2480602, y: 0.20295653, z: 0.1450839}
+    - name: Cheche_Pan_x
+      mesh: {fileID: -9028168278204663399, guid: bd86267b231babb4bb604a48c2327e4a, type: 3}
+      materials:
+      - {fileID: 2100000, guid: 6e05a95e59be197408b8751ddd5ebbc0, type: 2}
+      rootBone: mixamorig:Root
+      bones:
+      - mixamorig:Root
+      - mixamorig:Hips
+      - mixamorig:Spine
+      - mixamorig:Spine1
+      - mixamorig:LeftBreast
+      - mixamorig:RightBreast
+      - mixamorig:Spine2
+      - mixamorig:LeftShoulder
+      - mixamorig:LeftArm
+      - mixamorig:LeftForeArm
+      - mixamorig:LeftHand
+      - mixamorig:LeftHandIndex1
+      - mixamorig:LeftHandIndex2
+      - mixamorig:LeftHandIndex3
+      - mixamorig:LeftHandMiddle1
+      - mixamorig:LeftHandMiddle2
+      - mixamorig:LeftHandMiddle3
+      - mixamorig:LeftHandPinky1
+      - mixamorig:LeftHandPinky2
+      - mixamorig:LeftHandPinky3
+      - mixamorig:LeftHandRing1
+      - mixamorig:LeftHandRing2
+      - mixamorig:LeftHandRing3
+      - mixamorig:LeftHandThumb1
+      - mixamorig:LeftHandThumb2
+      - mixamorig:LeftHandThumb3
+      - mixamorig:RightShoulder
+      - mixamorig:RightArm
+      - mixamorig:RightForeArm
+      - mixamorig:RightHand
+      - mixamorig:RightHandIndex1
+      - mixamorig:RightHandIndex2
+      - mixamorig:RightHandIndex3
+      - mixamorig:RightHandMiddle1
+      - mixamorig:RightHandMiddle2
+      - mixamorig:RightHandMiddle3
+      - mixamorig:RightHandPinky1
+      - mixamorig:RightHandPinky2
+      - mixamorig:RightHandPinky3
+      - mixamorig:RightHandRing1
+      - mixamorig:RightHandRing2
+      - mixamorig:RightHandRing3
+      - mixamorig:RightHandThumb1
+      - mixamorig:RightHandThumb2
+      - mixamorig:RightHandThumb3
+      - mixamorig:Neck
+      - mixamorig:Head
+      - mixamorig:Jaw
+      - mixamorig:LeftEye
+      - mixamorig:RightEye
+      - mixamorig:LeftOrbicularisTop
+      - mixamorig:RightOrbicularisTop
+      - mixamorig:LeftOrbicularisBottom
+      - mixamorig:RightOrbicularisBottom
+      - mixamorig:LeftUpLeg
+      - mixamorig:LeftButtock
+      - mixamorig:LeftLeg
+      - mixamorig:LeftFoot
+      - mixamorig:LeftToeBase
+      - mixamorig:RightUpLeg
+      - mixamorig:RightButtock
+      - mixamorig:RightLeg
+      - mixamorig:RightFoot
+      - mixamorig:RightToeBase
+      localBounds:
+        m_Center: {x: -0.022331193, y: 0.090816356, z: 1.3924876}
+        m_Extent: {x: 0.13893254, y: 0.10661443, z: 0.23509812}
+    - name: Cheche_x
+      mesh: {fileID: 687559272760242883, guid: bd86267b231babb4bb604a48c2327e4a, type: 3}
+      materials:
+      - {fileID: 2100000, guid: 6e05a95e59be197408b8751ddd5ebbc0, type: 2}
+      rootBone: mixamorig:Root
+      bones:
+      - mixamorig:Root
+      - mixamorig:Hips
+      - mixamorig:Spine
+      - mixamorig:Spine1
+      - mixamorig:LeftBreast
+      - mixamorig:RightBreast
+      - mixamorig:Spine2
+      - mixamorig:LeftShoulder
+      - mixamorig:LeftArm
+      - mixamorig:LeftForeArm
+      - mixamorig:LeftHand
+      - mixamorig:LeftHandIndex1
+      - mixamorig:LeftHandIndex2
+      - mixamorig:LeftHandIndex3
+      - mixamorig:LeftHandMiddle1
+      - mixamorig:LeftHandMiddle2
+      - mixamorig:LeftHandMiddle3
+      - mixamorig:LeftHandPinky1
+      - mixamorig:LeftHandPinky2
+      - mixamorig:LeftHandPinky3
+      - mixamorig:LeftHandRing1
+      - mixamorig:LeftHandRing2
+      - mixamorig:LeftHandRing3
+      - mixamorig:LeftHandThumb1
+      - mixamorig:LeftHandThumb2
+      - mixamorig:LeftHandThumb3
+      - mixamorig:RightShoulder
+      - mixamorig:RightArm
+      - mixamorig:RightForeArm
+      - mixamorig:RightHand
+      - mixamorig:RightHandIndex1
+      - mixamorig:RightHandIndex2
+      - mixamorig:RightHandIndex3
+      - mixamorig:RightHandMiddle1
+      - mixamorig:RightHandMiddle2
+      - mixamorig:RightHandMiddle3
+      - mixamorig:RightHandPinky1
+      - mixamorig:RightHandPinky2
+      - mixamorig:RightHandPinky3
+      - mixamorig:RightHandRing1
+      - mixamorig:RightHandRing2
+      - mixamorig:RightHandRing3
+      - mixamorig:RightHandThumb1
+      - mixamorig:RightHandThumb2
+      - mixamorig:RightHandThumb3
+      - mixamorig:Neck
+      - mixamorig:Head
+      - mixamorig:Jaw
+      - mixamorig:LeftEye
+      - mixamorig:RightEye
+      - mixamorig:LeftOrbicularisTop
+      - mixamorig:RightOrbicularisTop
+      - mixamorig:LeftOrbicularisBottom
+      - mixamorig:RightOrbicularisBottom
+      - mixamorig:LeftUpLeg
+      - mixamorig:LeftButtock
+      - mixamorig:LeftLeg
+      - mixamorig:LeftFoot
+      - mixamorig:LeftToeBase
+      - mixamorig:RightUpLeg
+      - mixamorig:RightButtock
+      - mixamorig:RightLeg
+      - mixamorig:RightFoot
+      - mixamorig:RightToeBase
+      localBounds:
+        m_Center: {x: -0.000045120716, y: -0.0545805, z: 1.6709378}
+        m_Extent: {x: 0.10596146, y: 0.13576832, z: 0.09361881}
+    - name: Gandoura_x
+      mesh: {fileID: -5042294081328173412, guid: bd86267b231babb4bb604a48c2327e4a, type: 3}
+      materials:
+      - {fileID: 2100000, guid: 72a1a7fbf3e044640a2755620a622cb3, type: 2}
+      rootBone: mixamorig:Root
+      bones:
+      - mixamorig:Root
+      - mixamorig:Hips
+      - mixamorig:Spine
+      - mixamorig:Spine1
+      - mixamorig:LeftBreast
+      - mixamorig:RightBreast
+      - mixamorig:Spine2
+      - mixamorig:LeftShoulder
+      - mixamorig:LeftArm
+      - mixamorig:LeftForeArm
+      - mixamorig:LeftHand
+      - mixamorig:LeftHandIndex1
+      - mixamorig:LeftHandIndex2
+      - mixamorig:LeftHandIndex3
+      - mixamorig:LeftHandMiddle1
+      - mixamorig:LeftHandMiddle2
+      - mixamorig:LeftHandMiddle3
+      - mixamorig:LeftHandPinky1
+      - mixamorig:LeftHandPinky2
+      - mixamorig:LeftHandPinky3
+      - mixamorig:LeftHandRing1
+      - mixamorig:LeftHandRing2
+      - mixamorig:LeftHandRing3
+      - mixamorig:LeftHandThumb1
+      - mixamorig:LeftHandThumb2
+      - mixamorig:LeftHandThumb3
+      - mixamorig:RightShoulder
+      - mixamorig:RightArm
+      - mixamorig:RightForeArm
+      - mixamorig:RightHand
+      - mixamorig:RightHandIndex1
+      - mixamorig:RightHandIndex2
+      - mixamorig:RightHandIndex3
+      - mixamorig:RightHandMiddle1
+      - mixamorig:RightHandMiddle2
+      - mixamorig:RightHandMiddle3
+      - mixamorig:RightHandPinky1
+      - mixamorig:RightHandPinky2
+      - mixamorig:RightHandPinky3
+      - mixamorig:RightHandRing1
+      - mixamorig:RightHandRing2
+      - mixamorig:RightHandRing3
+      - mixamorig:RightHandThumb1
+      - mixamorig:RightHandThumb2
+      - mixamorig:RightHandThumb3
+      - mixamorig:Neck
+      - mixamorig:Head
+      - mixamorig:Jaw
+      - mixamorig:LeftEye
+      - mixamorig:RightEye
+      - mixamorig:LeftOrbicularisTop
+      - mixamorig:RightOrbicularisTop
+      - mixamorig:LeftOrbicularisBottom
+      - mixamorig:RightOrbicularisBottom
+      - mixamorig:LeftUpLeg
+      - mixamorig:LeftButtock
+      - mixamorig:LeftLeg
+      - mixamorig:LeftFoot
+      - mixamorig:LeftToeBase
+      - mixamorig:RightUpLeg
+      - mixamorig:RightButtock
+      - mixamorig:RightLeg
+      - mixamorig:RightFoot
+      - mixamorig:RightToeBase
+      localBounds:
+        m_Center: {x: 0.0037396848, y: 0.0017099977, z: 0.79690874}
+        m_Extent: {x: 0.33968368, y: 0.52128524, z: 0.7561959}
+    - name: Harj_Gandoura_x
+      mesh: {fileID: -7382626070699784975, guid: bd86267b231babb4bb604a48c2327e4a, type: 3}
+      materials:
+      - {fileID: 2100000, guid: b86237795285d574e9391b06c46207af, type: 2}
+      rootBone: mixamorig:Root
+      bones:
+      - mixamorig:Root
+      - mixamorig:Hips
+      - mixamorig:Spine
+      - mixamorig:Spine1
+      - mixamorig:LeftBreast
+      - mixamorig:RightBreast
+      - mixamorig:Spine2
+      - mixamorig:LeftShoulder
+      - mixamorig:LeftArm
+      - mixamorig:LeftForeArm
+      - mixamorig:LeftHand
+      - mixamorig:LeftHandIndex1
+      - mixamorig:LeftHandIndex2
+      - mixamorig:LeftHandIndex3
+      - mixamorig:LeftHandMiddle1
+      - mixamorig:LeftHandMiddle2
+      - mixamorig:LeftHandMiddle3
+      - mixamorig:LeftHandPinky1
+      - mixamorig:LeftHandPinky2
+      - mixamorig:LeftHandPinky3
+      - mixamorig:LeftHandRing1
+      - mixamorig:LeftHandRing2
+      - mixamorig:LeftHandRing3
+      - mixamorig:LeftHandThumb1
+      - mixamorig:LeftHandThumb2
+      - mixamorig:LeftHandThumb3
+      - mixamorig:RightShoulder
+      - mixamorig:RightArm
+      - mixamorig:RightForeArm
+      - mixamorig:RightHand
+      - mixamorig:RightHandIndex1
+      - mixamorig:RightHandIndex2
+      - mixamorig:RightHandIndex3
+      - mixamorig:RightHandMiddle1
+      - mixamorig:RightHandMiddle2
+      - mixamorig:RightHandMiddle3
+      - mixamorig:RightHandPinky1
+      - mixamorig:RightHandPinky2
+      - mixamorig:RightHandPinky3
+      - mixamorig:RightHandRing1
+      - mixamorig:RightHandRing2
+      - mixamorig:RightHandRing3
+      - mixamorig:RightHandThumb1
+      - mixamorig:RightHandThumb2
+      - mixamorig:RightHandThumb3
+      - mixamorig:Neck
+      - mixamorig:Head
+      - mixamorig:Jaw
+      - mixamorig:LeftEye
+      - mixamorig:RightEye
+      - mixamorig:LeftOrbicularisTop
+      - mixamorig:RightOrbicularisTop
+      - mixamorig:LeftOrbicularisBottom
+      - mixamorig:RightOrbicularisBottom
+      - mixamorig:LeftUpLeg
+      - mixamorig:LeftButtock
+      - mixamorig:LeftLeg
+      - mixamorig:LeftFoot
+      - mixamorig:LeftToeBase
+      - mixamorig:RightUpLeg
+      - mixamorig:RightButtock
+      - mixamorig:RightLeg
+      - mixamorig:RightFoot
+      - mixamorig:RightToeBase
+      localBounds:
+        m_Center: {x: 0.0045914054, y: 0.0031035542, z: 0.79410297}
+        m_Extent: {x: 0.3306624, y: 0.3012529, z: 0.7555477}
+    - name: Manche_Gandoura_Left_x
+      mesh: {fileID: -2564706312822277117, guid: bd86267b231babb4bb604a48c2327e4a, type: 3}
+      materials:
+      - {fileID: 2100000, guid: 72a1a7fbf3e044640a2755620a622cb3, type: 2}
+      rootBone: mixamorig:Root
+      bones:
+      - mixamorig:Root
+      - mixamorig:Hips
+      - mixamorig:Spine
+      - mixamorig:Spine1
+      - mixamorig:LeftBreast
+      - mixamorig:RightBreast
+      - mixamorig:Spine2
+      - mixamorig:LeftShoulder
+      - mixamorig:LeftArm
+      - mixamorig:LeftForeArm
+      - mixamorig:LeftHand
+      - mixamorig:LeftHandIndex1
+      - mixamorig:LeftHandIndex2
+      - mixamorig:LeftHandIndex3
+      - mixamorig:LeftHandMiddle1
+      - mixamorig:LeftHandMiddle2
+      - mixamorig:LeftHandMiddle3
+      - mixamorig:LeftHandPinky1
+      - mixamorig:LeftHandPinky2
+      - mixamorig:LeftHandPinky3
+      - mixamorig:LeftHandRing1
+      - mixamorig:LeftHandRing2
+      - mixamorig:LeftHandRing3
+      - mixamorig:LeftHandThumb1
+      - mixamorig:LeftHandThumb2
+      - mixamorig:LeftHandThumb3
+      - mixamorig:RightShoulder
+      - mixamorig:RightArm
+      - mixamorig:RightForeArm
+      - mixamorig:RightHand
+      - mixamorig:RightHandIndex1
+      - mixamorig:RightHandIndex2
+      - mixamorig:RightHandIndex3
+      - mixamorig:RightHandMiddle1
+      - mixamorig:RightHandMiddle2
+      - mixamorig:RightHandMiddle3
+      - mixamorig:RightHandPinky1
+      - mixamorig:RightHandPinky2
+      - mixamorig:RightHandPinky3
+      - mixamorig:RightHandRing1
+      - mixamorig:RightHandRing2
+      - mixamorig:RightHandRing3
+      - mixamorig:RightHandThumb1
+      - mixamorig:RightHandThumb2
+      - mixamorig:RightHandThumb3
+      - mixamorig:Neck
+      - mixamorig:Head
+      - mixamorig:Jaw
+      - mixamorig:LeftEye
+      - mixamorig:RightEye
+      - mixamorig:LeftOrbicularisTop
+      - mixamorig:RightOrbicularisTop
+      - mixamorig:LeftOrbicularisBottom
+      - mixamorig:RightOrbicularisBottom
+      - mixamorig:LeftUpLeg
+      - mixamorig:LeftButtock
+      - mixamorig:LeftLeg
+      - mixamorig:LeftFoot
+      - mixamorig:LeftToeBase
+      - mixamorig:RightUpLeg
+      - mixamorig:RightButtock
+      - mixamorig:RightLeg
+      - mixamorig:RightFoot
+      - mixamorig:RightToeBase
+      localBounds:
+        m_Center: {x: -0.31035635, y: -0.04661733, z: 1.2368863}
+        m_Extent: {x: 0.2532865, y: 0.18627715, z: 0.25239593}
+    - name: Manche_Gandoura_Right_x
+      mesh: {fileID: -7215167155085220468, guid: bd86267b231babb4bb604a48c2327e4a, type: 3}
+      materials:
+      - {fileID: 2100000, guid: 72a1a7fbf3e044640a2755620a622cb3, type: 2}
+      rootBone: mixamorig:Root
+      bones:
+      - mixamorig:Root
+      - mixamorig:Hips
+      - mixamorig:Spine
+      - mixamorig:Spine1
+      - mixamorig:LeftBreast
+      - mixamorig:RightBreast
+      - mixamorig:Spine2
+      - mixamorig:LeftShoulder
+      - mixamorig:LeftArm
+      - mixamorig:LeftForeArm
+      - mixamorig:LeftHand
+      - mixamorig:LeftHandIndex1
+      - mixamorig:LeftHandIndex2
+      - mixamorig:LeftHandIndex3
+      - mixamorig:LeftHandMiddle1
+      - mixamorig:LeftHandMiddle2
+      - mixamorig:LeftHandMiddle3
+      - mixamorig:LeftHandPinky1
+      - mixamorig:LeftHandPinky2
+      - mixamorig:LeftHandPinky3
+      - mixamorig:LeftHandRing1
+      - mixamorig:LeftHandRing2
+      - mixamorig:LeftHandRing3
+      - mixamorig:LeftHandThumb1
+      - mixamorig:LeftHandThumb2
+      - mixamorig:LeftHandThumb3
+      - mixamorig:RightShoulder
+      - mixamorig:RightArm
+      - mixamorig:RightForeArm
+      - mixamorig:RightHand
+      - mixamorig:RightHandIndex1
+      - mixamorig:RightHandIndex2
+      - mixamorig:RightHandIndex3
+      - mixamorig:RightHandMiddle1
+      - mixamorig:RightHandMiddle2
+      - mixamorig:RightHandMiddle3
+      - mixamorig:RightHandPinky1
+      - mixamorig:RightHandPinky2
+      - mixamorig:RightHandPinky3
+      - mixamorig:RightHandRing1
+      - mixamorig:RightHandRing2
+      - mixamorig:RightHandRing3
+      - mixamorig:RightHandThumb1
+      - mixamorig:RightHandThumb2
+      - mixamorig:RightHandThumb3
+      - mixamorig:Neck
+      - mixamorig:Head
+      - mixamorig:Jaw
+      - mixamorig:LeftEye
+      - mixamorig:RightEye
+      - mixamorig:LeftOrbicularisTop
+      - mixamorig:RightOrbicularisTop
+      - mixamorig:LeftOrbicularisBottom
+      - mixamorig:RightOrbicularisBottom
+      - mixamorig:LeftUpLeg
+      - mixamorig:LeftButtock
+      - mixamorig:LeftLeg
+      - mixamorig:LeftFoot
+      - mixamorig:LeftToeBase
+      - mixamorig:RightUpLeg
+      - mixamorig:RightButtock
+      - mixamorig:RightLeg
+      - mixamorig:RightFoot
+      - mixamorig:RightToeBase
+      localBounds:
+        m_Center: {x: 0.30930805, y: -0.048494607, z: 1.2352436}
+        m_Extent: {x: 0.25517756, y: 0.18503347, z: 0.25237203}
+    - name: Sandale_Left_x
+      mesh: {fileID: 9148863843512540759, guid: bd86267b231babb4bb604a48c2327e4a, type: 3}
+      materials:
+      - {fileID: 2100000, guid: f38273f526590254a86af31f4cb6164e, type: 2}
+      rootBone: mixamorig:Root
+      bones:
+      - mixamorig:Root
+      - mixamorig:Hips
+      - mixamorig:Spine
+      - mixamorig:Spine1
+      - mixamorig:LeftBreast
+      - mixamorig:RightBreast
+      - mixamorig:Spine2
+      - mixamorig:LeftShoulder
+      - mixamorig:LeftArm
+      - mixamorig:LeftForeArm
+      - mixamorig:LeftHand
+      - mixamorig:LeftHandIndex1
+      - mixamorig:LeftHandIndex2
+      - mixamorig:LeftHandIndex3
+      - mixamorig:LeftHandMiddle1
+      - mixamorig:LeftHandMiddle2
+      - mixamorig:LeftHandMiddle3
+      - mixamorig:LeftHandPinky1
+      - mixamorig:LeftHandPinky2
+      - mixamorig:LeftHandPinky3
+      - mixamorig:LeftHandRing1
+      - mixamorig:LeftHandRing2
+      - mixamorig:LeftHandRing3
+      - mixamorig:LeftHandThumb1
+      - mixamorig:LeftHandThumb2
+      - mixamorig:LeftHandThumb3
+      - mixamorig:RightShoulder
+      - mixamorig:RightArm
+      - mixamorig:RightForeArm
+      - mixamorig:RightHand
+      - mixamorig:RightHandIndex1
+      - mixamorig:RightHandIndex2
+      - mixamorig:RightHandIndex3
+      - mixamorig:RightHandMiddle1
+      - mixamorig:RightHandMiddle2
+      - mixamorig:RightHandMiddle3
+      - mixamorig:RightHandPinky1
+      - mixamorig:RightHandPinky2
+      - mixamorig:RightHandPinky3
+      - mixamorig:RightHandRing1
+      - mixamorig:RightHandRing2
+      - mixamorig:RightHandRing3
+      - mixamorig:RightHandThumb1
+      - mixamorig:RightHandThumb2
+      - mixamorig:RightHandThumb3
+      - mixamorig:Neck
+      - mixamorig:Head
+      - mixamorig:Jaw
+      - mixamorig:LeftEye
+      - mixamorig:RightEye
+      - mixamorig:LeftOrbicularisTop
+      - mixamorig:RightOrbicularisTop
+      - mixamorig:LeftOrbicularisBottom
+      - mixamorig:RightOrbicularisBottom
+      - mixamorig:LeftUpLeg
+      - mixamorig:LeftButtock
+      - mixamorig:LeftLeg
+      - mixamorig:LeftFoot
+      - mixamorig:LeftToeBase
+      - mixamorig:RightUpLeg
+      - mixamorig:RightButtock
+      - mixamorig:RightLeg
+      - mixamorig:RightFoot
+      - mixamorig:RightToeBase
+      localBounds:
+        m_Center: {x: -0.19479196, y: -0.08738087, z: 0.015917085}
+        m_Extent: {x: 0.061151072, y: 0.16304184, z: 0.112246506}
+    - name: Sandale_Right_x
+      mesh: {fileID: 9194556287596214943, guid: bd86267b231babb4bb604a48c2327e4a, type: 3}
+      materials:
+      - {fileID: 2100000, guid: f38273f526590254a86af31f4cb6164e, type: 2}
+      rootBone: mixamorig:Root
+      bones:
+      - mixamorig:Root
+      - mixamorig:Hips
+      - mixamorig:Spine
+      - mixamorig:Spine1
+      - mixamorig:LeftBreast
+      - mixamorig:RightBreast
+      - mixamorig:Spine2
+      - mixamorig:LeftShoulder
+      - mixamorig:LeftArm
+      - mixamorig:LeftForeArm
+      - mixamorig:LeftHand
+      - mixamorig:LeftHandIndex1
+      - mixamorig:LeftHandIndex2
+      - mixamorig:LeftHandIndex3
+      - mixamorig:LeftHandMiddle1
+      - mixamorig:LeftHandMiddle2
+      - mixamorig:LeftHandMiddle3
+      - mixamorig:LeftHandPinky1
+      - mixamorig:LeftHandPinky2
+      - mixamorig:LeftHandPinky3
+      - mixamorig:LeftHandRing1
+      - mixamorig:LeftHandRing2
+      - mixamorig:LeftHandRing3
+      - mixamorig:LeftHandThumb1
+      - mixamorig:LeftHandThumb2
+      - mixamorig:LeftHandThumb3
+      - mixamorig:RightShoulder
+      - mixamorig:RightArm
+      - mixamorig:RightForeArm
+      - mixamorig:RightHand
+      - mixamorig:RightHandIndex1
+      - mixamorig:RightHandIndex2
+      - mixamorig:RightHandIndex3
+      - mixamorig:RightHandMiddle1
+      - mixamorig:RightHandMiddle2
+      - mixamorig:RightHandMiddle3
+      - mixamorig:RightHandPinky1
+      - mixamorig:RightHandPinky2
+      - mixamorig:RightHandPinky3
+      - mixamorig:RightHandRing1
+      - mixamorig:RightHandRing2
+      - mixamorig:RightHandRing3
+      - mixamorig:RightHandThumb1
+      - mixamorig:RightHandThumb2
+      - mixamorig:RightHandThumb3
+      - mixamorig:Neck
+      - mixamorig:Head
+      - mixamorig:Jaw
+      - mixamorig:LeftEye
+      - mixamorig:RightEye
+      - mixamorig:LeftOrbicularisTop
+      - mixamorig:RightOrbicularisTop
+      - mixamorig:LeftOrbicularisBottom
+      - mixamorig:RightOrbicularisBottom
+      - mixamorig:LeftUpLeg
+      - mixamorig:LeftButtock
+      - mixamorig:LeftLeg
+      - mixamorig:LeftFoot
+      - mixamorig:LeftToeBase
+      - mixamorig:RightUpLeg
+      - mixamorig:RightButtock
+      - mixamorig:RightLeg
+      - mixamorig:RightFoot
+      - mixamorig:RightToeBase
+      localBounds:
+        m_Center: {x: 0.19479196, y: -0.08738087, z: 0.015917085}
+        m_Extent: {x: 0.061151072, y: 0.16304184, z: 0.112246506}
+    - name: Sarouel_Left_x
+      mesh: {fileID: 6296710373603183828, guid: bd86267b231babb4bb604a48c2327e4a, type: 3}
+      materials:
+      - {fileID: 2100000, guid: 812c1274770d46f46a250d4e2ba6ef1c, type: 2}
+      rootBone: mixamorig:Root
+      bones:
+      - mixamorig:Root
+      - mixamorig:Hips
+      - mixamorig:Spine
+      - mixamorig:Spine1
+      - mixamorig:LeftBreast
+      - mixamorig:RightBreast
+      - mixamorig:Spine2
+      - mixamorig:LeftShoulder
+      - mixamorig:LeftArm
+      - mixamorig:LeftForeArm
+      - mixamorig:LeftHand
+      - mixamorig:LeftHandIndex1
+      - mixamorig:LeftHandIndex2
+      - mixamorig:LeftHandIndex3
+      - mixamorig:LeftHandMiddle1
+      - mixamorig:LeftHandMiddle2
+      - mixamorig:LeftHandMiddle3
+      - mixamorig:LeftHandPinky1
+      - mixamorig:LeftHandPinky2
+      - mixamorig:LeftHandPinky3
+      - mixamorig:LeftHandRing1
+      - mixamorig:LeftHandRing2
+      - mixamorig:LeftHandRing3
+      - mixamorig:LeftHandThumb1
+      - mixamorig:LeftHandThumb2
+      - mixamorig:LeftHandThumb3
+      - mixamorig:RightShoulder
+      - mixamorig:RightArm
+      - mixamorig:RightForeArm
+      - mixamorig:RightHand
+      - mixamorig:RightHandIndex1
+      - mixamorig:RightHandIndex2
+      - mixamorig:RightHandIndex3
+      - mixamorig:RightHandMiddle1
+      - mixamorig:RightHandMiddle2
+      - mixamorig:RightHandMiddle3
+      - mixamorig:RightHandPinky1
+      - mixamorig:RightHandPinky2
+      - mixamorig:RightHandPinky3
+      - mixamorig:RightHandRing1
+      - mixamorig:RightHandRing2
+      - mixamorig:RightHandRing3
+      - mixamorig:RightHandThumb1
+      - mixamorig:RightHandThumb2
+      - mixamorig:RightHandThumb3
+      - mixamorig:Neck
+      - mixamorig:Head
+      - mixamorig:Jaw
+      - mixamorig:LeftEye
+      - mixamorig:RightEye
+      - mixamorig:LeftOrbicularisTop
+      - mixamorig:RightOrbicularisTop
+      - mixamorig:LeftOrbicularisBottom
+      - mixamorig:RightOrbicularisBottom
+      - mixamorig:LeftUpLeg
+      - mixamorig:LeftButtock
+      - mixamorig:LeftLeg
+      - mixamorig:LeftFoot
+      - mixamorig:LeftToeBase
+      - mixamorig:RightUpLeg
+      - mixamorig:RightButtock
+      - mixamorig:RightLeg
+      - mixamorig:RightFoot
+      - mixamorig:RightToeBase
+      localBounds:
+        m_Center: {x: -0.14044613, y: -0.03303685, z: 0.4596234}
+        m_Extent: {x: 0.17766944, y: 0.18956593, z: 0.33259577}
+    - name: Sarouel_Right_x
+      mesh: {fileID: 3740292738508751490, guid: bd86267b231babb4bb604a48c2327e4a, type: 3}
+      materials:
+      - {fileID: 2100000, guid: 812c1274770d46f46a250d4e2ba6ef1c, type: 2}
+      rootBone: mixamorig:Root
+      bones:
+      - mixamorig:Root
+      - mixamorig:Hips
+      - mixamorig:Spine
+      - mixamorig:Spine1
+      - mixamorig:LeftBreast
+      - mixamorig:RightBreast
+      - mixamorig:Spine2
+      - mixamorig:LeftShoulder
+      - mixamorig:LeftArm
+      - mixamorig:LeftForeArm
+      - mixamorig:LeftHand
+      - mixamorig:LeftHandIndex1
+      - mixamorig:LeftHandIndex2
+      - mixamorig:LeftHandIndex3
+      - mixamorig:LeftHandMiddle1
+      - mixamorig:LeftHandMiddle2
+      - mixamorig:LeftHandMiddle3
+      - mixamorig:LeftHandPinky1
+      - mixamorig:LeftHandPinky2
+      - mixamorig:LeftHandPinky3
+      - mixamorig:LeftHandRing1
+      - mixamorig:LeftHandRing2
+      - mixamorig:LeftHandRing3
+      - mixamorig:LeftHandThumb1
+      - mixamorig:LeftHandThumb2
+      - mixamorig:LeftHandThumb3
+      - mixamorig:RightShoulder
+      - mixamorig:RightArm
+      - mixamorig:RightForeArm
+      - mixamorig:RightHand
+      - mixamorig:RightHandIndex1
+      - mixamorig:RightHandIndex2
+      - mixamorig:RightHandIndex3
+      - mixamorig:RightHandMiddle1
+      - mixamorig:RightHandMiddle2
+      - mixamorig:RightHandMiddle3
+      - mixamorig:RightHandPinky1
+      - mixamorig:RightHandPinky2
+      - mixamorig:RightHandPinky3
+      - mixamorig:RightHandRing1
+      - mixamorig:RightHandRing2
+      - mixamorig:RightHandRing3
+      - mixamorig:RightHandThumb1
+      - mixamorig:RightHandThumb2
+      - mixamorig:RightHandThumb3
+      - mixamorig:Neck
+      - mixamorig:Head
+      - mixamorig:Jaw
+      - mixamorig:LeftEye
+      - mixamorig:RightEye
+      - mixamorig:LeftOrbicularisTop
+      - mixamorig:RightOrbicularisTop
+      - mixamorig:LeftOrbicularisBottom
+      - mixamorig:RightOrbicularisBottom
+      - mixamorig:LeftUpLeg
+      - mixamorig:LeftButtock
+      - mixamorig:LeftLeg
+      - mixamorig:LeftFoot
+      - mixamorig:LeftToeBase
+      - mixamorig:RightUpLeg
+      - mixamorig:RightButtock
+      - mixamorig:RightLeg
+      - mixamorig:RightFoot
+      - mixamorig:RightToeBase
+      localBounds:
+        m_Center: {x: 0.14127555, y: -0.041501626, z: 0.4590046}
+        m_Extent: {x: 0.17445615, y: 0.17476022, z: 0.33122167}
+    - name: Voyageur_Sahara.body_x
+      mesh: {fileID: -4495151281501490461, guid: bd86267b231babb4bb604a48c2327e4a, type: 3}
+      materials:
+      - {fileID: 2100000, guid: fda908be0781a024eaba7db192379107, type: 2}
+      rootBone: mixamorig:Root
+      bones:
+      - mixamorig:Root
+      - mixamorig:Hips
+      - mixamorig:Spine
+      - mixamorig:Spine1
+      - mixamorig:LeftBreast
+      - mixamorig:RightBreast
+      - mixamorig:Spine2
+      - mixamorig:LeftShoulder
+      - mixamorig:LeftArm
+      - mixamorig:LeftForeArm
+      - mixamorig:LeftHand
+      - mixamorig:LeftHandIndex1
+      - mixamorig:LeftHandIndex2
+      - mixamorig:LeftHandIndex3
+      - mixamorig:LeftHandMiddle1
+      - mixamorig:LeftHandMiddle2
+      - mixamorig:LeftHandMiddle3
+      - mixamorig:LeftHandPinky1
+      - mixamorig:LeftHandPinky2
+      - mixamorig:LeftHandPinky3
+      - mixamorig:LeftHandRing1
+      - mixamorig:LeftHandRing2
+      - mixamorig:LeftHandRing3
+      - mixamorig:LeftHandThumb1
+      - mixamorig:LeftHandThumb2
+      - mixamorig:LeftHandThumb3
+      - mixamorig:RightShoulder
+      - mixamorig:RightArm
+      - mixamorig:RightForeArm
+      - mixamorig:RightHand
+      - mixamorig:RightHandIndex1
+      - mixamorig:RightHandIndex2
+      - mixamorig:RightHandIndex3
+      - mixamorig:RightHandMiddle1
+      - mixamorig:RightHandMiddle2
+      - mixamorig:RightHandMiddle3
+      - mixamorig:RightHandPinky1
+      - mixamorig:RightHandPinky2
+      - mixamorig:RightHandPinky3
+      - mixamorig:RightHandRing1
+      - mixamorig:RightHandRing2
+      - mixamorig:RightHandRing3
+      - mixamorig:RightHandThumb1
+      - mixamorig:RightHandThumb2
+      - mixamorig:RightHandThumb3
+      - mixamorig:Neck
+      - mixamorig:Head
+      - mixamorig:Jaw
+      - mixamorig:LeftEye
+      - mixamorig:RightEye
+      - mixamorig:LeftOrbicularisTop
+      - mixamorig:RightOrbicularisTop
+      - mixamorig:LeftOrbicularisBottom
+      - mixamorig:RightOrbicularisBottom
+      - mixamorig:LeftUpLeg
+      - mixamorig:LeftButtock
+      - mixamorig:LeftLeg
+      - mixamorig:LeftFoot
+      - mixamorig:LeftToeBase
+      - mixamorig:RightUpLeg
+      - mixamorig:RightButtock
+      - mixamorig:RightLeg
+      - mixamorig:RightFoot
+      - mixamorig:RightToeBase
+      localBounds:
+        m_Center: {x: 0, y: -0.12928048, z: 0.7617931}
+        m_Extent: {x: 0.5767097, y: 0.24916264, z: 0.96567076}
+  scenes:
+  - sceneNameContains: Medina
+    outfit: 1
+  - sceneNameContains: SidiBou
+    outfit: 0
+  - sceneNameContains: Sahara
+    outfit: 2
+  fallback: 0

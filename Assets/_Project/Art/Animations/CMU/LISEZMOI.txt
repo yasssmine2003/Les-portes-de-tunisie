@@ -1,0 +1,5 @@
+Animations issues de la base de capture de mouvement de l'université Carnegie Mellon (CMU Graphics Lab Motion Capture
+Database, mocap.cs.cmu.edu), conversion BVH « cgspeed » (Bruce Hahne, 2010). Usage libre pour tout projet.
+Clips découpés et convertis par Tools/CharacterPipeline/mocap_to_fbx.py (voir mocap_clips.json pour les sources).
+Remerciement demandé par CMU : « The data used in this project was obtained from mocap.cs.cmu.edu.
+The database was created with funding from NSF EIA-0196217. »

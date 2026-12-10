@@ -29,6 +29,51 @@ namespace PortesDeTunisie.EditorTools
             string fbx = $"{dir}/{name}.fbx";
             AssetDatabase.Refresh();
             if (!File.Exists(fbx)) return $"FBX introuvable : {fbx}";
+            var mats = BuildMaterials(dir, name, _ => true);
+
+            // ---- modèle : Humanoid, matériaux remappés
+            var mi = (ModelImporter)AssetImporter.GetAtPath(fbx);
+            mi.animationType = ModelImporterAnimationType.Human;
+            mi.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
+            mi.importAnimation = false;
+            mi.materialImportMode = ModelImporterMaterialImportMode.ImportViaMaterialDescription;
+            mi.materialLocation = ModelImporterMaterialLocation.InPrefab;
+            foreach (var kv in mats) mi.AddRemap(new AssetImporter.SourceAssetIdentifier(typeof(Material), kv.Key), kv.Value);
+            mi.importBlendShapes = false;
+            mi.optimizeGameObjects = false;
+            mi.SaveAndReimport();
+
+            var avatar = AssetDatabase.LoadAllAssetsAtPath(fbx).OfType<Avatar>().FirstOrDefault();
+            log.AppendLine($"Avatar : {(avatar == null ? "AUCUN" : $"humanoïde={avatar.isHuman}, valide={avatar.isValid}")}");
+            if (avatar != null && avatar.isHuman)
+            {
+                var map = mi.humanDescription.human;
+                log.AppendLine($"Os humanoïdes reconnus : {map.Length} ({string.Join(", ", map.Take(8).Select(h => h.humanName + "=" + h.boneName))}…)");
+            }
+
+            // ---- préfab visuel
+            var model = AssetDatabase.LoadAssetAtPath<GameObject>(fbx);
+            var inst = (GameObject)PrefabUtility.InstantiatePrefab(model);
+            inst.name = $"P_{name}_Realiste";
+            foreach (var smr in inst.GetComponentsInChildren<SkinnedMeshRenderer>())
+            {
+                smr.updateWhenOffscreen = false;
+                smr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.On;
+                smr.skinnedMotionVectors = true;
+                foreach (var m in smr.sharedMaterials) if (m == null) log.AppendLine($"Matériau manquant sur {smr.name}");
+            }
+            string prefabPath = $"{PrefabDir}/P_{name}_Realiste.prefab";
+            PrefabUtility.SaveAsPrefabAsset(inst, prefabPath);
+            Object.DestroyImmediate(inst);
+            int tris = model.GetComponentsInChildren<SkinnedMeshRenderer>().Sum(r => r.sharedMesh ? r.sharedMesh.triangles.Length / 3 : 0);
+            log.AppendLine($"Préfab : {prefabPath} — {model.GetComponentsInChildren<SkinnedMeshRenderer>().Length} maillages, {tris} triangles, {mats.Count} matériaux");
+            return log.ToString();
+        }
+
+        /// <summary>Textures (normales, metallic-smoothness) et matériaux URP Lit d'après &lt;nom&gt;_materials.json.
+        /// <paramref name="include"/> choisit les entrées du manifeste à créer (par nom de matériau Blender).</summary>
+        public static Dictionary<string, Material> BuildMaterials(string dir, string name, System.Func<string, bool> include)
+        {
 
             // ---- textures
             foreach (var path in Directory.GetFiles($"{dir}/{name}_textures", "*.png").Select(p => p.Replace('\\', '/')))
@@ -56,6 +101,7 @@ namespace PortesDeTunisie.EditorTools
             if (!AssetDatabase.IsValidFolder(matDir)) AssetDatabase.CreateFolder(dir, "Materials");
             foreach (var e in entries)
             {
+                if (!include(e.name)) continue;
                 string mpath = $"{matDir}/{e.name.Replace('.', '_')}.mat";
                 var m = AssetDatabase.LoadAssetAtPath<Material>(mpath);
                 if (m == null) { m = new Material(lit); AssetDatabase.CreateAsset(m, mpath); }
@@ -99,44 +145,7 @@ namespace PortesDeTunisie.EditorTools
                 mats[e.name] = m;
             }
             AssetDatabase.SaveAssets();
-
-            // ---- modèle : Humanoid, matériaux remappés
-            var mi = (ModelImporter)AssetImporter.GetAtPath(fbx);
-            mi.animationType = ModelImporterAnimationType.Human;
-            mi.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
-            mi.importAnimation = false;
-            mi.materialImportMode = ModelImporterMaterialImportMode.ImportViaMaterialDescription;
-            mi.materialLocation = ModelImporterMaterialLocation.InPrefab;
-            foreach (var kv in mats) mi.AddRemap(new AssetImporter.SourceAssetIdentifier(typeof(Material), kv.Key), kv.Value);
-            mi.importBlendShapes = false;
-            mi.optimizeGameObjects = false;
-            mi.SaveAndReimport();
-
-            var avatar = AssetDatabase.LoadAllAssetsAtPath(fbx).OfType<Avatar>().FirstOrDefault();
-            log.AppendLine($"Avatar : {(avatar == null ? "AUCUN" : $"humanoïde={avatar.isHuman}, valide={avatar.isValid}")}");
-            if (avatar != null && avatar.isHuman)
-            {
-                var map = mi.humanDescription.human;
-                log.AppendLine($"Os humanoïdes reconnus : {map.Length} ({string.Join(", ", map.Take(8).Select(h => h.humanName + "=" + h.boneName))}…)");
-            }
-
-            // ---- préfab visuel
-            var model = AssetDatabase.LoadAssetAtPath<GameObject>(fbx);
-            var inst = (GameObject)PrefabUtility.InstantiatePrefab(model);
-            inst.name = $"P_{name}_Realiste";
-            foreach (var smr in inst.GetComponentsInChildren<SkinnedMeshRenderer>())
-            {
-                smr.updateWhenOffscreen = false;
-                smr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.On;
-                smr.skinnedMotionVectors = true;
-                foreach (var m in smr.sharedMaterials) if (m == null) log.AppendLine($"Matériau manquant sur {smr.name}");
-            }
-            string prefabPath = $"{PrefabDir}/P_{name}_Realiste.prefab";
-            PrefabUtility.SaveAsPrefabAsset(inst, prefabPath);
-            Object.DestroyImmediate(inst);
-            int tris = model.GetComponentsInChildren<SkinnedMeshRenderer>().Sum(r => r.sharedMesh ? r.sharedMesh.triangles.Length / 3 : 0);
-            log.AppendLine($"Préfab : {prefabPath} — {model.GetComponentsInChildren<SkinnedMeshRenderer>().Length} maillages, {tris} triangles, {mats.Count} matériaux");
-            return log.ToString();
+            return mats;
         }
 
         static List<Entry> ReadManifest(string path)
