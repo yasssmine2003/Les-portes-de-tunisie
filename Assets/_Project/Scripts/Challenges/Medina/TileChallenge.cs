@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 namespace PortesDeTunisie
@@ -10,7 +11,8 @@ namespace PortesDeTunisie
     /// Un panneau de 4 × 4 carreaux peints : quatre rosaces, chacune formée de quatre carreaux identiques tournés d'un quart
     /// de tour. Les carreaux sont désorientés et trois manquent ; sur le plateau, trois bons carreaux et un intrus aux couleurs
     /// presque identiques. Règle de symétrie : chaque carreau tourne son cœur vers le centre de sa rosace.
-    /// Calme : pas de chronomètre affiché, pas d'échec brutal ; le panneau se vérifie de lui-même quand il est juste.
+    /// Calme : pas de chronomètre affiché, pas d'échec brutal. Le joueur soumet son panneau avec « Valider » (bouton, [Entrée],
+    /// ou le curseur posé sur le bouton) : réponse dans le panneau même, sans le fermer ; une erreur se réessaie librement.
     /// Clavier / manette : flèches pour se déplacer, [E] tourner un carreau, prendre / poser un carreau du plateau. Souris : clic.
     /// </summary>
     public class TileChallenge : ChallengeRunner
@@ -26,13 +28,20 @@ namespace PortesDeTunisie
         readonly int[] _tile = new int[N * N], _rot = new int[N * N];
         readonly bool[] _fixedTile = new bool[N * N]; // carreau d'origine (ne quitte pas sa case)
         readonly List<int> _tray = new();             // contenu du plateau (ids)
-        int _cursor, _held = -1;                      // curseur : 0..15 grille, 16.. plateau ; carreau tenu (index plateau)
+        int _cursor, _held = -1;                      // curseur : 0..15 grille, 16..19 plateau, 20 bouton « Valider » ; carreau tenu (index plateau)
         float _lastNav;
         bool _busy, _showErrors;
+        const int ValidateIndex = N * N + 4;
 
         RectTransform _root, _grid, _trayRect;
         readonly Image[] _cells = new Image[N * N], _frames = new Image[N * N];
         readonly List<(Image img, Image frame)> _traySlots = new();
+        Button _validate; Image _validateBg; Text _feedback; Image _indicator;
+
+        static readonly Color SuccessGreen = new Color(0.22f, 0.48f, 0.2f), ErrorRed = new Color(0.62f, 0.2f, 0.1f);
+        const string SuccessText = "Bravo ! Vous avez retrouvé le carreau manquant.";
+        const string ErrorText = "Ce n'est pas le bon carreau. Observez attentivement les motifs et réessayez.";
+        const string EmptyText = "Posez d'abord les carreaux de l'atelier dans les cases vides.";
 
         /// <summary>Rotation juste d'une case : le coin « cœur » du carreau (en bas à gauche à 0°) vise le centre de la rosace.</summary>
         static int TargetRot(int i)
@@ -115,7 +124,29 @@ namespace PortesDeTunisie
                 UIFactory.Stretch(img.rectTransform, 6);
                 _traySlots.Add((img, fr));
             }
-            var keys = UIFactory.Label(_root, "Keys", "Flèches : se déplacer   ·   [E] tourner un carreau, prendre ou poser un carreau de l'atelier   ·   ou cliquez", 19, UIFactory.InkSoft, TextAnchor.MiddleCenter, false, FontStyle.Bold);
+            // « Valider » et la réponse, sous le plateau (colonne de droite, centrée sur le plateau)
+            const float colX = -210f;
+            var vr = UIFactory.Place(UIFactory.Rect("Validate", _root), new Vector2(1, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(colX, -108), new Vector2(230, 58));
+            var vEdge = UIFactory.Image(vr, "Edge", null, UIFactory.Gold);
+            UIFactory.Stretch(vEdge.rectTransform);
+            _validateBg = UIFactory.Image(vr, "Bg", null, UIFactory.Accent);
+            UIFactory.Stretch(_validateBg.rectTransform, 3);
+            var vLabel = UIFactory.Label(vr, "Label", "Valider", 28, new Color(0.96f, 0.9f, 0.76f), TextAnchor.MiddleCenter, false, FontStyle.Bold);
+            UIFactory.Stretch(vLabel.rectTransform);
+            _validate = vr.gameObject.AddComponent<Button>();
+            _validate.targetGraphic = _validateBg; _validate.transition = Selectable.Transition.None;
+            var vnav = _validate.navigation; vnav.mode = UnityEngine.UI.Navigation.Mode.None; _validate.navigation = vnav;
+            _validate.onClick.AddListener(() => { _cursor = ValidateIndex; Submit(); });
+
+            _indicator = UIFactory.Image(_root, "Indicator", null, SuccessGreen);
+            UIFactory.Place(_indicator.rectTransform, new Vector2(1, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(colX, -152), new Vector2(14, 14));
+            _indicator.rectTransform.localRotation = Quaternion.Euler(0, 0, 45); // petit losange, comme un clou de porte
+            _indicator.enabled = false;
+            _feedback = UIFactory.Label(_root, "Feedback", "", 21, UIFactory.InkSoft, TextAnchor.UpperCenter, false, FontStyle.Bold);
+            UIFactory.Place(_feedback.rectTransform, new Vector2(1, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(colX, -212), new Vector2(300, 100));
+            _feedback.horizontalOverflow = HorizontalWrapMode.Wrap;
+
+            var keys = UIFactory.Label(_root, "Keys", "Flèches : se déplacer   ·   [E] tourner, prendre ou poser un carreau   ·   [Entrée] valider   ·   ou cliquez", 19, UIFactory.InkSoft, TextAnchor.MiddleCenter, false, FontStyle.Bold);
             UIFactory.Place(keys.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 14), new Vector2(1040, 26));
         }
 
@@ -147,6 +178,44 @@ namespace PortesDeTunisie
                 _traySlots[k].frame.color = _held == k ? new Color(0.86f, 0.64f, 0.26f, 1f)
                                         : _cursor == N * N + k ? new Color(0.62f, 0.2f, 0.1f, 0.85f) : new Color(0.35f, 0.22f, 0.12f, 0.3f);
             }
+            if (_validateBg != null)
+                _validateBg.color = _busy ? new Color(0.45f, 0.36f, 0.28f)
+                                  : _cursor == ValidateIndex ? Color.Lerp(UIFactory.Accent, Color.white, 0.2f) : UIFactory.Accent;
+        }
+
+        /// <summary>Réponse dans le panneau : vert (réussi), rouge (à revoir), neutre (rien à vérifier encore) ; vide = rien.</summary>
+        void ShowFeedback(string text, Color? state)
+        {
+            if (_feedback == null) return;
+            _feedback.text = text;
+            _feedback.color = state ?? UIFactory.InkSoft;
+            _indicator.enabled = state.HasValue && !string.IsNullOrEmpty(text);
+            if (state.HasValue) _indicator.color = state.Value;
+        }
+
+        /// <summary>« Valider » : compare le panneau à la solution (bons carreaux, cœurs tournés vers le centre des rosaces).</summary>
+        void Submit()
+        {
+            if (_busy || !IsRunning) return; // déjà réussi : plus de nouvelle soumission
+            if (!AllFilled())
+            {
+                ShowFeedback(EmptyText, null);
+                UIAudio.Play(UIAudio.Cue.Select, 0.8f);
+                return;
+            }
+            if (Solved())
+            {
+                ShowFeedback(SuccessText, SuccessGreen);
+                UIAudio.Play(UIAudio.Cue.Success);
+                if (_validate != null) _validate.interactable = false;
+                StartCoroutine(Complete());
+                return;
+            }
+            // à revoir : on marque doucement les carreaux qui ne regardent pas leur rosace (ou l'intrus), on peut réessayer
+            _showErrors = true;
+            Refresh();
+            ShowFeedback(ErrorText, ErrorRed);
+            ReportFailure();
         }
 
         bool Correct(int i) => _tile[i] == 0 && _rot[i] == TargetRot(i);
@@ -161,6 +230,7 @@ namespace PortesDeTunisie
         void Press()
         {
             if (_busy) return;
+            if (_cursor == ValidateIndex) { Submit(); return; }
             if (_cursor >= N * N)
             {
                 int k = _cursor - N * N;
@@ -188,24 +258,13 @@ namespace PortesDeTunisie
                 UIAudio.Play(UIAudio.Cue.Tick, 1f + (i % 4) * 0.05f);
                 StartCoroutine(Spin(_cells[i].rectTransform));
             }
+            // le panneau a changé : l'ancienne réponse ne vaut plus ; la vérification attend « Valider »
             _showErrors = false;
+            ShowFeedback("", null);
             Refresh();
-            if (Solved()) StartCoroutine(Complete());
-            else if (AllFilled() && !_warnedFull) { _warnedFull = true; CheckFull(); }
         }
 
-        bool _warnedFull;
         bool AllFilled() { for (int i = 0; i < N * N; i++) if (_tile[i] < 0) return false; return true; }
-
-        /// <summary>Panneau complet mais pas juste : on montre doucement les carreaux qui ne regardent pas leur rosace.</summary>
-        void CheckFull()
-        {
-            _showErrors = true;
-            Refresh();
-            DialogueView.Instance?.Say(hostName, "Presque… Regarde les carreaux marqués : chacun doit tourner son cœur vers le centre de sa rosace.", 4.5f);
-            ReportFailure();
-            _warnedFull = false;
-        }
 
         IEnumerator Spin(RectTransform r)
         {
@@ -257,8 +316,8 @@ namespace PortesDeTunisie
                 for (int k = 0; k < _tray.Count; k++) if (_tray[k] == 1) _traySlots[k].img.color = new Color(1, 1, 1, 0.35f);
                 for (int i = 0; i < N * N; i++) if (_tile[i] == 1) { /* l'intrus posé est repéré */ _frames[i].color = new Color(0.62f, 0.2f, 0.1f, 0.4f); }
             }
-            Refresh();
-            if (Solved()) StartCoroutine(Complete());
+            ShowFeedback("", null);
+            Refresh(); // l'indice remet les carreaux en ordre, mais c'est au joueur de valider
         }
 
         // ------------------------------------------------------------------ boucle
@@ -278,14 +337,20 @@ namespace PortesDeTunisie
                 UIAudio.Play(UIAudio.Cue.Select);
                 Refresh();
             }
-            if (!dialogue && input.InteractPressed) Press();
+            // [Entrée] partage l'action « Interagir » avec [E] : ici elle valide (et ne tourne pas de carreau)
+            var kb = Keyboard.current;
+            bool enter = kb != null && (kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame);
+            if (!dialogue && enter) Submit();
+            else if (!dialogue && input.InteractPressed) Press();
         }
 
-        /// <summary>Grille 4 × 4 puis, à droite, le plateau en 2 × 2 (colonnes 4 et 5, lignes 0 et 1).</summary>
+        /// <summary>Grille 4 × 4 puis, à droite, le plateau en 2 × 2 (colonnes 4 et 5, lignes 0 et 1), et sous le plateau le bouton « Valider ».</summary>
         void MoveCursor(int dx, int dy)
         {
             int col, row;
             if (_cursor < 0) _cursor = 0;
+            if (_cursor == ValidateIndex) { if (dy < 0 || dx < 0) _cursor = N * N + 2; return; }
+            if (_cursor >= N * N && (_cursor - N * N) / 2 == 1 && dy > 0) { _cursor = ValidateIndex; return; }
             if (_cursor < N * N) { col = _cursor % N; row = _cursor / N; }
             else { int k = _cursor - N * N; col = N + k % 2; row = k / 2; }
             col = Mathf.Clamp(col + dx, 0, N + 1);
@@ -301,7 +366,7 @@ namespace PortesDeTunisie
             for (int i = 0; i < N * N; i++) { _tile[i] = 0; _rot[i] = TargetRot(i); }
             for (int k = 0; k < _tray.Count; k++) _tray[k] = _tray[k] == 1 ? 1 : -1;
             Refresh();
-            StartCoroutine(Complete());
+            Submit(); // comme le joueur : « Valider »
         }
         internal void TestRotate(int cell) { _cursor = cell; _held = -1; Press(); }
         internal void TestFillWithIntruder()

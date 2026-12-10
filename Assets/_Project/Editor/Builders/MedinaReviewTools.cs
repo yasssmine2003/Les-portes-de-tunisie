@@ -91,6 +91,7 @@ namespace PortesDeTunisie.EditorTools
                     else if (part == "tenuescapture") log.AppendLine(TravellerOutfitImporter.Capture());
                     else if (part == "animdiag") log.AppendLine(LocomotionDiagnostics.Run());
                     else if (part.StartsWith("tpose ")) log.AppendLine(AvatarTPose.Enforce(part.Substring(6).Trim(), fromFile: true));
+                    else if (part == "medinaaudio") log.AppendLine(MedinaAudioInstaller.InstallInMedinaScene());
                     else if (part == "babcapture") log.AppendLine(BabElBharInstaller.CaptureQC());
                     else if (part == "clecapture") log.AppendLine(BabElBharInstaller.CaptureKey());
                     else log.AppendLine($"Unknown command '{part}'");

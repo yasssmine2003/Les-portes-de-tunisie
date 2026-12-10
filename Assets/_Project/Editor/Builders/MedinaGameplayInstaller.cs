@@ -102,6 +102,8 @@ namespace PortesDeTunisie.EditorTools
             MapInstaller.Install(root.transform, rt, systems);
             // Jalon « Médina → Sidi Bou Saïd » : Bab el Bhar, la porte de voyage au bout de la ruelle de l'est
             BabElBharInstaller.Install(root.transform, rt, gcams, systems);
+            // musique (malouf) et ambiances sonores de la médina
+            Debug.Log(MedinaAudioInstaller.Install(root.transform, rt));
             // autonomous exploration (F6): its route references the discoveries created above
             Debug.Log(AutonomousExplorationInstaller.Install(scene));
             EditorSceneManager.MarkSceneDirty(scene);

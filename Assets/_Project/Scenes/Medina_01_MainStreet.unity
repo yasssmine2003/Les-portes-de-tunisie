@@ -1463,7 +1463,7 @@ MonoBehaviour:
     m_Value: 1
   OutputChannel: 1
   StandbyUpdate: 2
-  m_StreamingVersion: 0
+  m_StreamingVersion: 20241001
   m_LegacyPriority: 0
   Target:
     TrackingTarget: {fileID: 0}
@@ -9987,7 +9987,7 @@ MonoBehaviour:
     m_Value: 0
   OutputChannel: 1
   StandbyUpdate: 2
-  m_StreamingVersion: 0
+  m_StreamingVersion: 20241001
   m_LegacyPriority: 0
   Target:
     TrackingTarget: {fileID: 0}
@@ -14645,7 +14645,7 @@ MonoBehaviour:
     m_Value: 1
   OutputChannel: 1
   StandbyUpdate: 2
-  m_StreamingVersion: 0
+  m_StreamingVersion: 20241001
   m_LegacyPriority: 0
   Target:
     TrackingTarget: {fileID: 0}
@@ -18095,7 +18095,7 @@ MonoBehaviour:
     m_Value: 0
   OutputChannel: 1
   StandbyUpdate: 2
-  m_StreamingVersion: 0
+  m_StreamingVersion: 20241001
   m_LegacyPriority: 0
   Target:
     TrackingTarget: {fileID: 0}
@@ -22272,7 +22272,7 @@ MonoBehaviour:
     m_Value: 0
   OutputChannel: 1
   StandbyUpdate: 2
-  m_StreamingVersion: 0
+  m_StreamingVersion: 20241001
   m_LegacyPriority: 0
   Target:
     TrackingTarget: {fileID: 0}
@@ -36378,6 +36378,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PortesDeTunisie.ChallengeManager
   regionName: "M\xE9dina"
+  gaugeLabel: "M\xC9MOIRE DE LA M\xC9DINA"
   challenges:
   - {fileID: 11400000, guid: 7e41fdf3b7f0d1b4caeb4439b4ab3221, type: 2}
   - {fileID: 11400000, guid: 9f13c3259c10e51468059e10a7c5ff03, type: 2}
@@ -41078,7 +41079,7 @@ MonoBehaviour:
     m_Value: 1
   OutputChannel: 1
   StandbyUpdate: 2
-  m_StreamingVersion: 0
+  m_StreamingVersion: 20241001
   m_LegacyPriority: 0
   Target:
     TrackingTarget: {fileID: 0}
@@ -48351,7 +48352,7 @@ MonoBehaviour:
     m_Value: 1
   OutputChannel: 1
   StandbyUpdate: 2
-  m_StreamingVersion: 0
+  m_StreamingVersion: 20241001
   m_LegacyPriority: 0
   Target:
     TrackingTarget: {fileID: 0}
@@ -54747,7 +54748,7 @@ MonoBehaviour:
     m_Value: 0
   OutputChannel: 1
   StandbyUpdate: 2
-  m_StreamingVersion: 0
+  m_StreamingVersion: 20241001
   m_LegacyPriority: 0
   Target:
     TrackingTarget: {fileID: 0}
@@ -55173,7 +55174,7 @@ MonoBehaviour:
     m_FontStyle: 1
     m_BestFit: 0
     m_MinSize: 10
-    m_MaxSize: 40
+    m_MaxSize: 50
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -61080,6 +61081,7 @@ MonoBehaviour:
   lockedLine: "Marhba ! Tu cherches du travail ? Va d'abord saluer le Bey, au d\xE9but de la grande rue : c'est lui qui t'envoie, non ?"
   replayLine: Tu reviens ? Yaatik saha ! Allez, montre-moi encore une fois.
   abortLine: "Pas de souci. Le panneau t'attendra : il a d\xE9j\xE0 attendu deux si\xE8cles."
+  replayable: 1
 --- !u!114 &539758395
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -61096,6 +61098,10 @@ MonoBehaviour:
   closeUp: {fileID: 1412831579}
   hintTargets: {fileID: 689524387}
   burstPoint: {fileID: 672966961}
+  hintSpeaker: 
+  helpOfferLine: "Le chat de la m\xE9dina vous observe en clignant des yeux. Il a peut-\xEAtre une id\xE9e\u2026 [H]"
+  noMoreHintLine: "Le chat b\xE2ille. Il n'a rien de plus \xE0 vous montrer ici."
+  hudHintOffer: "Le chat a une id\xE9e   \xB7   appuyez sur [H]"
   tileSprite: {fileID: 21300000, guid: 2ba7b70f57aa0c748b071442df270f98, type: 3}
   intruderSprite: {fileID: 21300000, guid: 0bc338aa6984fa341be29a40d47a87b6, type: 3}
   hostName: Am Ali
@@ -62101,7 +62107,7 @@ MonoBehaviour:
     m_Value: 1
   OutputChannel: 1
   StandbyUpdate: 2
-  m_StreamingVersion: 0
+  m_StreamingVersion: 20241001
   m_LegacyPriority: 0
   Target:
     TrackingTarget: {fileID: 0}
@@ -68612,7 +68618,7 @@ MonoBehaviour:
     m_Value: 0
   OutputChannel: 1
   StandbyUpdate: 2
-  m_StreamingVersion: 0
+  m_StreamingVersion: 20241001
   m_LegacyPriority: 0
   Target:
     TrackingTarget: {fileID: 0}
@@ -81166,7 +81172,7 @@ MonoBehaviour:
     m_Value: 1
   OutputChannel: 1
   StandbyUpdate: 2
-  m_StreamingVersion: 0
+  m_StreamingVersion: 20241001
   m_LegacyPriority: 0
   Target:
     TrackingTarget: {fileID: 0}
@@ -92133,6 +92139,56 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 853844972}
   m_Mesh: {fileID: 4300000, guid: 8d2879a0862327d4caa57a2ed2e195f5, type: 2}
+--- !u!1 &853958558
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 853958559}
+  - component: {fileID: 853958560}
+  m_Layer: 0
+  m_Name: MedinaAudio
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &853958559
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 853958558}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1923527346}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &853958560
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 853958558}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 230e9ba966e63fe44888ed3771f943cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PortesDeTunisie.MedinaAudioManager
+  music: {fileID: 0}
+  musicVolume: 0.42
+  loopCrossfade: 3
+  musicDelay: 0.6
+  fadeInDuration: 4
+  fadeOutDuration: 0.8
 --- !u!1001 &854092468
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -96551,7 +96607,7 @@ MonoBehaviour:
     m_Value: 0
   OutputChannel: 1
   StandbyUpdate: 2
-  m_StreamingVersion: 0
+  m_StreamingVersion: 20241001
   m_LegacyPriority: 0
   Target:
     TrackingTarget: {fileID: 0}
@@ -97630,7 +97686,7 @@ MonoBehaviour:
     m_Value: 1
   OutputChannel: 1
   StandbyUpdate: 2
-  m_StreamingVersion: 0
+  m_StreamingVersion: 20241001
   m_LegacyPriority: 0
   Target:
     TrackingTarget: {fileID: 0}
@@ -98082,7 +98138,7 @@ MonoBehaviour:
     m_Value: 0
   OutputChannel: 1
   StandbyUpdate: 2
-  m_StreamingVersion: 0
+  m_StreamingVersion: 20241001
   m_LegacyPriority: 0
   Target:
     TrackingTarget: {fileID: 0}
@@ -103423,7 +103479,7 @@ MonoBehaviour:
     m_Value: 0
   OutputChannel: 1
   StandbyUpdate: 2
-  m_StreamingVersion: 0
+  m_StreamingVersion: 20241001
   m_LegacyPriority: 0
   Target:
     TrackingTarget: {fileID: 0}
@@ -114506,6 +114562,7 @@ MonoBehaviour:
   lockedLine: "Marhba bik ! Tu cherches du travail ? Va d'abord saluer le Bey, \xE0 l'entr\xE9e de la rue : c'est lui qui t'envoie, non ?"
   replayLine: Tu reviens ? Yaatik saha ! Allez, montre-moi encore une fois.
   abortLine: Pas de souci, reviens quand tu veux. La laine ne s'envole pas.
+  replayable: 1
 --- !u!114 &1047724137
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -114522,6 +114579,10 @@ MonoBehaviour:
   closeUp: {fileID: 184119390}
   hintTargets: {fileID: 1904990312}
   burstPoint: {fileID: 1352582499}
+  hintSpeaker: 
+  helpOfferLine: "Le chat de la m\xE9dina vous observe en clignant des yeux. Il a peut-\xEAtre une id\xE9e\u2026 [H]"
+  noMoreHintLine: "Le chat b\xE2ille. Il n'a rien de plus \xE0 vous montrer ici."
+  hudHintOffer: "Le chat a une id\xE9e   \xB7   appuyez sur [H]"
   steps:
   - name: Tricot
     place: "\xE0 l'Ariana"
@@ -117129,7 +117190,7 @@ MonoBehaviour:
     m_Value: 0
   OutputChannel: 1
   StandbyUpdate: 2
-  m_StreamingVersion: 0
+  m_StreamingVersion: 20241001
   m_LegacyPriority: 0
   Target:
     TrackingTarget: {fileID: 0}
@@ -135552,7 +135613,7 @@ MonoBehaviour:
     m_Value: 1
   OutputChannel: 1
   StandbyUpdate: 2
-  m_StreamingVersion: 0
+  m_StreamingVersion: 20241001
   m_LegacyPriority: 0
   Target:
     TrackingTarget: {fileID: 0}
@@ -138044,6 +138105,7 @@ MonoBehaviour:
   lockedLine: "Le Bey m'a dit d'attendre que tu aies aid\xE9 les artisans du souk : Am H\xE9di, Si Tahar et Am Ali. Reviens quand ce sera fait !"
   replayLine: "Encore une course ? Yalla, et cette fois, essaie de me suivre de plus pr\xE8s !"
   abortLine: "Tu abandonnes ? Bon\u2026 Le pli attendra. Reviens me voir quand tu seras pr\xEAt."
+  replayable: 1
 --- !u!114 &1270762054
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -138060,6 +138122,10 @@ MonoBehaviour:
   closeUp: {fileID: 902534641}
   hintTargets: {fileID: 1600633489}
   burstPoint: {fileID: 872327157}
+  hintSpeaker: 
+  helpOfferLine: "Le chat de la m\xE9dina vous observe en clignant des yeux. Il a peut-\xEAtre une id\xE9e\u2026 [H]"
+  noMoreHintLine: "Le chat b\xE2ille. Il n'a rien de plus \xE0 vous montrer ici."
+  hudHintOffer: "Le chat a une id\xE9e   \xB7   appuyez sur [H]"
   messenger: {fileID: 3164555839104655322}
   home: {fileID: 2121084856}
   messengerAnimator: {fileID: 2852479798724456933}
@@ -143593,7 +143659,7 @@ MonoBehaviour:
     m_Value: 0
   OutputChannel: 1
   StandbyUpdate: 2
-  m_StreamingVersion: 0
+  m_StreamingVersion: 20241001
   m_LegacyPriority: 0
   Target:
     TrackingTarget: {fileID: 0}
@@ -145084,6 +145150,7 @@ MonoBehaviour:
   lockedLine: "Marhba bik ! Tu cherches du travail ? Va d'abord saluer le Bey, \xE0 l'entr\xE9e de la rue : c'est lui qui t'envoie, non ?"
   replayLine: Tu reviens ? Yaatik saha ! Allez, montre-moi encore une fois.
   abortLine: Pas de souci, reviens quand tu veux. La laine ne s'envole pas.
+  replayable: 1
 --- !u!114 &1337935351
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -145100,6 +145167,10 @@ MonoBehaviour:
   closeUp: {fileID: 1736483649}
   hintTargets: {fileID: 1522319747}
   burstPoint: {fileID: 371297411}
+  hintSpeaker: 
+  helpOfferLine: "Le chat de la m\xE9dina vous observe en clignant des yeux. Il a peut-\xEAtre une id\xE9e\u2026 [H]"
+  noMoreHintLine: "Le chat b\xE2ille. Il n'a rien de plus \xE0 vous montrer ici."
+  hudHintOffer: "Le chat a une id\xE9e   \xB7   appuyez sur [H]"
   essences:
   - name: Jasmin
     color: {r: 0.95686275, g: 0.9372549, b: 0.8235294, a: 1}
@@ -148473,7 +148544,7 @@ MonoBehaviour:
     m_FontStyle: 1
     m_BestFit: 0
     m_MinSize: 10
-    m_MaxSize: 40
+    m_MaxSize: 50
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -152683,7 +152754,7 @@ MonoBehaviour:
     m_Value: 0
   OutputChannel: 1
   StandbyUpdate: 2
-  m_StreamingVersion: 0
+  m_StreamingVersion: 20241001
   m_LegacyPriority: 0
   Target:
     TrackingTarget: {fileID: 0}
@@ -165869,7 +165940,7 @@ MonoBehaviour:
     m_Value: 1
   OutputChannel: 1
   StandbyUpdate: 2
-  m_StreamingVersion: 0
+  m_StreamingVersion: 20241001
   m_LegacyPriority: 0
   Target:
     TrackingTarget: {fileID: 0}
@@ -166251,7 +166322,7 @@ MonoBehaviour:
     m_Value: 1
   OutputChannel: 1
   StandbyUpdate: 2
-  m_StreamingVersion: 0
+  m_StreamingVersion: 20241001
   m_LegacyPriority: 0
   Target:
     TrackingTarget: {fileID: 0}
@@ -167860,7 +167931,7 @@ MonoBehaviour:
     m_Value: 1
   OutputChannel: 1
   StandbyUpdate: 2
-  m_StreamingVersion: 0
+  m_StreamingVersion: 20241001
   m_LegacyPriority: 0
   Target:
     TrackingTarget: {fileID: 0}
@@ -168331,8 +168402,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1551319114}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.027377144, y: 0.6001966, z: -0.020562217, w: 0.79911935}
-  m_LocalPosition: {x: 45.099995, y: 3.99, z: 49.25}
+  m_LocalRotation: {x: -0.08973885, y: 0.85778475, z: 0.16035447, w: 0.4800404}
+  m_LocalPosition: {x: 28.799997, y: 1, z: 39.850002}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -169501,7 +169572,7 @@ MonoBehaviour:
     m_Value: 1
   OutputChannel: 1
   StandbyUpdate: 2
-  m_StreamingVersion: 0
+  m_StreamingVersion: 20241001
   m_LegacyPriority: 0
   Target:
     TrackingTarget: {fileID: 0}
@@ -174824,7 +174895,7 @@ MonoBehaviour:
     m_Value: 0
   OutputChannel: 1
   StandbyUpdate: 2
-  m_StreamingVersion: 0
+  m_StreamingVersion: 20241001
   m_LegacyPriority: 0
   Target:
     TrackingTarget: {fileID: 0}
@@ -177030,7 +177101,7 @@ MonoBehaviour:
     m_Value: 1
   OutputChannel: 1
   StandbyUpdate: 2
-  m_StreamingVersion: 0
+  m_StreamingVersion: 20241001
   m_LegacyPriority: 0
   Target:
     TrackingTarget: {fileID: 0}
@@ -177533,7 +177604,7 @@ MonoBehaviour:
     m_Value: 1
   OutputChannel: 1
   StandbyUpdate: 2
-  m_StreamingVersion: 0
+  m_StreamingVersion: 20241001
   m_LegacyPriority: 0
   Target:
     TrackingTarget: {fileID: 0}
@@ -181058,7 +181129,7 @@ MonoBehaviour:
     m_Value: 0
   OutputChannel: 1
   StandbyUpdate: 2
-  m_StreamingVersion: 0
+  m_StreamingVersion: 20241001
   m_LegacyPriority: 0
   Target:
     TrackingTarget: {fileID: 0}
@@ -183079,6 +183150,10 @@ MonoBehaviour:
   promptLocked: Examiner la Porte de la Mer
   promptOpen: Ouvrir Bab el Bhar
   alwaysOpen: 0
+  promptWithKey: "Ouvrir Bab el Bhar avec la cl\xE9"
+  lockedKeyMessage: 
+  removeOnOpen: []
+  keyFromChallenge: {fileID: 0}
   leafLeft: {fileID: 762375744}
   leafRight: {fileID: 657497307}
   openAngle: 96
@@ -183109,6 +183184,7 @@ MonoBehaviour:
   seaGlow:
   - {fileID: 1907680778}
   seaGlowColor: {r: 2.4, g: 2.3, b: 2.1, a: 1}
+  hideGlowWhenDark: 0
   underDoorGlow: {fileID: 812547126}
   source: {fileID: 1689801891}
   latch: {fileID: 8300000, guid: 65610f68ffff5f247b65ef1356d95c50, type: 3}
@@ -184150,7 +184226,7 @@ MonoBehaviour:
     m_Value: 0
   OutputChannel: 1
   StandbyUpdate: 2
-  m_StreamingVersion: 0
+  m_StreamingVersion: 20241001
   m_LegacyPriority: 0
   Target:
     TrackingTarget: {fileID: 0}
@@ -186151,7 +186227,7 @@ MonoBehaviour:
     m_Value: 1
   OutputChannel: 1
   StandbyUpdate: 2
-  m_StreamingVersion: 0
+  m_StreamingVersion: 20241001
   m_LegacyPriority: 0
   Target:
     TrackingTarget: {fileID: 0}
@@ -186749,7 +186825,7 @@ MonoBehaviour:
     m_Value: 0
   OutputChannel: 1
   StandbyUpdate: 2
-  m_StreamingVersion: 0
+  m_StreamingVersion: 20241001
   m_LegacyPriority: 0
   Target:
     TrackingTarget: {fileID: 0}
@@ -187084,7 +187160,7 @@ MonoBehaviour:
     m_Value: 1
   OutputChannel: 1
   StandbyUpdate: 2
-  m_StreamingVersion: 0
+  m_StreamingVersion: 20241001
   m_LegacyPriority: 0
   Target:
     TrackingTarget: {fileID: 0}
@@ -193267,7 +193343,7 @@ MonoBehaviour:
     m_Value: 1
   OutputChannel: 1
   StandbyUpdate: 2
-  m_StreamingVersion: 0
+  m_StreamingVersion: 20241001
   m_LegacyPriority: 0
   Target:
     TrackingTarget: {fileID: 0}
@@ -194454,7 +194530,7 @@ MonoBehaviour:
     m_Value: 1
   OutputChannel: 1
   StandbyUpdate: 2
-  m_StreamingVersion: 0
+  m_StreamingVersion: 20241001
   m_LegacyPriority: 0
   Target:
     TrackingTarget: {fileID: 0}
@@ -205473,6 +205549,7 @@ Transform:
   - {fileID: 1689801890}
   - {fileID: 919767010}
   - {fileID: 2111941037}
+  - {fileID: 853958559}
   m_Father: {fileID: 679153609}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1923802875
@@ -205615,7 +205692,7 @@ MonoBehaviour:
     m_Value: 0
   OutputChannel: 1
   StandbyUpdate: 2
-  m_StreamingVersion: 0
+  m_StreamingVersion: 20241001
   m_LegacyPriority: 0
   Target:
     TrackingTarget: {fileID: 0}
@@ -212981,7 +213058,7 @@ MonoBehaviour:
     m_Value: 1
   OutputChannel: 1
   StandbyUpdate: 2
-  m_StreamingVersion: 0
+  m_StreamingVersion: 20241001
   m_LegacyPriority: 0
   Target:
     TrackingTarget: {fileID: 0}
